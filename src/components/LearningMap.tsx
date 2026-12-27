@@ -23,6 +23,7 @@ import {
   UserProgressV2,
 } from '../types/course';
 import { isAudioOff } from '../utils/audio';
+import { resolveAppUrl } from '../utils/paths';
 import { ModuleDivider, ModuleDividerState } from './ModuleDivider';
 
 interface LearningMapProps {
@@ -281,7 +282,7 @@ export function LearningMap({
                         }}
                       >
                         <img
-                          src={mod.mascotUrl}
+                          src={resolveAppUrl(mod.mascotUrl)}
                           alt=""
                           referrerPolicy="no-referrer"
                           className={`h-full w-full object-contain mix-blend-lighten animate-soft-float ${
@@ -304,7 +305,7 @@ export function LearningMap({
                         }}
                       >
                         <img
-                          src={mod.bossMascotUrl}
+                          src={resolveAppUrl(mod.bossMascotUrl)}
                           alt=""
                           referrerPolicy="no-referrer"
                           className={`h-full w-full object-contain mix-blend-lighten ${
@@ -360,7 +361,7 @@ export function LearningMap({
                             >
                               {chest.imageUrl ? (
                                 <img
-                                  src={chest.imageUrl}
+                                  src={resolveAppUrl(chest.imageUrl)}
                                   alt={chest.title}
                                   referrerPolicy="no-referrer"
                                   className={

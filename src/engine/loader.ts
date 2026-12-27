@@ -1,5 +1,6 @@
 import { CourseValidationError, ParsedCourse, ParsedCourseModule } from '../types/course';
 import { buildParsedCourse, validateManifest, validateModule } from './validator';
+import { resolveAppUrl } from '../utils/paths';
 
 export type CourseLoadResult =
   | { ok: true; course: ParsedCourse }
@@ -8,10 +9,11 @@ export type CourseLoadResult =
 export async function loadCourseFromManifest(
   manifestUrl = '/courses/manifest.json'
 ): Promise<CourseLoadResult> {
+  const resolvedManifestUrl = resolveAppUrl(manifestUrl);
   let manifestRaw: unknown;
 
   try {
-    const res = await fetch(manifestUrl, { cache: 'no-store' });
+    const res = await fetch(resolvedManifestUrl, { cache: 'no-store' });
     if (!res.ok) {
       return {
         ok: false,
@@ -48,7 +50,7 @@ export async function loadCourseFromManifest(
   await Promise.all(
     manifest.modules.map(async (ref) => {
       try {
-        const res = await fetch(ref.path, { cache: 'no-store' });
+        const res = await fetch(resolveAppUrl(ref.path), { cache: 'no-store' });
         if (!res.ok) {
           allErrors.push({
             path: ref.path,

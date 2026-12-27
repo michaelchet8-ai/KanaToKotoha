@@ -18,6 +18,7 @@ import {
   findNextUnansweredBlock,
   groupBlocksIntoSentences,
 } from '../engine/bossEngine';
+import { resolveAppUrl } from '../utils/paths';
 import {
   BossBlock,
   BossBlocksNode,
@@ -185,7 +186,7 @@ export function BossReadingSession({
         {module.bossMascotUrl ? (
           <div className="h-32 w-32">
             <img
-              src={module.bossMascotUrl}
+              src={resolveAppUrl(module.bossMascotUrl)}
               alt="Guardián del Jefe Final"
               referrerPolicy="no-referrer"
               className="h-full w-full object-contain mix-blend-lighten"
@@ -346,7 +347,7 @@ export function BossReadingSession({
           <div className="flex items-center gap-4">
             {module.bossMascotUrl && (
               <img
-                src={module.bossMascotUrl}
+                src={resolveAppUrl(module.bossMascotUrl)}
                 alt="Guardián del relato"
                 referrerPolicy="no-referrer"
                 className="hidden h-16 w-16 shrink-0 object-contain mix-blend-lighten sm:block"

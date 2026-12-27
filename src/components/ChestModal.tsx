@@ -2,6 +2,7 @@ import { useEffect } from 'react';
 import { Gift } from 'lucide-react';
 import { MilestoneChest } from '../types/course';
 import { playSfx } from '../utils/audio';
+import { resolveAppUrl } from '../utils/paths';
 
 interface ChestModalProps {
   chest: MilestoneChest;
@@ -25,7 +26,7 @@ export function ChestModal({ chest, muted, onClaim }: ChestModalProps) {
         <div className="mx-auto mb-4 flex h-36 w-36 items-center justify-center">
           {chest.imageUrl ? (
             <img
-              src={chest.imageUrl}
+              src={resolveAppUrl(chest.imageUrl)}
               alt="Cofre de recompensa desbloqueado"
               referrerPolicy="no-referrer"
               className={

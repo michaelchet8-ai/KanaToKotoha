@@ -1,3 +1,5 @@
+import { resolveAppUrl } from './paths';
+
 let audioCtx: AudioContext | null = null;
 let cachedJaVoice: SpeechSynthesisVoice | null = null;
 let voicesReady = false;
@@ -165,7 +167,7 @@ export function speakJapanese(text: string, options: SpeakOptions = {}): void {
   stopJapaneseSpeech();
 
   if (resolved.url && typeof Audio !== 'undefined') {
-    const audio = new Audio(resolved.url);
+    const audio = new Audio(resolveAppUrl(resolved.url));
     audio.playbackRate = rate;
     activeHtmlAudio = audio;
 
