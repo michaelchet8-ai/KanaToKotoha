@@ -569,7 +569,8 @@ function validateBossBlocksNode(
 export function validateModule(
   raw: unknown,
   expectedId: string,
-  defaults: CourseDefaults
+  defaults: CourseDefaults,
+  previouslyLearnedKana?: ReadonlySet<string>
 ): ValidationResult<ParsedCourseModule> {
   const errors: CourseValidationError[] = [];
   const basePath = `modules.${expectedId}`;
@@ -701,8 +702,8 @@ export function validateModule(
     }
   }
 
-  // Validate that word_quiz and boss_blocks only use kana taught in preceding live_srs nodes
-  const learnedKana = new Set<string>();
+  // Validate that word_quiz and boss_blocks only use kana taught in preceding modules or preceding live_srs nodes
+  const learnedKana = new Set<string>(previouslyLearnedKana);
   const findUnknownKana = (text: string): string[] => {
     const unknown: string[] = [];
     let i = 0;

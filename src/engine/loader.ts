@@ -47,7 +47,7 @@ export async function loadCourseFromManifest(
   const allErrors: CourseValidationError[] = [];
   const parsedModules: ParsedCourseModule[] = [];
 
-  await Promise.all(
+  const fetchedRaw = await Promise.all(
     manifest.modules.map(async (ref) => {
       try {
         const res = await fetch(resolveAppUrl(ref.path), { cache: 'no-store' });
@@ -57,34 +57,50 @@ export async function loadCourseFromManifest(
             moduleId: ref.id,
             message: `No se pudo cargar el módulo "${ref.id}" (${res.status} ${res.statusText}).`,
           });
-          return;
+          return { ref, ok: false as const };
         }
         const modRaw = await res.json();
-        const modResult = validateModule(modRaw, ref.id, manifest.defaults);
-        if (!modResult.ok) {
-          allErrors.push(...modResult.errors);
-        } else {
-          parsedModules.push(modResult.value);
-        }
+        return { ref, ok: true as const, modRaw };
       } catch (err) {
         allErrors.push({
           path: ref.path,
           moduleId: ref.id,
           message: `Error al parsear JSON del módulo "${ref.id}": ${err instanceof Error ? err.message : String(err)}`,
         });
+        return { ref, ok: false as const };
       }
     })
   );
+
+  // Strictly validate and accumulate learned kana in manifest ordering
+  const cumulativeKana = new Set<string>();
+  for (const entry of fetchedRaw) {
+    if (!entry.ok) continue;
+    const modResult = validateModule(
+      entry.modRaw,
+      entry.ref.id,
+      manifest.defaults,
+      cumulativeKana
+    );
+    if (!modResult.ok) {
+      allErrors.push(...modResult.errors);
+    } else {
+      parsedModules.push(modResult.value);
+      for (const node of modResult.value.nodes) {
+        if (node.type === 'live_srs') {
+          for (const item of node.items) {
+            cumulativeKana.add(item.kana);
+          }
+        }
+      }
+    }
+  }
 
   if (allErrors.length > 0) {
     return { ok: false, errors: allErrors };
   }
 
-  // Strictly preserve manifest ordering!
-  const byId = new Map(parsedModules.map((m) => [m.id, m]));
-  const orderedModules = manifest.modules
-    .map((ref) => byId.get(ref.id))
-    .filter((m): m is ParsedCourseModule => Boolean(m));
+  const orderedModules = parsedModules;
 
   const built = buildParsedCourse(manifest, orderedModules);
   if (!built.ok) {
