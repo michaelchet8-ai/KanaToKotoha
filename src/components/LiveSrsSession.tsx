@@ -312,7 +312,7 @@ export function LiveSrsSession({
             </div>
           )}
 
-          <div className="my-2 select-none font-jp text-[112px] font-bold leading-none text-white sm:text-[128px]">
+          <div className="my-2 select-none font-jp text-[84px] font-bold leading-none text-white sm:text-[128px]">
             {currentItem.kana}
           </div>
 

@@ -125,7 +125,7 @@ export function KanaChartView({
                       ? { color: mod.themeColor, backgroundColor: `${mod.themeColor}1c` }
                       : undefined
                   }
-                  className={`flex flex-1 cursor-pointer items-center justify-center gap-1.5 rounded-lg px-4 py-2 text-sm font-bold transition-colors whitespace-nowrap sm:flex-initial ${
+                  className={`flex flex-1 cursor-pointer items-center justify-center gap-1.5 rounded-lg px-3 py-2 text-xs font-bold transition-colors whitespace-nowrap sm:flex-initial sm:px-4 sm:text-sm ${
                     selected ? '' : 'text-zinc-400 hover:bg-zinc-900 hover:text-zinc-100'
                   }`}
                 >
@@ -167,7 +167,7 @@ export function KanaChartView({
                           }
                         : undefined
                     }
-                    className={`btn-3d group relative flex flex-col items-center justify-center rounded-2xl border px-3 py-4 transition-all ${
+                    className={`btn-3d group relative flex flex-col items-center justify-center rounded-2xl border px-2 py-3 transition-all sm:px-3 sm:py-4 ${
                       audioOff ? 'cursor-default opacity-80' : 'cursor-pointer'
                     } ${
                       speaking
@@ -183,11 +183,11 @@ export function KanaChartView({
                     }
                   >
                     {audioOff ? (
-                      <VolumeX className="absolute top-2.5 right-2.5 h-3.5 w-3.5 text-zinc-600" />
+                      <VolumeX className="absolute top-2 right-2 h-3 w-3 text-zinc-600 sm:top-2.5 sm:right-2.5 sm:h-3.5 sm:w-3.5" />
                     ) : (
-                      <Volume2 className="absolute top-2.5 right-2.5 h-3.5 w-3.5 text-zinc-600 group-hover:text-zinc-200" />
+                      <Volume2 className="absolute top-2 right-2 h-3 w-3 text-zinc-600 group-hover:text-zinc-200 sm:top-2.5 sm:right-2.5 sm:h-3.5 sm:w-3.5" />
                     )}
-                    <span className="font-jp text-4xl font-bold text-white sm:text-5xl">
+                    <span className="font-jp text-3xl font-bold text-white sm:text-5xl">
                       {item.kana}
                     </span>
                     <span

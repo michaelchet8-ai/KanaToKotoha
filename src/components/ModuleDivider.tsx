@@ -47,7 +47,7 @@ export function ModuleDivider({
 
     return (
       <div
-        className="relative mx-auto flex w-full max-w-[540px] items-center gap-4 px-2 py-2"
+        className="relative mx-auto flex w-full max-w-[540px] items-center gap-2.5 px-1 py-2 sm:gap-4 sm:px-2"
         onMouseEnter={() => setTooltipVisible(true)}
         onMouseLeave={() => setTooltipVisible(false)}
       >
@@ -61,7 +61,7 @@ export function ModuleDivider({
           aria-disabled="true"
           aria-describedby={tooltipVisible ? tooltipId : undefined}
           title={lockedMessage}
-          className="group relative flex shrink-0 cursor-not-allowed items-center gap-2 rounded-lg px-2 py-1 text-center opacity-55 transition-opacity hover:opacity-80 focus-visible:opacity-90 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-zinc-600"
+          className="group relative flex min-w-0 max-w-[75%] cursor-not-allowed flex-wrap items-center justify-center gap-x-2 gap-y-0.5 rounded-lg px-2 py-1 text-center opacity-55 transition-opacity hover:opacity-80 focus-visible:opacity-90 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-zinc-600 sm:max-w-none sm:shrink-0 sm:flex-nowrap"
         >
           <Lock
             className="h-3.5 w-3.5 shrink-0 text-zinc-400"
@@ -84,7 +84,7 @@ export function ModuleDivider({
           <div
             id={tooltipId}
             role="tooltip"
-            className="animate-pop-in pointer-events-none absolute top-[calc(100%+4px)] left-1/2 z-30 w-max max-w-[280px] -translate-x-1/2 rounded-xl border border-zinc-700/90 bg-[#12151b] px-3 py-2 text-center text-xs font-medium text-zinc-200 shadow-xl"
+            className="animate-pop-in pointer-events-none absolute top-[calc(100%+4px)] left-1/2 z-30 w-max max-w-[calc(100vw-2rem)] -translate-x-1/2 rounded-xl border border-zinc-700/90 bg-[#12151b] px-3 py-2 text-center text-xs font-medium text-zinc-200 shadow-xl sm:max-w-[280px]"
           >
             {lockedMessage}
           </div>
@@ -96,10 +96,10 @@ export function ModuleDivider({
   const isActive = state === 'active';
 
   return (
-    <div className="mx-auto flex w-full max-w-[540px] items-center gap-4 px-2 py-2">
+    <div className="mx-auto flex w-full max-w-[540px] items-center gap-2.5 px-1 py-2 sm:gap-4 sm:px-2">
       <span aria-hidden="true" className="module-divider-line" style={lineStyle} />
 
-      <div className="flex shrink-0 items-center gap-2 px-1 text-center">
+      <div className="flex min-w-0 max-w-[75%] flex-wrap items-center justify-center gap-x-2 gap-y-0.5 px-1 text-center sm:max-w-none sm:shrink-0 sm:flex-nowrap">
         {state === 'unlocked' && (
           <Check
             className="h-3.5 w-3.5 shrink-0 stroke-[3]"

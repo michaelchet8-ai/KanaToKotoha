@@ -237,7 +237,7 @@ export default function App() {
         hasNextNode={Boolean(nextTarget)}
       />
 
-      <main>
+      <main className="pb-20 sm:pb-0">
         {activeModule && activeNode && activeNode.type === 'live_srs' ? (
           <LiveSrsSession
             module={activeModule}

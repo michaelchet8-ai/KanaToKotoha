@@ -298,7 +298,7 @@ export function WordQuizSession({
             Lee y escribe el romaji exacto
           </p>
 
-          <div className="my-6 select-none font-jp text-6xl font-bold tracking-wider text-white sm:text-7xl">
+          <div className="my-6 select-none font-jp text-5xl font-bold tracking-wider text-white sm:text-7xl">
             {currentWord.kana}
           </div>
 
