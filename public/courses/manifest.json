@@ -1,0 +1,24 @@
+{
+  "courseId": "kanaruta-basic-kana",
+  "version": "1.0.0",
+  "title": "KanaRuta — Hiragana y Katakana desde cero",
+  "defaults": {
+    "streakRequired": 3,
+    "quizPassThreshold": 0.8,
+    "bossPassThreshold": 0.9,
+    "romajiMatchMode": "exact_lowercase_trimmed",
+    "introAudio": "on",
+    "practiceAudio": "on",
+    "feedbackAudio": "on"
+  },
+  "modules": [
+    {
+      "id": "hiragana-basic",
+      "path": "/courses/hiragana.json"
+    },
+    {
+      "id": "katakana-basic",
+      "path": "/courses/katakana.json"
+    }
+  ]
+}
