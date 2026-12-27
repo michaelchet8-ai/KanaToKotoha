@@ -1,6 +1,6 @@
 {
   "name": "KanaRuta",
-  "description": "Aprende Hiragana y Katakana desde cero con repetición en vivo (Live SRS), pruebas de palabras con audio japonés, una ruta interactiva estilo Duolingo y desafíos finales de lectura.",
+  "description": "Aprende Hiragana y Katakana desde cero con repetición en vivo (Live SRS), pruebas de palabras con audio japonés, una ruta interactiva y desafíos finales de lectura.",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }
