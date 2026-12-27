@@ -41,6 +41,7 @@ export interface SrsItem {
   row?: string;
   hint?: string;
   audio?: string;
+  multimedia?: string | null;
 }
 
 export interface QuizWord {
@@ -49,6 +50,7 @@ export interface QuizWord {
   romaji: string;
   meaning: string;
   audio?: string;
+  multimedia?: string | null;
 }
 
 export interface BossBlock {
@@ -58,6 +60,7 @@ export interface BossBlock {
   meaning?: string;
   endsSentence?: boolean;
   audio?: string;
+  multimedia?: string | null;
 }
 
 export interface MilestoneChest {

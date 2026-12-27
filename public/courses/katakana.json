@@ -149,140 +149,160 @@
           "kana": "アイス",
           "romaji": "aisu",
           "meaning": "helado",
-          "audio": "off"
+          "audio": "off",
+          "multimedia": "media/pending/kw1-aisu.webp"
         },
         {
           "id": "kw1-ika",
           "kana": "イカ",
           "romaji": "ika",
           "meaning": "calamar",
-          "audio": "off"
+          "audio": "off",
+          "multimedia": "media/pending/kw1-ika.webp"
         },
         {
           "id": "kw1-isu",
           "kana": "イス",
           "romaji": "isu",
           "meaning": "silla",
-          "audio": "off"
+          "audio": "off",
+          "multimedia": "media/pending/kw1-isu.webp"
         },
         {
           "id": "kw1-ushi",
           "kana": "ウシ",
           "romaji": "ushi",
           "meaning": "vaca",
-          "audio": "off"
+          "audio": "off",
+          "multimedia": "media/pending/kw1-ushi.webp"
         },
         {
           "id": "kw1-eko",
           "kana": "エコ",
           "romaji": "eko",
           "meaning": "ecológico",
-          "audio": "off"
+          "audio": "off",
+          "multimedia": "media/pending/kw1-eko.webp"
         },
         {
           "id": "kw1-kao",
           "kana": "カオ",
           "romaji": "kao",
           "meaning": "cara",
-          "audio": "off"
+          "audio": "off",
+          "multimedia": "media/pending/kw1-kao.webp"
         },
         {
           "id": "kw1-kasa",
           "kana": "カサ",
           "romaji": "kasa",
           "meaning": "paraguas",
-          "audio": "off"
+          "audio": "off",
+          "multimedia": "media/pending/kw1-kasa.webp"
         },
         {
           "id": "kw1-kiku",
           "kana": "キク",
           "romaji": "kiku",
           "meaning": "crisantemo",
-          "audio": "off"
+          "audio": "off",
+          "multimedia": "media/pending/kw1-kiku.webp"
         },
         {
           "id": "kw1-kisu",
           "kana": "キス",
           "romaji": "kisu",
           "meaning": "beso",
-          "audio": "off"
+          "audio": "off",
+          "multimedia": "media/pending/kw1-kisu.webp"
         },
         {
           "id": "kw1-kea",
           "kana": "ケア",
           "romaji": "kea",
           "meaning": "cuidado",
-          "audio": "off"
+          "audio": "off",
+          "multimedia": "media/pending/kw1-kea.webp"
         },
         {
           "id": "kw1-koe",
           "kana": "コエ",
           "romaji": "koe",
           "meaning": "voz",
-          "audio": "off"
+          "audio": "off",
+          "multimedia": "media/pending/kw1-koe.webp"
         },
         {
           "id": "kw1-sake",
           "kana": "サケ",
           "romaji": "sake",
           "meaning": "salmón / sake",
-          "audio": "off"
+          "audio": "off",
+          "multimedia": "media/pending/kw1-sake.webp"
         },
         {
           "id": "kw1-shika",
           "kana": "シカ",
           "romaji": "shika",
           "meaning": "ciervo",
-          "audio": "off"
+          "audio": "off",
+          "multimedia": "media/pending/kw1-shika.webp"
         },
         {
           "id": "kw1-sushi",
           "kana": "スシ",
           "romaji": "sushi",
           "meaning": "sushi",
-          "audio": "off"
+          "audio": "off",
+          "multimedia": "media/pending/kw1-sushi.webp"
         },
         {
           "id": "kw1-sekai",
           "kana": "セカイ",
           "romaji": "sekai",
           "meaning": "mundo",
-          "audio": "off"
+          "audio": "off",
+          "multimedia": "media/pending/kw1-sekai.webp"
         },
         {
           "id": "kw1-soko",
           "kana": "ソコ",
           "romaji": "soko",
           "meaning": "allí",
-          "audio": "off"
+          "audio": "off",
+          "multimedia": "media/pending/kw1-soko.webp"
         },
         {
           "id": "kw1-ashi",
           "kana": "アシ",
           "romaji": "ashi",
           "meaning": "pie / pierna",
-          "audio": "off"
+          "audio": "off",
+          "multimedia": "media/pending/kw1-ashi.webp"
         },
         {
           "id": "kw1-uso",
           "kana": "ウソ",
           "romaji": "uso",
           "meaning": "mentira",
-          "audio": "off"
+          "audio": "off",
+          "multimedia": "media/pending/kw1-uso.webp"
         },
         {
           "id": "kw1-oka",
           "kana": "オカ",
           "romaji": "oka",
           "meaning": "colina",
-          "audio": "off"
+          "audio": "off",
+          "multimedia": "media/pending/kw1-oka.webp"
         },
         {
           "id": "kw1-koi",
           "kana": "コイ",
           "romaji": "koi",
           "meaning": "carpa koi",
-          "audio": "off"
+          "audio": "off",
+          "multimedia": "media/pending/kw1-koi.webp"
         }
       ]
     },
@@ -414,140 +434,160 @@
           "kana": "タイ",
           "romaji": "tai",
           "meaning": "Tailandia / besugo",
-          "audio": "off"
+          "audio": "off",
+          "multimedia": "media/pending/kw2-tai.webp"
         },
         {
           "id": "kw2-tako",
           "kana": "タコ",
           "romaji": "tako",
           "meaning": "pulpo",
-          "audio": "off"
+          "audio": "off",
+          "multimedia": "media/pending/kw2-tako.webp"
         },
         {
           "id": "kw2-tane",
           "kana": "タネ",
           "romaji": "tane",
           "meaning": "semilla",
-          "audio": "off"
+          "audio": "off",
+          "multimedia": "media/pending/kw2-tane.webp"
         },
         {
           "id": "kw2-tsuki",
           "kana": "ツキ",
           "romaji": "tsuki",
           "meaning": "luna",
-          "audio": "off"
+          "audio": "off",
+          "multimedia": "media/pending/kw2-tsuki.webp"
         },
         {
           "id": "kw2-tsuna",
           "kana": "ツナ",
           "romaji": "tsuna",
           "meaning": "atún",
-          "audio": "off"
+          "audio": "off",
+          "multimedia": "media/pending/kw2-tsuna.webp"
         },
         {
           "id": "kw2-tesuto",
           "kana": "テスト",
           "romaji": "tesuto",
           "meaning": "examen",
-          "audio": "off"
+          "audio": "off",
+          "multimedia": "media/pending/kw2-tesuto.webp"
         },
         {
           "id": "kw2-tenisu",
           "kana": "テニス",
           "romaji": "tenisu",
           "meaning": "tenis",
-          "audio": "off"
+          "audio": "off",
+          "multimedia": "media/pending/kw2-tenisu.webp"
         },
         {
           "id": "kw2-tonakai",
           "kana": "トナカイ",
           "romaji": "tonakai",
           "meaning": "reno",
-          "audio": "off"
+          "audio": "off",
+          "multimedia": "media/pending/kw2-tonakai.webp"
         },
         {
           "id": "kw2-naifu",
           "kana": "ナイフ",
           "romaji": "naifu",
           "meaning": "cuchillo",
-          "audio": "off"
+          "audio": "off",
+          "multimedia": "media/pending/kw2-naifu.webp"
         },
         {
           "id": "kw2-natsu",
           "kana": "ナツ",
           "romaji": "natsu",
           "meaning": "verano",
-          "audio": "off"
+          "audio": "off",
+          "multimedia": "media/pending/kw2-natsu.webp"
         },
         {
           "id": "kw2-neko",
           "kana": "ネコ",
           "romaji": "neko",
           "meaning": "gato",
-          "audio": "off"
+          "audio": "off",
+          "multimedia": "media/pending/kw2-neko.webp"
         },
         {
           "id": "kw2-hana",
           "kana": "ハナ",
           "romaji": "hana",
           "meaning": "flor",
-          "audio": "off"
+          "audio": "off",
+          "multimedia": "media/pending/kw2-hana.webp"
         },
         {
           "id": "kw2-hito",
           "kana": "ヒト",
           "romaji": "hito",
           "meaning": "persona",
-          "audio": "off"
+          "audio": "off",
+          "multimedia": "media/pending/kw2-hito.webp"
         },
         {
           "id": "kw2-fune",
           "kana": "フネ",
           "romaji": "fune",
           "meaning": "barco",
-          "audio": "off"
+          "audio": "off",
+          "multimedia": "media/pending/kw2-fune.webp"
         },
         {
           "id": "kw2-hoshi",
           "kana": "ホシ",
           "romaji": "hoshi",
           "meaning": "estrella",
-          "audio": "off"
+          "audio": "off",
+          "multimedia": "media/pending/kw2-hoshi.webp"
         },
         {
           "id": "kw2-kutsu",
           "kana": "クツ",
           "romaji": "kutsu",
           "meaning": "zapato",
-          "audio": "off"
+          "audio": "off",
+          "multimedia": "media/pending/kw2-kutsu.webp"
         },
         {
           "id": "kw2-kitsune",
           "kana": "キツネ",
           "romaji": "kitsune",
           "meaning": "zorro",
-          "audio": "off"
+          "audio": "off",
+          "multimedia": "media/pending/kw2-kitsune.webp"
         },
         {
           "id": "kw2-nashi",
           "kana": "ナシ",
           "romaji": "nashi",
           "meaning": "pera",
-          "audio": "off"
+          "audio": "off",
+          "multimedia": "media/pending/kw2-nashi.webp"
         },
         {
           "id": "kw2-aisu",
           "kana": "アイス",
           "romaji": "aisu",
           "meaning": "helado",
-          "audio": "off"
+          "audio": "off",
+          "multimedia": "media/pending/kw2-aisu.webp"
         },
         {
           "id": "kw2-shika",
           "kana": "シカ",
           "romaji": "shika",
           "meaning": "ciervo",
-          "audio": "off"
+          "audio": "off",
+          "multimedia": "media/pending/kw2-shika.webp"
         }
       ]
     },
@@ -685,140 +725,160 @@
           "kana": "マスク",
           "romaji": "masuku",
           "meaning": "mascarilla",
-          "audio": "off"
+          "audio": "off",
+          "multimedia": "media/pending/kw3-masuku.webp"
         },
         {
           "id": "kw3-mikan",
           "kana": "ミカン",
           "romaji": "mikan",
           "meaning": "mandarina",
-          "audio": "off"
+          "audio": "off",
+          "multimedia": "media/pending/kw3-mikan.webp"
         },
         {
           "id": "kw3-mushi",
           "kana": "ムシ",
           "romaji": "mushi",
           "meaning": "insecto",
-          "audio": "off"
+          "audio": "off",
+          "multimedia": "media/pending/kw3-mushi.webp"
         },
         {
           "id": "kw3-meron",
           "kana": "メロン",
           "romaji": "meron",
           "meaning": "melón",
-          "audio": "off"
+          "audio": "off",
+          "multimedia": "media/pending/kw3-meron.webp"
         },
         {
           "id": "kw3-yama",
           "kana": "ヤマ",
           "romaji": "yama",
           "meaning": "montaña",
-          "audio": "off"
+          "audio": "off",
+          "multimedia": "media/pending/kw3-yama.webp"
         },
         {
           "id": "kw3-yuki",
           "kana": "ユキ",
           "romaji": "yuki",
           "meaning": "nieve",
-          "audio": "off"
+          "audio": "off",
+          "multimedia": "media/pending/kw3-yuki.webp"
         },
         {
           "id": "kw3-yoru",
           "kana": "ヨル",
           "romaji": "yoru",
           "meaning": "noche",
-          "audio": "off"
+          "audio": "off",
+          "multimedia": "media/pending/kw3-yoru.webp"
         },
         {
           "id": "kw3-raion",
           "kana": "ライオン",
           "romaji": "raion",
           "meaning": "león",
-          "audio": "off"
+          "audio": "off",
+          "multimedia": "media/pending/kw3-raion.webp"
         },
         {
           "id": "kw3-risu",
           "kana": "リス",
           "romaji": "risu",
           "meaning": "ardilla",
-          "audio": "off"
+          "audio": "off",
+          "multimedia": "media/pending/kw3-risu.webp"
         },
         {
           "id": "kw3-remon",
           "kana": "レモン",
           "romaji": "remon",
           "meaning": "limón",
-          "audio": "off"
+          "audio": "off",
+          "multimedia": "media/pending/kw3-remon.webp"
         },
         {
           "id": "kw3-wani",
           "kana": "ワニ",
           "romaji": "wani",
           "meaning": "cocodrilo",
-          "audio": "off"
+          "audio": "off",
+          "multimedia": "media/pending/kw3-wani.webp"
         },
         {
           "id": "kw3-wain",
           "kana": "ワイン",
           "romaji": "wain",
           "meaning": "vino",
-          "audio": "off"
+          "audio": "off",
+          "multimedia": "media/pending/kw3-wain.webp"
         },
         {
           "id": "kw3-kamera",
           "kana": "カメラ",
           "romaji": "kamera",
           "meaning": "cámara",
-          "audio": "off"
+          "audio": "off",
+          "multimedia": "media/pending/kw3-kamera.webp"
         },
         {
           "id": "kw3-kuruma",
           "kana": "クルマ",
           "romaji": "kuruma",
           "meaning": "coche",
-          "audio": "off"
+          "audio": "off",
+          "multimedia": "media/pending/kw3-kuruma.webp"
         },
         {
           "id": "kw3-sakura",
           "kana": "サクラ",
           "romaji": "sakura",
           "meaning": "cerezo",
-          "audio": "off"
+          "audio": "off",
+          "multimedia": "media/pending/kw3-sakura.webp"
         },
         {
           "id": "kw3-tomato",
           "kana": "トマト",
           "romaji": "tomato",
           "meaning": "tomate",
-          "audio": "off"
+          "audio": "off",
+          "multimedia": "media/pending/kw3-tomato.webp"
         },
         {
           "id": "kw3-hoteru",
           "kana": "ホテル",
           "romaji": "hoteru",
           "meaning": "hotel",
-          "audio": "off"
+          "audio": "off",
+          "multimedia": "media/pending/kw3-hoteru.webp"
         },
         {
           "id": "kw3-miruku",
           "kana": "ミルク",
           "romaji": "miruku",
           "meaning": "leche",
-          "audio": "off"
+          "audio": "off",
+          "multimedia": "media/pending/kw3-miruku.webp"
         },
         {
           "id": "kw3-tesuto",
           "kana": "テスト",
           "romaji": "tesuto",
           "meaning": "examen",
-          "audio": "off"
+          "audio": "off",
+          "multimedia": "media/pending/kw3-tesuto.webp"
         },
         {
           "id": "kw3-kitsune",
           "kana": "キツネ",
           "romaji": "kitsune",
           "meaning": "zorro",
-          "audio": "off"
+          "audio": "off",
+          "multimedia": "media/pending/kw3-kitsune.webp"
         }
       ]
     },
@@ -1043,112 +1103,128 @@
           "kana": "バス",
           "id": "kw4-basu",
           "audio": "off",
-          "romaji": "basu"
+          "romaji": "basu",
+          "multimedia": "media/pending/kw4-basu.webp"
         },
         {
           "meaning": "pan",
           "kana": "パン",
           "id": "kw4-pan",
           "audio": "off",
-          "romaji": "pan"
+          "romaji": "pan",
+          "multimedia": "media/pending/kw4-pan.webp"
         },
         {
           "meaning": "televisión",
           "kana": "テレビ",
           "id": "kw4-terebi",
           "audio": "off",
-          "romaji": "terebi"
+          "romaji": "terebi",
+          "multimedia": "media/pending/kw4-terebi.webp"
         },
         {
           "meaning": "computadora",
           "kana": "パソコン",
           "id": "kw4-pasokon",
           "audio": "off",
-          "romaji": "pasokon"
+          "romaji": "pasokon",
+          "multimedia": "media/pending/kw4-pasokon.webp"
         },
         {
           "meaning": "puerta",
           "kana": "ドア",
           "id": "kw4-doa",
           "audio": "off",
-          "romaji": "doa"
+          "romaji": "doa",
+          "multimedia": "media/pending/kw4-doa.webp"
         },
         {
           "meaning": "pluma / bolígrafo",
           "kana": "ペン",
           "id": "kw4-pen",
           "audio": "off",
-          "romaji": "pen"
+          "romaji": "pen",
+          "multimedia": "media/pending/kw4-pen.webp"
         },
         {
           "meaning": "vaso",
           "kana": "グラス",
           "id": "kw4-gurasu",
           "audio": "off",
-          "romaji": "gurasu"
+          "romaji": "gurasu",
+          "multimedia": "media/pending/kw4-gurasu.webp"
         },
         {
           "meaning": "pizza",
           "kana": "ピザ",
           "id": "kw4-pizza",
           "audio": "off",
-          "romaji": "piza"
+          "romaji": "piza",
+          "multimedia": "media/pending/kw4-pizza.webp"
         },
         {
           "meaning": "edificio",
           "kana": "ビル",
           "id": "kw4-biru",
           "audio": "off",
-          "romaji": "biru"
+          "romaji": "biru",
+          "multimedia": "media/pending/kw4-biru.webp"
         },
         {
           "meaning": "botón",
           "kana": "ボタン",
           "id": "kw4-botan",
           "audio": "off",
-          "romaji": "botan"
+          "romaji": "botan",
+          "multimedia": "media/pending/kw4-botan.webp"
         },
         {
           "meaning": "piano",
           "kana": "ピアノ",
           "id": "kw4-piano",
           "audio": "off",
-          "romaji": "piano"
+          "romaji": "piano",
+          "multimedia": "media/pending/kw4-piano.webp"
         },
         {
           "meaning": "vidrio",
           "kana": "ガラス",
           "id": "kw4-garasu",
           "audio": "off",
-          "romaji": "garasu"
+          "romaji": "garasu",
+          "multimedia": "media/pending/kw4-garasu.webp"
         },
         {
           "meaning": "cero",
           "kana": "ゼロ",
           "id": "kw4-zero",
           "audio": "off",
-          "romaji": "zero"
+          "romaji": "zero",
+          "multimedia": "media/pending/kw4-zero.webp"
         },
         {
           "meaning": "escritorio",
           "kana": "デスク",
           "id": "kw4-desuku",
           "audio": "off",
-          "romaji": "desuku"
+          "romaji": "desuku",
+          "multimedia": "media/pending/kw4-desuku.webp"
         },
         {
           "meaning": "buzón",
           "kana": "ポスト",
           "id": "kw4-posuto",
           "audio": "off",
-          "romaji": "posuto"
+          "romaji": "posuto",
+          "multimedia": "media/pending/kw4-posuto.webp"
         },
         {
           "meaning": "basura",
           "kana": "ゴミ",
           "id": "kw4-gomi",
           "audio": "off",
-          "romaji": "gomi"
+          "romaji": "gomi",
+          "multimedia": "media/pending/kw4-gomi.webp"
         }
       ],
       "type": "word_quiz",
@@ -1423,140 +1499,160 @@
           "kana": "コーヒー",
           "id": "kw5-koohii",
           "audio": "off",
-          "romaji": "koohii"
+          "romaji": "koohii",
+          "multimedia": "media/pending/kw5-koohii.webp"
         },
         {
           "meaning": "pastel",
           "kana": "ケーキ",
           "id": "kw5-keeki",
           "audio": "off",
-          "romaji": "keeki"
+          "romaji": "keeki",
+          "multimedia": "media/pending/kw5-keeki.webp"
         },
         {
           "meaning": "taxi",
           "kana": "タクシー",
           "id": "kw5-takushii",
           "audio": "off",
-          "romaji": "takushii"
+          "romaji": "takushii",
+          "multimedia": "media/pending/kw5-takushii.webp"
         },
         {
           "meaning": "fútbol",
           "kana": "サッカー",
           "id": "kw5-sakkaa",
           "audio": "off",
-          "romaji": "sakkaa"
+          "romaji": "sakkaa",
+          "multimedia": "media/pending/kw5-sakkaa.webp"
         },
         {
           "meaning": "jugo",
           "kana": "ジュース",
           "id": "kw5-juusu",
           "audio": "off",
-          "romaji": "juusu"
+          "romaji": "juusu",
+          "multimedia": "media/pending/kw5-juusu.webp"
         },
         {
           "meaning": "chocolate",
           "kana": "チョコレート",
           "id": "kw5-chokoreeto",
           "audio": "off",
-          "romaji": "chokoreeto"
+          "romaji": "chokoreeto",
+          "multimedia": "media/pending/kw5-chokoreeto.webp"
         },
         {
           "meaning": "internet",
           "kana": "インターネット",
           "id": "kw5-intaanetto",
           "audio": "off",
-          "romaji": "intaanetto"
+          "romaji": "intaanetto",
+          "multimedia": "media/pending/kw5-intaanetto.webp"
         },
         {
           "meaning": "videojuego",
           "kana": "ゲーム",
           "id": "kw5-geemu",
           "audio": "off",
-          "romaji": "geemu"
+          "romaji": "geemu",
+          "multimedia": "media/pending/kw5-geemu.webp"
         },
         {
           "meaning": "noticias",
           "kana": "ニュース",
           "id": "kw5-nyuusu",
           "audio": "off",
-          "romaji": "nyuusu"
+          "romaji": "nyuusu",
+          "multimedia": "media/pending/kw5-nyuusu.webp"
         },
         {
           "meaning": "camisa",
           "kana": "シャツ",
           "id": "kw5-shatsu",
           "audio": "off",
-          "romaji": "shatsu"
+          "romaji": "shatsu",
+          "multimedia": "media/pending/kw5-shatsu.webp"
         },
         {
           "meaning": "taza",
           "kana": "カップ",
           "id": "kw5-kappu",
           "audio": "off",
-          "romaji": "kappu"
+          "romaji": "kappu",
+          "multimedia": "media/pending/kw5-kappu.webp"
         },
         {
           "meaning": "supermercado",
           "kana": "スーパー",
           "id": "kw5-suupaa",
           "audio": "off",
-          "romaji": "suupaa"
+          "romaji": "suupaa",
+          "multimedia": "media/pending/kw5-suupaa.webp"
         },
         {
           "meaning": "queso",
           "kana": "チーズ",
           "id": "kw5-chiizu",
           "audio": "off",
-          "romaji": "chiizu"
+          "romaji": "chiizu",
+          "multimedia": "media/pending/kw5-chiizu.webp"
         },
         {
           "meaning": "ramen",
           "kana": "ラーメン",
           "id": "kw5-raamen",
           "audio": "off",
-          "romaji": "raamen"
+          "romaji": "raamen",
+          "multimedia": "media/pending/kw5-raamen.webp"
         },
         {
           "meaning": "computadora",
           "kana": "コンピュータ",
           "id": "kw5-konpyuuta",
           "audio": "off",
-          "romaji": "konpyuuta"
+          "romaji": "konpyuuta",
+          "multimedia": "media/pending/kw5-konpyuuta.webp"
         },
         {
           "meaning": "ducha",
           "kana": "シャワー",
           "id": "kw5-shawa",
           "audio": "off",
-          "romaji": "shawaa"
+          "romaji": "shawaa",
+          "multimedia": "media/pending/kw5-shawa.webp"
         },
         {
           "meaning": "música",
           "kana": "ミュージック",
           "id": "kw5-myuujikku",
           "audio": "off",
-          "romaji": "myuujikku"
+          "romaji": "myuujikku",
+          "multimedia": "media/pending/kw5-myuujikku.webp"
         },
         {
           "meaning": "campamento",
           "kana": "キャンプ",
           "id": "kw5-kyanpu",
           "audio": "off",
-          "romaji": "kyanpu"
+          "romaji": "kyanpu",
+          "multimedia": "media/pending/kw5-kyanpu.webp"
         },
         {
           "meaning": "bolso",
           "kana": "バッグ",
           "id": "kw4-baggu",
           "audio": "off",
-          "romaji": "baggu"
+          "romaji": "baggu",
+          "multimedia": "media/pending/kw4-baggu.webp"
         },
         {
           "meaning": "cama",
           "kana": "ベッド",
           "id": "kw4-beddo",
           "audio": "off",
-          "romaji": "beddo"
+          "romaji": "beddo",
+          "multimedia": "media/pending/kw4-beddo.webp"
         }
       ],
       "type": "word_quiz",
@@ -1577,28 +1673,32 @@
           "kana": "ナツ",
           "romaji": "natsu",
           "meaning": "verano",
-          "audio": "off"
+          "audio": "off",
+          "multimedia": "media/pending/kb-1.webp"
         },
         {
           "id": "kb-2",
           "kana": "ノ",
           "romaji": "no",
           "meaning": "de",
-          "audio": "off"
+          "audio": "off",
+          "multimedia": null
         },
         {
           "id": "kb-3",
           "kana": "ホテル",
           "romaji": "hoteru",
           "meaning": "hotel",
-          "audio": "off"
+          "audio": "off",
+          "multimedia": "media/pending/kb-3.webp"
         },
         {
           "id": "kb-4",
           "kana": "ニ",
           "romaji": "ni",
           "meaning": "a",
-          "audio": "off"
+          "audio": "off",
+          "multimedia": null
         },
         {
           "id": "kb-5",
@@ -1606,63 +1706,72 @@
           "romaji": "ikimasu",
           "meaning": "voy",
           "endsSentence": true,
-          "audio": "off"
+          "audio": "off",
+          "multimedia": "media/pending/kb-5.webp"
         },
         {
           "id": "kb-6",
           "kana": "ソコ",
           "romaji": "soko",
           "meaning": "allí",
-          "audio": "off"
+          "audio": "off",
+          "multimedia": "media/pending/kb-6.webp"
         },
         {
           "id": "kb-7",
           "kana": "ニ",
           "romaji": "ni",
           "meaning": "en",
-          "audio": "off"
+          "audio": "off",
+          "multimedia": null
         },
         {
           "id": "kb-8",
           "kana": "アイス",
           "romaji": "aisu",
           "meaning": "helado",
-          "audio": "off"
+          "audio": "off",
+          "multimedia": "media/pending/kb-8.webp"
         },
         {
           "id": "kb-9",
           "kana": "ト",
           "romaji": "to",
           "meaning": "y",
-          "audio": "off"
+          "audio": "off",
+          "multimedia": null
         },
         {
           "id": "kb-10",
           "kana": "メロン",
           "romaji": "meron",
           "meaning": "melón",
-          "audio": "off"
+          "audio": "off",
+          "multimedia": "media/pending/kb-10.webp"
         },
         {
           "id": "kb-11",
           "kana": "ト",
           "romaji": "to",
           "meaning": "y",
-          "audio": "off"
+          "audio": "off",
+          "multimedia": null
         },
         {
           "id": "kb-12",
           "kana": "ミルク",
           "romaji": "miruku",
           "meaning": "leche",
-          "audio": "off"
+          "audio": "off",
+          "multimedia": "media/pending/kb-12.webp"
         },
         {
           "id": "kb-13",
           "kana": "モ",
           "romaji": "mo",
           "meaning": "también",
-          "audio": "off"
+          "audio": "off",
+          "multimedia": null
         },
         {
           "id": "kb-14",
@@ -1670,56 +1779,64 @@
           "romaji": "arimasu",
           "meaning": "hay",
           "endsSentence": true,
-          "audio": "off"
+          "audio": "off",
+          "multimedia": "media/pending/kb-14.webp"
         },
         {
           "id": "kb-15",
           "kana": "ヨル",
           "romaji": "yoru",
           "meaning": "noche",
-          "audio": "off"
+          "audio": "off",
+          "multimedia": "media/pending/kb-15.webp"
         },
         {
           "id": "kb-16",
           "kana": "シカ",
           "romaji": "shika",
           "meaning": "ciervo",
-          "audio": "off"
+          "audio": "off",
+          "multimedia": "media/pending/kb-16.webp"
         },
         {
           "id": "kb-17",
           "kana": "ト",
           "romaji": "to",
           "meaning": "y",
-          "audio": "off"
+          "audio": "off",
+          "multimedia": null
         },
         {
           "id": "kb-18",
           "kana": "リス",
           "romaji": "risu",
           "meaning": "ardilla",
-          "audio": "off"
+          "audio": "off",
+          "multimedia": "media/pending/kb-18.webp"
         },
         {
           "id": "kb-19",
           "kana": "ト",
           "romaji": "to",
           "meaning": "y",
-          "audio": "off"
+          "audio": "off",
+          "multimedia": null
         },
         {
           "id": "kb-20",
           "kana": "キツネ",
           "romaji": "kitsune",
           "meaning": "zorro",
-          "audio": "off"
+          "audio": "off",
+          "multimedia": "media/pending/kb-20.webp"
         },
         {
           "id": "kb-21",
           "kana": "ヲ",
           "romaji": "wo",
           "meaning": "(objeto)",
-          "audio": "off"
+          "audio": "off",
+          "multimedia": null
         },
         {
           "id": "kb-22",
@@ -1727,56 +1844,64 @@
           "romaji": "mimasu",
           "meaning": "veo",
           "endsSentence": true,
-          "audio": "off"
+          "audio": "off",
+          "multimedia": "media/pending/kb-22.webp"
         },
         {
           "meaning": "autobús",
           "kana": "バス",
           "id": "kb-23",
           "audio": "off",
-          "romaji": "basu"
+          "romaji": "basu",
+          "multimedia": "media/pending/kb-23.webp"
         },
         {
           "meaning": "y",
           "kana": "と",
           "id": "kb-24",
           "audio": "off",
-          "romaji": "to"
+          "romaji": "to",
+          "multimedia": null
         },
         {
           "meaning": "taxi",
           "kana": "タクシー",
           "id": "kb-25",
           "audio": "off",
-          "romaji": "takushii"
+          "romaji": "takushii",
+          "multimedia": "media/pending/kb-25.webp"
         },
         {
           "meaning": "en",
           "kana": "で",
           "id": "kb-26",
           "audio": "off",
-          "romaji": "de"
+          "romaji": "de",
+          "multimedia": null
         },
         {
           "meaning": "supermercado",
           "kana": "スーパー",
           "id": "kb-27",
           "audio": "off",
-          "romaji": "suupaa"
+          "romaji": "suupaa",
+          "multimedia": "media/pending/kb-27.webp"
         },
         {
           "meaning": "hacia",
           "kana": "へ",
           "id": "kb-28",
           "audio": "off",
-          "romaji": "he"
+          "romaji": "he",
+          "multimedia": null
         },
         {
           "meaning": "ir",
           "kana": "いき",
           "id": "kb-29",
           "audio": "off",
-          "romaji": "iki"
+          "romaji": "iki",
+          "multimedia": "media/pending/kb-29.webp"
         },
         {
           "id": "kb-30",
@@ -1784,56 +1909,64 @@
           "romaji": "masu",
           "meaning": "verbo cortés",
           "kana": "ます",
-          "audio": "off"
+          "audio": "off",
+          "multimedia": null
         },
         {
           "meaning": "café",
           "kana": "コーヒー",
           "id": "kb-31",
           "audio": "off",
-          "romaji": "koohii"
+          "romaji": "koohii",
+          "multimedia": "media/pending/kb-31.webp"
         },
         {
           "meaning": "y",
           "kana": "と",
           "id": "kb-32",
           "audio": "off",
-          "romaji": "to"
+          "romaji": "to",
+          "multimedia": null
         },
         {
           "meaning": "pastel",
           "kana": "ケーキ",
           "id": "kb-33",
           "audio": "off",
-          "romaji": "keeki"
+          "romaji": "keeki",
+          "multimedia": "media/pending/kb-33.webp"
         },
         {
           "meaning": "y",
           "kana": "と",
           "id": "kb-34",
           "audio": "off",
-          "romaji": "to"
+          "romaji": "to",
+          "multimedia": null
         },
         {
           "meaning": "pan",
           "kana": "パン",
           "id": "kb-35",
           "audio": "off",
-          "romaji": "pan"
+          "romaji": "pan",
+          "multimedia": "media/pending/kb-35.webp"
         },
         {
           "meaning": "partícula de objeto",
           "kana": "を",
           "id": "kb-36",
           "audio": "off",
-          "romaji": "wo"
+          "romaji": "wo",
+          "multimedia": null
         },
         {
           "meaning": "comprar",
           "kana": "かい",
           "id": "kb-37",
           "audio": "off",
-          "romaji": "kai"
+          "romaji": "kai",
+          "multimedia": "media/pending/kb-37.webp"
         },
         {
           "id": "kb-38",
@@ -1841,56 +1974,64 @@
           "romaji": "masu",
           "meaning": "verbo cortés",
           "kana": "ます",
-          "audio": "off"
+          "audio": "off",
+          "multimedia": null
         },
         {
           "meaning": "casa",
           "kana": "うち",
           "id": "kb-39",
           "audio": "off",
-          "romaji": "uchi"
+          "romaji": "uchi",
+          "multimedia": "media/pending/kb-39.webp"
         },
         {
           "meaning": "en",
           "kana": "で",
           "id": "kb-40",
           "audio": "off",
-          "romaji": "de"
+          "romaji": "de",
+          "multimedia": null
         },
         {
           "meaning": "televisión",
           "kana": "テレビ",
           "id": "kb-41",
           "audio": "off",
-          "romaji": "terebi"
+          "romaji": "terebi",
+          "multimedia": "media/pending/kb-41.webp"
         },
         {
           "meaning": "y",
           "kana": "と",
           "id": "kb-42",
           "audio": "off",
-          "romaji": "to"
+          "romaji": "to",
+          "multimedia": null
         },
         {
           "meaning": "videojuego",
           "kana": "ゲーム",
           "id": "kb-43",
           "audio": "off",
-          "romaji": "geemu"
+          "romaji": "geemu",
+          "multimedia": "media/pending/kb-43.webp"
         },
         {
           "meaning": "partícula de objeto",
           "kana": "を",
           "id": "kb-44",
           "audio": "off",
-          "romaji": "wo"
+          "romaji": "wo",
+          "multimedia": null
         },
         {
           "meaning": "disfrutar",
           "kana": "たのしみ",
           "id": "kb-45",
           "audio": "off",
-          "romaji": "tanoshimi"
+          "romaji": "tanoshimi",
+          "multimedia": "media/pending/kb-45.webp"
         },
         {
           "id": "kb-46",
@@ -1898,7 +2039,8 @@
           "romaji": "masu",
           "meaning": "verbo cortés",
           "kana": "ます",
-          "audio": "off"
+          "audio": "off",
+          "multimedia": null
         }
       ]
     }

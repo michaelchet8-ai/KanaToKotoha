@@ -24,6 +24,7 @@ import {
 } from '../types/course';
 import { isAudioOff } from '../utils/audio';
 import { resolveAppUrl } from '../utils/paths';
+import { AnnouncementBanner } from './AnnouncementBanner';
 import { ModuleDivider, ModuleDividerState } from './ModuleDivider';
 
 interface LearningMapProps {
@@ -208,6 +209,8 @@ export function LearningMap({
             </button>
           </div>
         )}
+
+        <AnnouncementBanner />
 
         {/* Continuous Vertical Winding Path Across All Modules */}
         <div className="flex w-full flex-col items-center gap-8 pb-20">

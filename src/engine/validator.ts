@@ -50,6 +50,41 @@ function normalizeAudioField(value: unknown): string | undefined {
   return trimmed;
 }
 
+const SUPPORTED_MULTIMEDIA_EXT = /\.(webp|png|jpe?g|gif|mp4|webm)$/i;
+
+function parseMultimediaField(
+  value: unknown,
+  path: string,
+  errors: CourseValidationError[],
+  moduleId?: string,
+  nodeId?: string
+): string | null | undefined {
+  if (value === undefined) return undefined;
+  if (value === null) return null;
+  if (typeof value !== 'string') {
+    errors.push({
+      path,
+      moduleId,
+      nodeId,
+      message: '"multimedia" debe ser una ruta de archivo válida, null o estar omitido.',
+    });
+    return undefined;
+  }
+  const trimmed = value.trim();
+  if (!trimmed) return null;
+  const cleanPath = trimmed.split(/[?#]/, 1)[0];
+  if (!SUPPORTED_MULTIMEDIA_EXT.test(cleanPath)) {
+    errors.push({
+      path,
+      moduleId,
+      nodeId,
+      message: `Formato multimedia no soportado en "${trimmed}". Permitidos: .webp, .png, .jpg, .jpeg, .gif, .mp4, .webm.`,
+    });
+    return undefined;
+  }
+  return trimmed;
+}
+
 function parseAudioToggle(
   value: unknown,
   fallback: AudioToggle,
@@ -302,6 +337,7 @@ function validateSrsNode(
     if (!isOptionalString(rawItem.audio)) {
       errors.push({ path: `${ip}.audio`, moduleId, nodeId, message: '"audio" debe ser una cadena (URL/ruta o vacío).' });
     }
+    const multimedia = parseMultimediaField(rawItem.multimedia, `${ip}.multimedia`, errors, moduleId, nodeId);
 
     if (
       isNonEmptyString(rawItem.id) &&
@@ -315,6 +351,7 @@ function validateSrsNode(
         row: isNonEmptyString(rawItem.row) ? rawItem.row.trim() : undefined,
         hint: isNonEmptyString(rawItem.hint) ? rawItem.hint.trim() : undefined,
         audio: normalizeAudioField(rawItem.audio),
+        ...(multimedia !== undefined ? { multimedia } : {}),
       });
     }
   });
@@ -401,6 +438,7 @@ function validateWordQuizNode(
     if (!isOptionalString(rawWord.audio)) {
       errors.push({ path: `${wp}.audio`, moduleId, nodeId, message: '"audio" debe ser una cadena (URL/ruta o vacío).' });
     }
+    const multimedia = parseMultimediaField(rawWord.multimedia, `${wp}.multimedia`, errors, moduleId, nodeId);
 
     if (
       isNonEmptyString(rawWord.id) &&
@@ -414,6 +452,7 @@ function validateWordQuizNode(
         romaji: rawWord.romaji.trim(),
         meaning: rawWord.meaning.trim(),
         audio: normalizeAudioField(rawWord.audio),
+        ...(multimedia !== undefined ? { multimedia } : {}),
       });
     }
   });
@@ -529,6 +568,7 @@ function validateBossBlocksNode(
     if (!isOptionalString(rawBlock.audio)) {
       errors.push({ path: `${bp}.audio`, moduleId, nodeId, message: '"audio" debe ser una cadena (URL/ruta o vacío).' });
     }
+    const multimedia = parseMultimediaField(rawBlock.multimedia, `${bp}.multimedia`, errors, moduleId, nodeId);
 
     if (
       isNonEmptyString(rawBlock.id) &&
@@ -542,6 +582,7 @@ function validateBossBlocksNode(
         meaning: isNonEmptyString(rawBlock.meaning) ? rawBlock.meaning.trim() : undefined,
         endsSentence: Boolean(rawBlock.endsSentence),
         audio: normalizeAudioField(rawBlock.audio),
+        ...(multimedia !== undefined ? { multimedia } : {}),
       });
     }
   });

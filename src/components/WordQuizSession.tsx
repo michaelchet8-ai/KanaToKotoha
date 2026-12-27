@@ -13,6 +13,7 @@ import {
   WordQuizNode,
 } from '../types/course';
 import { isAudioOff, playSfx, speakJapanese } from '../utils/audio';
+import { MultimediaPreview } from './MultimediaPreview';
 
 interface WordQuizSessionProps {
   module: ParsedCourseModule;
@@ -415,6 +416,11 @@ export function WordQuizSession({
                   <span className="text-zinc-300">{currentResult.word.meaning}</span>
                 </p>
               </div>
+              <MultimediaPreview
+                src={currentResult.word.multimedia}
+                alt={currentResult.word.meaning}
+                className="h-14 w-14 shrink-0 border border-zinc-700/80"
+              />
             </div>
 
             <button

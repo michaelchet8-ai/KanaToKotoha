@@ -19,6 +19,7 @@ import {
   groupBlocksIntoSentences,
 } from '../engine/bossEngine';
 import { resolveAppUrl } from '../utils/paths';
+import { MultimediaPreview } from './MultimediaPreview';
 import {
   BossBlock,
   BossBlocksNode,
@@ -502,6 +503,11 @@ export function BossReadingSession({
                     {selectedBlock.kana}
                   </p>
                 </div>
+                <MultimediaPreview
+                  src={selectedBlock.multimedia}
+                  alt={selectedBlock.meaning ?? selectedBlock.kana}
+                  className="h-14 w-14 shrink-0 border border-zinc-700/80"
+                />
               </div>
 
               {resultsById[selectedBlock.id] ? (
