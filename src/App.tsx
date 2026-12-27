@@ -195,7 +195,7 @@ export default function App() {
   if (loadState.status === 'loading') {
     return (
       <div className="flex min-h-screen flex-col items-center justify-center bg-black px-4 text-center">
-        <p className="font-display text-2xl font-extrabold text-white">KanaRuta</p>
+        <p className="font-display text-2xl font-extrabold text-white">KanaToKotoha</p>
         <p className="mt-2 text-sm text-zinc-400">Cargando y validando curso JSON...</p>
       </div>
     );

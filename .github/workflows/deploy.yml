@@ -1,4 +1,4 @@
-name: Deploy KanaRuta to GitHub Pages
+name: Deploy KanaToKotoha to GitHub Pages
 
 on:
   push:

@@ -24,7 +24,7 @@ export function TopBar({ activeView, onNavigate, onContinue, hasNextNode }: TopB
             onClick={() => onNavigate('map')}
             className="font-display cursor-pointer whitespace-nowrap shrink-0 text-lg font-extrabold tracking-tight text-white transition-colors hover:text-[#58cc02] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#58cc02] sm:text-xl"
           >
-            KanaRuta
+            KanaToKotoha
           </button>
 
           <nav

@@ -1,7 +1,7 @@
 {
   "courseId": "kanaruta-basic-kana",
   "version": "1.0.0",
-  "title": "KanaRuta — Hiragana y Katakana desde cero",
+  "title": "KanaToKotoha — Hiragana y Katakana desde cero",
   "defaults": {
     "streakRequired": 3,
     "quizPassThreshold": 0.8,
