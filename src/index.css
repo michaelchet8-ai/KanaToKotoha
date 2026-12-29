@@ -110,11 +110,68 @@
   animation: gentle-shake 280ms ease-in-out;
 }
 
+/* Humorous reaction overlay animations */
+@keyframes reaction-celebrate {
+  0% {
+    transform: scale(0.84) translateY(14px);
+    opacity: 0;
+  }
+  45% {
+    transform: scale(1.06) translateY(-6px);
+    opacity: 1;
+  }
+  72% {
+    transform: scale(0.98) translateY(2px);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1) translateY(0px);
+    opacity: 1;
+  }
+}
+
+.animate-reaction-celebrate {
+  animation: reaction-celebrate 380ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes reaction-frustrated {
+  0% {
+    transform: translateY(-6px) scale(0.94);
+    opacity: 0;
+  }
+  20% {
+    transform: translateX(-8px) translateY(0px) scale(1);
+    opacity: 1;
+  }
+  38% {
+    transform: translateX(8px) translateY(2px);
+    opacity: 1;
+  }
+  56% {
+    transform: translateX(-5px) translateY(3px);
+    opacity: 1;
+  }
+  74% {
+    transform: translateX(4px) translateY(2px);
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(0px) translateY(2px);
+    opacity: 1;
+  }
+}
+
+.animate-reaction-frustrated {
+  animation: reaction-frustrated 420ms ease-out forwards;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .animate-soft-float,
   .animate-ring-pulse,
   .animate-pop-in,
-  .animate-shake {
+  .animate-shake,
+  .animate-reaction-celebrate,
+  .animate-reaction-frustrated {
     animation: none;
   }
 }

@@ -1,6 +1,6 @@
 {
-  "id": "expancion-2026-12",
+  "id": "expancion-2026-12-29",
   "enabled": true,
-  "title": "Nuevas expansiones en camino",
-  "body": "Estamos ajustando la base interna de KanaToKotoha para que, más adelante, sea posible sumar expansiones de contenido como práctica con frases, nuevas dinámicas de repaso y más apoyo visual sin que el proyecto se vuelva pesado. Estos cambios son sobre todo de estructura y orden, así que tu progreso local se mantiene intacto y por aquí iremos avisando cuando salgan nuevos paquetes."
+  "title": "Nueva actualización en KanaToKotoha",
+  "body": "Ya aplicamos varias mejoras pensadas para que practiques de verdad y no te aburras en el camino: quitamos la tira inferior de fichas en orden para evitar atajos/trampas y reforzar el recuerdo real, sumamos reacciones animadas con GIF y audio sincronizado, para celebrar rachas o romper la tensión tras varios fallos, y ajustamos la sincronía para que no se corte el audio antes de tiempo. Tu progreso local se mantiene intacto. Si tienes sugerencias o quieres contarnos qué te pareció esta actualización, pásate por el grupo de Discord y déjanos tu feedback."
 }

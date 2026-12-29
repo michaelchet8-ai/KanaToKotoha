@@ -19,7 +19,9 @@ import {
   groupBlocksIntoSentences,
 } from '../engine/bossEngine';
 import { resolveAppUrl } from '../utils/paths';
+import { useReactionTrigger } from '../utils/reactions';
 import { MultimediaPreview } from './MultimediaPreview';
+import { ReactionOverlay } from './ReactionOverlay';
 import {
   BossBlock,
   BossBlocksNode,
@@ -61,6 +63,7 @@ export function BossReadingSession({
     given: string;
   } | null>(null);
 
+  const { activeReaction, recordAnswer, dismissReaction } = useReactionTrigger(muted);
   const inputRef = useRef<HTMLInputElement>(null);
   const finishTimerRef = useRef<number | null>(null);
 
@@ -148,12 +151,15 @@ export function BossReadingSession({
     });
     setInput('');
 
-    playSfx(evalResult.correct ? 'correct' : 'wrong', muted);
-    speakJapanese(selectedBlock.kana, {
-      audioUrl: selectedBlock.audio,
-      muted,
-      rate: 0.86,
-    });
+    const reactionTriggered = recordAnswer(evalResult.correct);
+    if (!reactionTriggered) {
+      playSfx(evalResult.correct ? 'correct' : 'wrong', muted);
+      speakJapanese(selectedBlock.kana, {
+        audioUrl: selectedBlock.audio,
+        muted,
+        rate: 0.86,
+      });
+    }
 
     const nextBlock = findNextUnansweredBlock(blocks, nextResults, selectedBlock.id);
     if (!nextBlock) {
@@ -568,6 +574,12 @@ export function BossReadingSession({
           </div>
         )}
       </div>
+
+      <ReactionOverlay
+        reaction={activeReaction}
+        muted={muted}
+        onDone={dismissReaction}
+      />
     </div>
   );
 }

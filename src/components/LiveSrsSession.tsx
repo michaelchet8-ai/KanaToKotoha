@@ -17,6 +17,8 @@ import {
   SrsItem,
 } from '../types/course';
 import { isAudioOff, playSfx, speakJapanese } from '../utils/audio';
+import { useReactionTrigger } from '../utils/reactions';
+import { ReactionOverlay } from './ReactionOverlay';
 
 interface LiveSrsSessionProps {
   module: ParsedCourseModule;
@@ -60,6 +62,7 @@ export function LiveSrsSession({
   const [input, setInput] = useState('');
   const [feedback, setFeedback] = useState<SrsAnswerEvaluation | null>(null);
   const [shakeKey, setShakeKey] = useState(0);
+  const { activeReaction, recordAnswer, dismissReaction } = useReactionTrigger(muted);
 
   const inputRef = useRef<HTMLInputElement>(null);
   const currentItemId = srsState.queue[0];
@@ -142,14 +145,15 @@ export function LiveSrsSession({
     );
     setFeedback(evaluation);
 
-    const canSpeakFeedback = itemAudioEnabled && node.feedbackAudio === 'on';
+    const reactionTriggered = recordAnswer(evaluation.correct);
+    const canSpeakFeedback = itemAudioEnabled && node.feedbackAudio === 'on' && !reactionTriggered;
     if (evaluation.correct) {
-      playSfx('correct', muted);
+      if (!reactionTriggered) playSfx('correct', muted);
       if (canSpeakFeedback) {
         speakJapanese(currentItem.kana, { audioUrl: currentItem.audio, muted, rate: 0.88 });
       }
     } else {
-      playSfx('wrong', muted);
+      if (!reactionTriggered) playSfx('wrong', muted);
       if (canSpeakFeedback) {
         speakJapanese(currentItem.kana, { audioUrl: currentItem.audio, muted, rate: 0.8 });
       }
@@ -402,35 +406,6 @@ export function LiveSrsSession({
             </form>
           )}
         </div>
-
-        {/* Item ID-indexed progress strip */}
-        <div className="mt-8 flex max-w-xl flex-wrap items-center justify-center gap-1.5">
-          {node.items.map((item) => {
-            const st = srsState.itemsById[item.id] ?? { streak: 0, seen: false };
-            const isActive = item.id === currentItem.id;
-            const mastered = st.streak >= required;
-            return (
-              <div
-                key={item.id}
-                className={`flex h-9 w-9 flex-col items-center justify-center rounded-lg border font-jp text-sm font-bold transition-colors ${
-                  mastered
-                    ? 'border-[#58cc02]/50 bg-[#14220c] text-[#7ae028]'
-                    : isActive
-                      ? 'border-white bg-zinc-900 text-white'
-                      : st.seen
-                        ? 'border-zinc-700 bg-[#101318] text-zinc-200'
-                        : 'border-zinc-800/70 bg-black text-zinc-600'
-                }`}
-                title={`${item.kana}: racha ${st.streak}/${required}`}
-              >
-                <span className="leading-none">{item.kana}</span>
-                <span className="mt-0.5 text-[9px] leading-none tabular-nums opacity-75">
-                  {mastered ? '✓' : `${st.streak}/${required}`}
-                </span>
-              </div>
-            );
-          })}
-        </div>
       </div>
 
       {/* Feedback Drawer */}
@@ -498,6 +473,12 @@ export function LiveSrsSession({
           </div>
         </div>
       )}
+
+      <ReactionOverlay
+        reaction={activeReaction}
+        muted={muted}
+        onDone={dismissReaction}
+      />
     </div>
   );
 }

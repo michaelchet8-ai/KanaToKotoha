@@ -13,7 +13,9 @@ import {
   WordQuizNode,
 } from '../types/course';
 import { isAudioOff, playSfx, speakJapanese } from '../utils/audio';
+import { useReactionTrigger } from '../utils/reactions';
 import { MultimediaPreview } from './MultimediaPreview';
+import { ReactionOverlay } from './ReactionOverlay';
 
 interface WordQuizSessionProps {
   module: ParsedCourseModule;
@@ -42,6 +44,7 @@ export function WordQuizSession({
   const [records, setRecords] = useState<QuizAnswerRecord[]>([]);
   const [currentResult, setCurrentResult] = useState<QuizAnswerRecord | null>(null);
   const [finished, setFinished] = useState(false);
+  const { activeReaction, recordAnswer, dismissReaction } = useReactionTrigger(muted);
 
   const inputRef = useRef<HTMLInputElement>(null);
   const currentWord = questions[index];
@@ -80,12 +83,15 @@ export function WordQuizSession({
     setCurrentResult(rec);
     setRecords((prev) => [...prev, rec]);
 
-    playSfx(rec.correct ? 'correct' : 'wrong', muted);
-    speakJapanese(currentWord.kana, {
-      audioUrl: currentWord.audio,
-      muted,
-      rate: 0.84,
-    });
+    const reactionTriggered = recordAnswer(rec.correct);
+    if (!reactionTriggered) {
+      playSfx(rec.correct ? 'correct' : 'wrong', muted);
+      speakJapanese(currentWord.kana, {
+        audioUrl: currentWord.audio,
+        muted,
+        rate: 0.84,
+      });
+    }
   };
 
   const handleNext = useCallback(() => {
@@ -437,6 +443,12 @@ export function WordQuizSession({
           </div>
         </div>
       )}
+
+      <ReactionOverlay
+        reaction={activeReaction}
+        muted={muted}
+        onDone={dismissReaction}
+      />
     </div>
   );
 }
