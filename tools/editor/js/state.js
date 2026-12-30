@@ -7,7 +7,23 @@ export const editorState = {
   lockedIds: new Set(),
   unlockedIds: new Set(),
   history: [],
+  mediaDirHandle: null,
+  pendingMediaBlobs: new Map(), // relativePath -> { blob, filename, objectUrl }
 };
+
+export function registerPendingMediaBlob(relativePath, blob, filename) {
+  const prev = editorState.pendingMediaBlobs.get(relativePath);
+  if (prev?.objectUrl) URL.revokeObjectURL(prev.objectUrl);
+  const objectUrl = URL.createObjectURL(blob);
+  editorState.pendingMediaBlobs.set(relativePath, { blob, filename, objectUrl });
+  return objectUrl;
+}
+
+export function clearPendingMediaBlob(relativePath) {
+  const prev = editorState.pendingMediaBlobs.get(relativePath);
+  if (prev?.objectUrl) URL.revokeObjectURL(prev.objectUrl);
+  editorState.pendingMediaBlobs.delete(relativePath);
+}
 
 function deepClone(value) {
   return JSON.parse(JSON.stringify(value));

@@ -1,5 +1,11 @@
 import { editorState, getItemsKey, getNodeItems, isIdLocked } from './state.js';
-import { inferMediaType, normalizeRelativeMediaPath, resolvePreviewAssetUrl } from './media.js';
+import {
+  downloadPendingMedia,
+  extractMediaFileFromClipboard,
+  inferMediaType,
+  normalizeRelativeMediaPath,
+  resolvePreviewAssetUrl,
+} from './media.js';
 
 function el(tag, className, text) {
   const node = document.createElement(tag);
@@ -297,16 +303,107 @@ export function renderEditor(container, titleEl, badgeEl, handlers) {
     typeof item.multimedia === 'string'
       ? item.multimedia
       : item.multimedia?.url || '';
+  const mediaInput = makeTextInput(mediaUrl, (v) => {
+    const clean = normalizeRelativeMediaPath(v);
+    handlers.onUpdateItem(mod.id, node.id, item.id, 'multimedia', clean || undefined);
+  });
   grid.appendChild(
     makeField(
       'Multimedia (ruta relativa limpia, ej. assets/...)',
-      makeTextInput(mediaUrl, (v) => {
-        const clean = normalizeRelativeMediaPath(v);
-        handlers.onUpdateItem(mod.id, node.id, item.id, 'multimedia', clean || undefined);
-      }),
+      mediaInput,
       true
     )
   );
+
+  const dropzone = el('div', 'media-dropzone');
+  dropzone.tabIndex = 0;
+  dropzone.appendChild(
+    el(
+      'p',
+      'muted-text',
+      'Arrastra aquí una imagen/GIF/video o pega con Ctrl+V (PNG, JPG, WEBP, GIF, MP4, WEBM).'
+    )
+  );
+
+  const hiddenPicker = document.createElement('input');
+  hiddenPicker.type = 'file';
+  hiddenPicker.accept = 'image/png,image/jpeg,image/webp,image/gif,video/mp4,video/webm';
+  hiddenPicker.hidden = true;
+  hiddenPicker.addEventListener('change', () => {
+    const file = hiddenPicker.files?.[0];
+    if (file) handlers.onDropOrPasteMedia(mod.id, node.id, item.id, file);
+    hiddenPicker.value = '';
+  });
+  dropzone.appendChild(hiddenPicker);
+
+  const actionsRow = el('div', 'media-dropzone-actions');
+  const pickBtn = el('button', 'btn btn-sm btn-secondary', 'Elegir archivo');
+  pickBtn.type = 'button';
+  pickBtn.addEventListener('click', () => hiddenPicker.click());
+  actionsRow.appendChild(pickBtn);
+
+  if (typeof window.showDirectoryPicker === 'function') {
+    const folderBtn = el(
+      'button',
+      'btn btn-sm btn-ghost',
+      editorState.mediaDirHandle
+        ? `Carpeta: ${editorState.mediaDirHandle.name}`
+        : 'Elegir carpeta destino'
+    );
+    folderBtn.type = 'button';
+    folderBtn.addEventListener('click', () => handlers.onPickMediaFolder());
+    actionsRow.appendChild(folderBtn);
+  }
+
+  if (mediaUrl) {
+    const clearBtn = el('button', 'btn btn-sm btn-ghost', 'Limpiar');
+    clearBtn.type = 'button';
+    clearBtn.addEventListener('click', () =>
+      handlers.onClearItemMedia(mod.id, node.id, item.id, mediaUrl)
+    );
+    actionsRow.appendChild(clearBtn);
+  }
+
+  const pendingBlob = mediaUrl ? editorState.pendingMediaBlobs.get(mediaUrl) : null;
+  if (pendingBlob) {
+    const dlBtn = el('button', 'btn btn-sm btn-primary', `Descargar ${pendingBlob.filename}`);
+    dlBtn.type = 'button';
+    dlBtn.addEventListener('click', () => downloadPendingMedia(mediaUrl));
+    actionsRow.appendChild(dlBtn);
+  }
+
+  dropzone.appendChild(actionsRow);
+
+  if (pendingBlob) {
+    dropzone.appendChild(
+      el(
+        'p',
+        'media-pending-note',
+        `Archivo en memoria (${pendingBlob.filename}). Descárgalo y muévelo a public/${mediaUrl}.`
+      )
+    );
+  }
+
+  dropzone.addEventListener('dragover', (e) => {
+    e.preventDefault();
+    dropzone.classList.add('is-dragover');
+  });
+  dropzone.addEventListener('dragleave', () => dropzone.classList.remove('is-dragover'));
+  dropzone.addEventListener('drop', (e) => {
+    e.preventDefault();
+    dropzone.classList.remove('is-dragover');
+    const file = e.dataTransfer?.files?.[0];
+    if (file) handlers.onDropOrPasteMedia(mod.id, node.id, item.id, file);
+  });
+  dropzone.addEventListener('paste', (e) => {
+    const file = extractMediaFileFromClipboard(e.clipboardData);
+    if (file) {
+      e.preventDefault();
+      handlers.onDropOrPasteMedia(mod.id, node.id, item.id, file);
+    }
+  });
+
+  grid.appendChild(makeField('Carga rápida de Multimedia', dropzone, true));
 
   card.appendChild(grid);
   container.appendChild(card);

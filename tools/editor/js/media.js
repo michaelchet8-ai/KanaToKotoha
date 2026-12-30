@@ -1,5 +1,105 @@
+import {
+  clearPendingMediaBlob,
+  editorState,
+  registerPendingMediaBlob,
+} from './state.js';
+
 const SUPPORTED_EXT = /\.(webp|png|jpe?g|gif|mp4|webm)$/i;
 const EXTERNAL_PATTERN = /^(?:[a-z][a-z\d+.-]*:|\/\/)/i;
+
+export const MIME_TO_EXT = {
+  'image/png': 'png',
+  'image/jpeg': 'jpg',
+  'image/webp': 'webp',
+  'image/gif': 'gif',
+  'video/mp4': 'mp4',
+  'video/webm': 'webm',
+};
+
+export function isSupportedMediaFile(file) {
+  if (!file) return false;
+  if (file.type && MIME_TO_EXT[file.type]) return true;
+  return SUPPORTED_EXT.test(file.name || '');
+}
+
+export function buildCleanMediaFilename(itemId, file) {
+  const base = String(itemId || 'media')
+    .trim()
+    .replace(/[^a-zA-Z0-9_-]+/g, '-')
+    .replace(/^-+|-+$/g, '') || 'media';
+
+  let ext = file?.type ? MIME_TO_EXT[file.type] : '';
+  if (!ext && file?.name) {
+    const m = file.name.match(/\.([a-zA-Z0-9]+)$/);
+    if (m) ext = m[1].toLowerCase();
+  }
+  if (ext === 'jpeg') ext = 'jpg';
+  return `${base}.${ext || 'png'}`;
+}
+
+export async function pickMediaDirectory() {
+  if (typeof window.showDirectoryPicker !== 'function') {
+    return null;
+  }
+  const handle = await window.showDirectoryPicker({ mode: 'readwrite' });
+  editorState.mediaDirHandle = handle;
+  return handle;
+}
+
+export async function processMediaFile(file, itemId, targetFolder = 'assets/media') {
+  if (!isSupportedMediaFile(file)) {
+    throw new Error(
+      'Formato no soportado. Usa PNG, JPEG, WEBP, GIF, MP4 o WEBM.'
+    );
+  }
+
+  const filename = buildCleanMediaFilename(itemId, file);
+  const cleanFolder = normalizeRelativeMediaPath(targetFolder).replace(/\/+$/, '');
+  const relativePath = cleanFolder ? `${cleanFolder}/${filename}` : filename;
+
+  if (editorState.mediaDirHandle) {
+    try {
+      const fileHandle = await editorState.mediaDirHandle.getFileHandle(filename, {
+        create: true,
+      });
+      const writable = await fileHandle.createWritable();
+      await writable.write(file);
+      await writable.close();
+      clearPendingMediaBlob(relativePath);
+      return { relativePath, filename, savedToDisk: true };
+    } catch {
+      // Fallback to in-memory blob if directory permission was revoked
+    }
+  }
+
+  registerPendingMediaBlob(relativePath, file, filename);
+  return { relativePath, filename, savedToDisk: false };
+}
+
+export function downloadPendingMedia(relativePath) {
+  const entry = editorState.pendingMediaBlobs.get(relativePath);
+  if (!entry) return false;
+  const a = document.createElement('a');
+  a.href = entry.objectUrl;
+  a.download = entry.filename;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  return true;
+}
+
+export function extractMediaFileFromClipboard(clipboardData) {
+  if (!clipboardData) return null;
+  const items = Array.from(clipboardData.items || []);
+  for (const item of items) {
+    if (item.kind === 'file') {
+      const file = item.getAsFile();
+      if (isSupportedMediaFile(file)) return file;
+    }
+  }
+  const files = Array.from(clipboardData.files || []);
+  return files.find((f) => isSupportedMediaFile(f)) || null;
+}
 
 /**
  * Normalizes a relative multimedia path for clean JSON storage:
@@ -57,6 +157,8 @@ export function validateMediaPath(rawValue) {
 export function resolvePreviewAssetUrl(relativePath) {
   const clean = normalizeRelativeMediaPath(relativePath);
   if (!clean) return '';
+  const staged = editorState.pendingMediaBlobs.get(clean);
+  if (staged?.objectUrl) return staged.objectUrl;
   if (EXTERNAL_PATTERN.test(clean)) return clean;
   return `/public/${clean}`;
 }

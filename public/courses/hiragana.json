@@ -31,7 +31,8 @@
           "romaji": "a",
           "row": "Vocales",
           "hint": "Como la «a» en casa.",
-          "audio": "on"
+          "audio": "on",
+          "multimedia": "assets/media/h-a.gif"
         },
         {
           "id": "h-i",

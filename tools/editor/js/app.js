@@ -1,4 +1,5 @@
 import {
+  clearPendingMediaBlob,
   editorState,
   getNodeItems,
   loadCourseIntoState,
@@ -7,6 +8,11 @@ import {
   unlockId,
 } from './state.js';
 import { exportCourseFiles, importCourseFromFileList, loadCourseFromRepo } from './io.js';
+import {
+  extractMediaFileFromClipboard,
+  pickMediaDirectory,
+  processMediaFile,
+} from './media.js';
 import { validateCourse } from './validator.js';
 import { renderEditor, renderPreview, renderTree, renderValidation } from './ui.js';
 
@@ -149,7 +155,48 @@ const handlers = {
     editorState.selection = { type: 'item', moduleId, nodeId, itemId: id };
     refreshAll();
   },
+  async onDropOrPasteMedia(moduleId, nodeId, itemId, file) {
+    try {
+      const result = await processMediaFile(file, itemId);
+      snapshotHistory();
+      const node = editorState.modulesById[moduleId].nodes.find((n) => n.id === nodeId);
+      const item = node ? getNodeItems(node).find((i) => i.id === itemId) : null;
+      if (item) {
+        item.multimedia = result.relativePath;
+      }
+      refreshAll();
+    } catch (err) {
+      alert(err instanceof Error ? err.message : String(err));
+    }
+  },
+  async onPickMediaFolder() {
+    try {
+      await pickMediaDirectory();
+      refreshAll();
+    } catch (err) {
+      if (err && err.name !== 'AbortError') {
+        alert(err instanceof Error ? err.message : String(err));
+      }
+    }
+  },
+  onClearItemMedia(moduleId, nodeId, itemId, prevUrl) {
+    snapshotHistory();
+    if (prevUrl) clearPendingMediaBlob(prevUrl);
+    const node = editorState.modulesById[moduleId].nodes.find((n) => n.id === nodeId);
+    const item = node ? getNodeItems(node).find((i) => i.id === itemId) : null;
+    if (item) delete item.multimedia;
+    refreshAll();
+  },
 };
+
+dom.editorBody.addEventListener('paste', (e) => {
+  if (editorState.selection?.type !== 'item') return;
+  const file = extractMediaFileFromClipboard(e.clipboardData);
+  if (!file) return;
+  e.preventDefault();
+  const { moduleId, nodeId, itemId } = editorState.selection;
+  void handlers.onDropOrPasteMedia(moduleId, nodeId, itemId, file);
+});
 
 function refreshLiveFeedback() {
   const issues = validateCourse(editorState.manifest, editorState.modulesById);
