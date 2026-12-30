@@ -7,6 +7,7 @@ import { KanaChartView } from './components/KanaChartView';
 import { LearningMap } from './components/LearningMap';
 import { LiveSrsSession } from './components/LiveSrsSession';
 import { ProgressView } from './components/ProgressView';
+import { ReactionOverlay } from './components/ReactionOverlay';
 import { TopBar } from './components/TopBar';
 import { WordQuizSession } from './components/WordQuizSession';
 import { loadCourseFromManifest } from './engine/loader';
@@ -31,6 +32,7 @@ import {
   UserProgressV2,
 } from './types/course';
 import { initSpeechVoices, playSfx, stopJapaneseSpeech } from './utils/audio';
+import { useReactionTrigger } from './utils/reactions';
 
 type LoadState =
   | { status: 'loading' }
@@ -50,6 +52,9 @@ export default function App() {
   const [activeTarget, setActiveTarget] = useState<ActiveTarget | null>(null);
   const [openChestModuleId, setOpenChestModuleId] = useState<string | null>(null);
   const [devModalOpen, setDevModalOpen] = useState(false);
+  const { activeReaction, recordAnswer, dismissReaction } = useReactionTrigger(
+    progress.soundMuted
+  );
 
   const loadCourse = useCallback(async () => {
     setLoadState({ status: 'loading' });
@@ -130,24 +135,31 @@ export default function App() {
 
   const handleOpenNode = useCallback(
     (mod: ParsedCourseModule, node: ParsedCourseNode) => {
+      stopJapaneseSpeech();
+      dismissReaction();
       playSfx('click', progress.soundMuted);
       setActiveModuleId(mod.id);
       setActiveTarget({ moduleId: mod.id, nodeId: node.id });
     },
-    [progress.soundMuted]
+    [progress.soundMuted, dismissReaction]
   );
 
   const handleExitSession = useCallback(() => {
     stopJapaneseSpeech();
+    dismissReaction();
     setActiveTarget(null);
     setActiveView('map');
-  }, []);
+  }, [dismissReaction]);
 
-  const handleNavigate = useCallback((view: AppView) => {
-    stopJapaneseSpeech();
-    setActiveTarget(null);
-    setActiveView(view);
-  }, []);
+  const handleNavigate = useCallback(
+    (view: AppView) => {
+      stopJapaneseSpeech();
+      dismissReaction();
+      setActiveTarget(null);
+      setActiveView(view);
+    },
+    [dismissReaction]
+  );
 
   const handleSaveSrsItems = useCallback(
     (
@@ -183,6 +195,7 @@ export default function App() {
 
   const handleResetProgress = useCallback(() => {
     stopJapaneseSpeech();
+    dismissReaction();
     setProgress(createInitialProgress());
     setActiveTarget(null);
     setOpenChestModuleId(null);
@@ -190,7 +203,7 @@ export default function App() {
     if (loadState.status === 'ready') {
       setActiveModuleId(loadState.course.modules[0]?.id ?? '');
     }
-  }, [loadState]);
+  }, [loadState, dismissReaction]);
 
   if (loadState.status === 'loading') {
     return (
@@ -240,6 +253,7 @@ export default function App() {
       <main className="pb-20 sm:pb-0">
         {activeModule && activeNode && activeNode.type === 'live_srs' ? (
           <LiveSrsSession
+            key={`${activeModule.id}:${activeNode.id}`}
             module={activeModule}
             node={activeNode}
             matchMode={course.defaults.romajiMatchMode}
@@ -249,27 +263,32 @@ export default function App() {
             )}
             muted={progress.soundMuted}
             onToggleMute={handleToggleMute}
+            onAnswerResult={recordAnswer}
             onSaveItems={handleSaveSrsItems}
             onComplete={handleCompleteSrs}
             onExit={handleExitSession}
           />
         ) : activeModule && activeNode && activeNode.type === 'word_quiz' ? (
           <WordQuizSession
+            key={`${activeModule.id}:${activeNode.id}`}
             module={activeModule}
             node={activeNode}
             matchMode={course.defaults.romajiMatchMode}
             muted={progress.soundMuted}
             onToggleMute={handleToggleMute}
+            onAnswerResult={recordAnswer}
             onFinish={handleFinishScoredNode}
             onExit={handleExitSession}
           />
         ) : activeModule && activeNode && activeNode.type === 'boss_blocks' ? (
           <BossReadingSession
+            key={`${activeModule.id}:${activeNode.id}`}
             module={activeModule}
             node={activeNode}
             matchMode={course.defaults.romajiMatchMode}
             muted={progress.soundMuted}
             onToggleMute={handleToggleMute}
+            onAnswerResult={recordAnswer}
             onFinish={handleFinishScoredNode}
             onExit={handleExitSession}
           />
@@ -326,6 +345,12 @@ export default function App() {
           onClose={() => setDevModalOpen(false)}
         />
       )}
+
+      <ReactionOverlay
+        reaction={activeReaction}
+        muted={progress.soundMuted}
+        onDone={dismissReaction}
+      />
     </div>
   );
 }

@@ -19,9 +19,7 @@ import {
   groupBlocksIntoSentences,
 } from '../engine/bossEngine';
 import { resolveAppUrl } from '../utils/paths';
-import { useReactionTrigger } from '../utils/reactions';
 import { MultimediaPreview } from './MultimediaPreview';
-import { ReactionOverlay } from './ReactionOverlay';
 import {
   BossBlock,
   BossBlocksNode,
@@ -36,6 +34,7 @@ interface BossReadingSessionProps {
   matchMode: RomajiMatchMode;
   muted: boolean;
   onToggleMute: () => void;
+  onAnswerResult?: (correct: boolean) => boolean;
   onFinish: (moduleId: string, nodeId: string, scoreRatio: number, passed: boolean) => void;
   onExit: () => void;
 }
@@ -46,6 +45,7 @@ export function BossReadingSession({
   matchMode,
   muted,
   onToggleMute,
+  onAnswerResult,
   onFinish,
   onExit,
 }: BossReadingSessionProps) {
@@ -63,7 +63,6 @@ export function BossReadingSession({
     given: string;
   } | null>(null);
 
-  const { activeReaction, recordAnswer, dismissReaction } = useReactionTrigger(muted);
   const inputRef = useRef<HTMLInputElement>(null);
   const finishTimerRef = useRef<number | null>(null);
 
@@ -151,7 +150,7 @@ export function BossReadingSession({
     });
     setInput('');
 
-    const reactionTriggered = recordAnswer(evalResult.correct);
+    const reactionTriggered = onAnswerResult ? onAnswerResult(evalResult.correct) : false;
     if (!reactionTriggered) {
       playSfx(evalResult.correct ? 'correct' : 'wrong', muted);
       speakJapanese(selectedBlock.kana, {
@@ -574,12 +573,6 @@ export function BossReadingSession({
           </div>
         )}
       </div>
-
-      <ReactionOverlay
-        reaction={activeReaction}
-        muted={muted}
-        onDone={dismissReaction}
-      />
     </div>
   );
 }

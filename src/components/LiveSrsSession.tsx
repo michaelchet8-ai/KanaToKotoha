@@ -17,8 +17,6 @@ import {
   SrsItem,
 } from '../types/course';
 import { isAudioOff, playSfx, speakJapanese } from '../utils/audio';
-import { useReactionTrigger } from '../utils/reactions';
-import { ReactionOverlay } from './ReactionOverlay';
 
 interface LiveSrsSessionProps {
   module: ParsedCourseModule;
@@ -28,6 +26,7 @@ interface LiveSrsSessionProps {
   nodeCompleted?: boolean;
   muted: boolean;
   onToggleMute: () => void;
+  onAnswerResult?: (correct: boolean) => boolean;
   onSaveItems: (
     moduleId: string,
     nodeId: string,
@@ -46,6 +45,7 @@ export function LiveSrsSession({
   nodeCompleted = false,
   muted,
   onToggleMute,
+  onAnswerResult,
   onSaveItems,
   onComplete,
   onExit,
@@ -62,7 +62,6 @@ export function LiveSrsSession({
   const [input, setInput] = useState('');
   const [feedback, setFeedback] = useState<SrsAnswerEvaluation | null>(null);
   const [shakeKey, setShakeKey] = useState(0);
-  const { activeReaction, recordAnswer, dismissReaction } = useReactionTrigger(muted);
 
   const inputRef = useRef<HTMLInputElement>(null);
   const currentItemId = srsState.queue[0];
@@ -145,7 +144,7 @@ export function LiveSrsSession({
     );
     setFeedback(evaluation);
 
-    const reactionTriggered = recordAnswer(evaluation.correct);
+    const reactionTriggered = onAnswerResult ? onAnswerResult(evaluation.correct) : false;
     const canSpeakFeedback = itemAudioEnabled && node.feedbackAudio === 'on' && !reactionTriggered;
     if (evaluation.correct) {
       if (!reactionTriggered) playSfx('correct', muted);
@@ -473,12 +472,6 @@ export function LiveSrsSession({
           </div>
         </div>
       )}
-
-      <ReactionOverlay
-        reaction={activeReaction}
-        muted={muted}
-        onDone={dismissReaction}
-      />
     </div>
   );
 }
