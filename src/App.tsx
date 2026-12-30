@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react';
+import { ReactElement, useCallback, useEffect, useState } from 'react';
 import { BossReadingSession } from './components/BossReadingSession';
 import { ChestModal } from './components/ChestModal';
 import { CourseErrorScreen } from './components/CourseErrorScreen';
@@ -24,6 +24,7 @@ import {
 } from './engine/progressEngine';
 import {
   AppView,
+  CourseNodeType,
   CourseValidationError,
   ItemProgressState,
   ParsedCourse,
@@ -58,7 +59,7 @@ export default function App() {
 
   const loadCourse = useCallback(async () => {
     setLoadState({ status: 'loading' });
-    const result = await loadCourseFromManifest('/courses/manifest.json');
+    const result = await loadCourseFromManifest('courses/manifest.json');
     if (!result.ok) {
       setLoadState({ status: 'error', errors: result.errors });
       return;
@@ -241,6 +242,61 @@ export default function App() {
     }
   };
 
+  const sessionRenderers: {
+    [K in CourseNodeType]: (
+      mod: ParsedCourseModule,
+      node: Extract<ParsedCourseNode, { type: K }>
+    ) => ReactElement;
+  } = {
+    live_srs: (mod, node) => (
+      <LiveSrsSession
+        key={`${mod.id}:${node.id}`}
+        module={mod}
+        node={node}
+        savedItems={getSrsItemsProgress(progress, mod.id, node.id)}
+        nodeCompleted={Boolean(progress.modules[mod.id]?.nodes[node.id]?.completed)}
+        muted={progress.soundMuted}
+        onToggleMute={handleToggleMute}
+        onAnswerResult={recordAnswer}
+        onSaveItems={handleSaveSrsItems}
+        onComplete={handleCompleteSrs}
+        onExit={handleExitSession}
+      />
+    ),
+    word_quiz: (mod, node) => (
+      <WordQuizSession
+        key={`${mod.id}:${node.id}`}
+        module={mod}
+        node={node}
+        muted={progress.soundMuted}
+        onToggleMute={handleToggleMute}
+        onAnswerResult={recordAnswer}
+        onFinish={handleFinishScoredNode}
+        onExit={handleExitSession}
+      />
+    ),
+    boss_blocks: (mod, node) => (
+      <BossReadingSession
+        key={`${mod.id}:${node.id}`}
+        module={mod}
+        node={node}
+        muted={progress.soundMuted}
+        onToggleMute={handleToggleMute}
+        onAnswerResult={recordAnswer}
+        onFinish={handleFinishScoredNode}
+        onExit={handleExitSession}
+      />
+    ),
+  };
+
+  const renderActiveSession = (mod: ParsedCourseModule, node: ParsedCourseNode) => {
+    const renderer = sessionRenderers[node.type] as (
+      m: ParsedCourseModule,
+      n: ParsedCourseNode
+    ) => ReactElement;
+    return renderer(mod, node);
+  };
+
   return (
     <div className="min-h-screen bg-black text-zinc-100">
       <TopBar
@@ -251,47 +307,8 @@ export default function App() {
       />
 
       <main className="pb-20 sm:pb-0">
-        {activeModule && activeNode && activeNode.type === 'live_srs' ? (
-          <LiveSrsSession
-            key={`${activeModule.id}:${activeNode.id}`}
-            module={activeModule}
-            node={activeNode}
-            matchMode={course.defaults.romajiMatchMode}
-            savedItems={getSrsItemsProgress(progress, activeModule.id, activeNode.id)}
-            nodeCompleted={Boolean(
-              progress.modules[activeModule.id]?.nodes[activeNode.id]?.completed
-            )}
-            muted={progress.soundMuted}
-            onToggleMute={handleToggleMute}
-            onAnswerResult={recordAnswer}
-            onSaveItems={handleSaveSrsItems}
-            onComplete={handleCompleteSrs}
-            onExit={handleExitSession}
-          />
-        ) : activeModule && activeNode && activeNode.type === 'word_quiz' ? (
-          <WordQuizSession
-            key={`${activeModule.id}:${activeNode.id}`}
-            module={activeModule}
-            node={activeNode}
-            matchMode={course.defaults.romajiMatchMode}
-            muted={progress.soundMuted}
-            onToggleMute={handleToggleMute}
-            onAnswerResult={recordAnswer}
-            onFinish={handleFinishScoredNode}
-            onExit={handleExitSession}
-          />
-        ) : activeModule && activeNode && activeNode.type === 'boss_blocks' ? (
-          <BossReadingSession
-            key={`${activeModule.id}:${activeNode.id}`}
-            module={activeModule}
-            node={activeNode}
-            matchMode={course.defaults.romajiMatchMode}
-            muted={progress.soundMuted}
-            onToggleMute={handleToggleMute}
-            onAnswerResult={recordAnswer}
-            onFinish={handleFinishScoredNode}
-            onExit={handleExitSession}
-          />
+        {activeModule && activeNode ? (
+          renderActiveSession(activeModule, activeNode)
         ) : (
           <>
             {activeView === 'map' && (

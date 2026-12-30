@@ -1,5 +1,5 @@
-import { ItemProgressState, LiveSrsNode, RomajiMatchMode, SrsItem } from '../types/course';
-import { isExactRomajiMatch, normalizeExactRomaji } from './romaji';
+import { ItemProgressState, LiveSrsNode, SrsItem } from '../types/course';
+import { AnswerEvaluator, getEvaluatorForMode, normalizeExactRomaji } from './romaji';
 
 /**
  * Pure Live SRS engine — zero React/DOM dependencies.
@@ -83,10 +83,10 @@ export function evaluateSrsAnswer(
   state: SrsSessionState,
   item: SrsItem,
   rawInput: string,
-  matchMode: RomajiMatchMode = 'exact_lowercase_trimmed'
+  evaluator: AnswerEvaluator = getEvaluatorForMode(item.inputMode)
 ): SrsAnswerEvaluation {
   const given = normalizeExactRomaji(rawInput);
-  const correct = isExactRomajiMatch(rawInput, item.romaji, matchMode);
+  const correct = evaluator(rawInput, item.romaji);
   const prevStreak = state.itemsById[item.id]?.streak ?? 0;
   const nextStreak = correct ? Math.min(state.streakRequired, prevStreak + 1) : 0;
 

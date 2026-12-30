@@ -1,5 +1,5 @@
-import { QuizWord, RomajiMatchMode, WordQuizNode } from '../types/course';
-import { isExactRomajiMatch, normalizeExactRomaji } from './romaji';
+import { QuizWord, WordQuizNode } from '../types/course';
+import { AnswerEvaluator, getEvaluatorForMode, normalizeExactRomaji } from './romaji';
 
 /**
  * Pure word_quiz engine — zero React/DOM dependencies.
@@ -31,12 +31,12 @@ export function pickQuizWords(node: WordQuizNode, rng: () => number = Math.rando
 export function evaluateQuizAnswer(
   word: QuizWord,
   rawInput: string,
-  matchMode: RomajiMatchMode = 'exact_lowercase_trimmed'
+  evaluator: AnswerEvaluator = getEvaluatorForMode(word.inputMode)
 ): QuizAnswerRecord {
   return {
     word,
     given: normalizeExactRomaji(rawInput),
-    correct: isExactRomajiMatch(rawInput, word.romaji, matchMode),
+    correct: evaluator(rawInput, word.romaji),
   };
 }
 

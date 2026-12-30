@@ -1,16 +1,21 @@
 import {
   AudioToggle,
+  BaseKanaItem,
   BossBlock,
   BossBlocksNode,
   CourseDefaults,
   CourseManifest,
   CourseManifestModuleRef,
   CourseValidationError,
+  InputMode,
   LiveSrsNode,
   MilestoneChest,
+  MultimediaField,
+  MultimediaType,
   ParsedCourse,
   ParsedCourseModule,
   ParsedCourseNode,
+  PromptMode,
   QuizWord,
   ScriptType,
   SrsItem,
@@ -51,27 +56,17 @@ function normalizeAudioField(value: unknown): string | undefined {
 }
 
 const SUPPORTED_MULTIMEDIA_EXT = /\.(webp|png|jpe?g|gif|mp4|webm)$/i;
+const VALID_MULTIMEDIA_TYPES = new Set<MultimediaType>(['image', 'gif', 'video']);
+const VALID_PROMPT_MODES = new Set<PromptMode>(['kana', 'meaning', 'audio']);
+const VALID_INPUT_MODES = new Set<InputMode>(['romaji', 'tile_bank']);
 
-function parseMultimediaField(
-  value: unknown,
+function validateMultimediaUrl(
+  trimmed: string,
   path: string,
   errors: CourseValidationError[],
   moduleId?: string,
   nodeId?: string
-): string | null | undefined {
-  if (value === undefined) return undefined;
-  if (value === null) return null;
-  if (typeof value !== 'string') {
-    errors.push({
-      path,
-      moduleId,
-      nodeId,
-      message: '"multimedia" debe ser una ruta de archivo válida, null o estar omitido.',
-    });
-    return undefined;
-  }
-  const trimmed = value.trim();
-  if (!trimmed) return null;
+): boolean {
   const cleanPath = trimmed.split(/[?#]/, 1)[0];
   if (!SUPPORTED_MULTIMEDIA_EXT.test(cleanPath)) {
     errors.push({
@@ -80,9 +75,347 @@ function parseMultimediaField(
       nodeId,
       message: `Formato multimedia no soportado en "${trimmed}". Permitidos: .webp, .png, .jpg, .jpeg, .gif, .mp4, .webm.`,
     });
+    return false;
+  }
+  return true;
+}
+
+function parseMultimediaField(
+  value: unknown,
+  path: string,
+  errors: CourseValidationError[],
+  moduleId?: string,
+  nodeId?: string
+): MultimediaField | undefined {
+  if (value === undefined) return undefined;
+  if (value === null) return null;
+
+  if (typeof value === 'string') {
+    const trimmed = value.trim();
+    if (!trimmed) return null;
+    if (!validateMultimediaUrl(trimmed, path, errors, moduleId, nodeId)) {
+      return undefined;
+    }
+    return trimmed;
+  }
+
+  if (isRecord(value)) {
+    const rawType = typeof value.type === 'string' ? value.type.trim().toLowerCase() : '';
+    const rawUrl = typeof value.url === 'string' ? value.url.trim() : '';
+    let valid = true;
+
+    if (!VALID_MULTIMEDIA_TYPES.has(rawType as MultimediaType)) {
+      errors.push({
+        path: `${path}.type`,
+        moduleId,
+        nodeId,
+        message: 'multimedia.type debe ser "image", "gif" o "video".',
+      });
+      valid = false;
+    }
+    if (!rawUrl) {
+      errors.push({
+        path: `${path}.url`,
+        moduleId,
+        nodeId,
+        message: 'multimedia.url debe ser una ruta no vacía.',
+      });
+      valid = false;
+    } else if (!validateMultimediaUrl(rawUrl, `${path}.url`, errors, moduleId, nodeId)) {
+      valid = false;
+    }
+    if (value.alt !== undefined && typeof value.alt !== 'string') {
+      errors.push({
+        path: `${path}.alt`,
+        moduleId,
+        nodeId,
+        message: 'multimedia.alt debe ser una cadena de texto.',
+      });
+      valid = false;
+    }
+
+    if (!valid) return undefined;
+    return {
+      type: rawType as MultimediaType,
+      url: rawUrl,
+      ...(isNonEmptyString(value.alt) ? { alt: value.alt.trim() } : {}),
+    };
+  }
+
+  errors.push({
+    path,
+    moduleId,
+    nodeId,
+    message: '"multimedia" debe ser una ruta de archivo válida, un objeto { type, url, alt? }, null o estar omitido.',
+  });
+  return undefined;
+}
+
+function parsePromptMode(
+  value: unknown,
+  path: string,
+  errors: CourseValidationError[],
+  moduleId?: string,
+  nodeId?: string
+): PromptMode | undefined {
+  if (value === undefined) return undefined;
+  if (typeof value === 'string' && VALID_PROMPT_MODES.has(value.trim() as PromptMode)) {
+    return value.trim() as PromptMode;
+  }
+  errors.push({
+    path,
+    moduleId,
+    nodeId,
+    message: 'promptMode debe ser "kana", "meaning" o "audio".',
+  });
+  return undefined;
+}
+
+function parseInputMode(
+  value: unknown,
+  path: string,
+  errors: CourseValidationError[],
+  moduleId?: string,
+  nodeId?: string
+): InputMode | undefined {
+  if (value === undefined) return undefined;
+  if (typeof value === 'string' && VALID_INPUT_MODES.has(value.trim() as InputMode)) {
+    return value.trim() as InputMode;
+  }
+  errors.push({
+    path,
+    moduleId,
+    nodeId,
+    message: 'inputMode debe ser "romaji" o "tile_bank".',
+  });
+  return undefined;
+}
+
+function parseUnlockAfter(
+  value: unknown,
+  path: string,
+  errors: CourseValidationError[],
+  moduleId?: string,
+  nodeId?: string
+): string[] | undefined {
+  if (value === undefined) return undefined;
+  if (!Array.isArray(value)) {
+    errors.push({
+      path,
+      moduleId,
+      nodeId,
+      message: 'unlockAfter debe ser un array de IDs (cadenas no vacías).',
+    });
     return undefined;
   }
-  return trimmed;
+  const ids: string[] = [];
+  value.forEach((entry, idx) => {
+    if (!isNonEmptyString(entry)) {
+      errors.push({
+        path: `${path}[${idx}]`,
+        moduleId,
+        nodeId,
+        message: 'Cada entrada en unlockAfter debe ser un ID no vacío.',
+      });
+      return;
+    }
+    ids.push(entry.trim());
+  });
+  return ids.length > 0 ? ids : undefined;
+}
+
+function parseTileOptions(
+  value: unknown,
+  path: string,
+  errors: CourseValidationError[],
+  moduleId?: string,
+  nodeId?: string
+): string[] | undefined {
+  if (value === undefined) return undefined;
+  if (!Array.isArray(value)) {
+    errors.push({
+      path,
+      moduleId,
+      nodeId,
+      message: 'tileOptions debe ser un array de opciones de texto.',
+    });
+    return undefined;
+  }
+  const opts: string[] = [];
+  value.forEach((entry, idx) => {
+    if (!isNonEmptyString(entry)) {
+      errors.push({
+        path: `${path}[${idx}]`,
+        moduleId,
+        nodeId,
+        message: 'Cada opción en tileOptions debe ser texto no vacío.',
+      });
+      return;
+    }
+    opts.push(entry.trim());
+  });
+  return opts.length > 0 ? opts : undefined;
+}
+
+function parseNodePhaseAudio(
+  node: Record<string, unknown>,
+  nodePath: string,
+  defaults: CourseDefaults,
+  errors: CourseValidationError[],
+  moduleId: string,
+  nodeId: string
+): { introAudio: AudioToggle; practiceAudio: AudioToggle; feedbackAudio: AudioToggle } {
+  return {
+    introAudio: parseAudioToggle(
+      node.introAudio,
+      defaults.introAudio,
+      `${nodePath}.introAudio`,
+      errors,
+      moduleId,
+      nodeId
+    ),
+    practiceAudio: parseAudioToggle(
+      node.practiceAudio,
+      defaults.practiceAudio,
+      `${nodePath}.practiceAudio`,
+      errors,
+      moduleId,
+      nodeId
+    ),
+    feedbackAudio: parseAudioToggle(
+      node.feedbackAudio,
+      defaults.feedbackAudio,
+      `${nodePath}.feedbackAudio`,
+      errors,
+      moduleId,
+      nodeId
+    ),
+  };
+}
+
+function parseNodeCommonFields(
+  node: Record<string, unknown>,
+  nodePath: string,
+  errors: CourseValidationError[],
+  moduleId: string,
+  nodeId: string
+) {
+  const unlockAfter = parseUnlockAfter(node.unlockAfter, `${nodePath}.unlockAfter`, errors, moduleId, nodeId);
+  const promptMode = parsePromptMode(node.promptMode, `${nodePath}.promptMode`, errors, moduleId, nodeId);
+  const inputMode = parseInputMode(node.inputMode, `${nodePath}.inputMode`, errors, moduleId, nodeId);
+  const showHint = typeof node.showHint === 'boolean' ? node.showHint : undefined;
+  if (node.showHint !== undefined && typeof node.showHint !== 'boolean') {
+    errors.push({
+      path: `${nodePath}.showHint`,
+      moduleId,
+      nodeId,
+      message: 'showHint debe ser booleano (true o false).',
+    });
+  }
+  const multimedia = parseMultimediaField(node.multimedia, `${nodePath}.multimedia`, errors, moduleId, nodeId);
+  return {
+    ...(unlockAfter ? { unlockAfter } : {}),
+    ...(promptMode ? { promptMode } : {}),
+    ...(inputMode ? { inputMode } : {}),
+    ...(showHint !== undefined ? { showHint } : {}),
+    ...(multimedia !== undefined ? { multimedia } : {}),
+  };
+}
+
+/**
+ * Shared validator for BaseKanaItem across live_srs, word_quiz, boss_blocks, and future CMS nodes.
+ */
+export function validateBaseKanaItem(
+  rawItem: unknown,
+  itemPath: string,
+  seenIds: Set<string>,
+  errors: CourseValidationError[],
+  options: {
+    moduleId: string;
+    nodeId: string;
+    itemLabel: string;
+    requireMeaning?: boolean;
+  }
+): BaseKanaItem | null {
+  const { moduleId, nodeId, itemLabel, requireMeaning = false } = options;
+
+  if (!isRecord(rawItem)) {
+    errors.push({ path: itemPath, moduleId, nodeId, message: `Cada ${itemLabel} debe ser un objeto.` });
+    return null;
+  }
+
+  if (!isNonEmptyString(rawItem.id)) {
+    errors.push({ path: `${itemPath}.id`, moduleId, nodeId, message: `Falta "id" en ${itemLabel}.` });
+  } else if (seenIds.has(rawItem.id)) {
+    errors.push({
+      path: `${itemPath}.id`,
+      moduleId,
+      nodeId,
+      message: `ID de ${itemLabel} duplicado en nodo "${nodeId}": "${rawItem.id}".`,
+    });
+  } else {
+    seenIds.add(rawItem.id);
+  }
+
+  if (!isNonEmptyString(rawItem.kana)) {
+    errors.push({ path: `${itemPath}.kana`, moduleId, nodeId, message: `Falta "kana" en ${itemLabel}.` });
+  }
+  if (!isNonEmptyString(rawItem.romaji)) {
+    errors.push({ path: `${itemPath}.romaji`, moduleId, nodeId, message: `Falta "romaji" en ${itemLabel}.` });
+  }
+  if (requireMeaning && !isNonEmptyString(rawItem.meaning)) {
+    errors.push({
+      path: `${itemPath}.meaning`,
+      moduleId,
+      nodeId,
+      message: `Falta "meaning" en ${itemLabel}.`,
+    });
+  }
+  if (!isOptionalString(rawItem.audio)) {
+    errors.push({
+      path: `${itemPath}.audio`,
+      moduleId,
+      nodeId,
+      message: '"audio" debe ser una cadena (URL/ruta o vacío).',
+    });
+  }
+
+  const multimedia = parseMultimediaField(rawItem.multimedia, `${itemPath}.multimedia`, errors, moduleId, nodeId);
+  const promptMode = parsePromptMode(rawItem.promptMode, `${itemPath}.promptMode`, errors, moduleId, nodeId);
+  const inputMode = parseInputMode(rawItem.inputMode, `${itemPath}.inputMode`, errors, moduleId, nodeId);
+  const tileOptions = parseTileOptions(rawItem.tileOptions, `${itemPath}.tileOptions`, errors, moduleId, nodeId);
+
+  if (rawItem.showHint !== undefined && typeof rawItem.showHint !== 'boolean') {
+    errors.push({
+      path: `${itemPath}.showHint`,
+      moduleId,
+      nodeId,
+      message: 'showHint debe ser booleano (true o false).',
+    });
+  }
+
+  if (
+    !isNonEmptyString(rawItem.id) ||
+    !isNonEmptyString(rawItem.kana) ||
+    !isNonEmptyString(rawItem.romaji) ||
+    (requireMeaning && !isNonEmptyString(rawItem.meaning))
+  ) {
+    return null;
+  }
+
+  return {
+    id: rawItem.id.trim(),
+    kana: rawItem.kana.trim(),
+    romaji: rawItem.romaji.trim(),
+    meaning: isNonEmptyString(rawItem.meaning) ? rawItem.meaning.trim() : undefined,
+    hint: isNonEmptyString(rawItem.hint) ? rawItem.hint.trim() : undefined,
+    audio: normalizeAudioField(rawItem.audio),
+    ...(multimedia !== undefined ? { multimedia } : {}),
+    ...(promptMode ? { promptMode } : {}),
+    ...(inputMode ? { inputMode } : {}),
+    ...(typeof rawItem.showHint === 'boolean' ? { showHint: rawItem.showHint } : {}),
+    ...(tileOptions ? { tileOptions } : {}),
+  };
 }
 
 function parseAudioToggle(
@@ -228,8 +561,14 @@ export function validateManifest(raw: unknown): ValidationResult<CourseManifest>
         errors.push({ path: `${p}.path`, message: 'Falta "path" válido para cargar el JSON del módulo.' });
       }
 
+      const unlockAfter = parseUnlockAfter(entry.unlockAfter, `${p}.unlockAfter`, errors);
+
       if (isNonEmptyString(entry.id) && isNonEmptyString(entry.path)) {
-        modules.push({ id: entry.id.trim(), path: entry.path.trim() });
+        modules.push({
+          id: entry.id.trim(),
+          path: entry.path.trim(),
+          ...(unlockAfter ? { unlockAfter } : {}),
+        });
       }
     });
   }
@@ -271,30 +610,8 @@ function validateSrsNode(
     }
   }
 
-  const introAudio = parseAudioToggle(
-    node.introAudio,
-    defaults.introAudio,
-    `${nodePath}.introAudio`,
-    errors,
-    moduleId,
-    nodeId
-  );
-  const practiceAudio = parseAudioToggle(
-    node.practiceAudio,
-    defaults.practiceAudio,
-    `${nodePath}.practiceAudio`,
-    errors,
-    moduleId,
-    nodeId
-  );
-  const feedbackAudio = parseAudioToggle(
-    node.feedbackAudio,
-    defaults.feedbackAudio,
-    `${nodePath}.feedbackAudio`,
-    errors,
-    moduleId,
-    nodeId
-  );
+  const phaseAudio = parseNodePhaseAudio(node, nodePath, defaults, errors, moduleId, nodeId);
+  const commonFields = parseNodeCommonFields(node, nodePath, errors, moduleId, nodeId);
 
   if (!Array.isArray(node.items) || node.items.length === 0) {
     errors.push({
@@ -310,50 +627,17 @@ function validateSrsNode(
   const items: SrsItem[] = [];
 
   node.items.forEach((rawItem, idx) => {
-    const ip = `${nodePath}.items[${idx}]`;
-    if (!isRecord(rawItem)) {
-      errors.push({ path: ip, moduleId, nodeId, message: 'Cada ítem SRS debe ser un objeto.' });
-      return;
-    }
-    if (!isNonEmptyString(rawItem.id)) {
-      errors.push({ path: `${ip}.id`, moduleId, nodeId, message: 'Falta "id" en ítem SRS.' });
-    } else if (seenItemIds.has(rawItem.id)) {
-      errors.push({
-        path: `${ip}.id`,
-        moduleId,
-        nodeId,
-        message: `ID de ítem duplicado en nodo "${nodeId}": "${rawItem.id}".`,
-      });
-    } else {
-      seenItemIds.add(rawItem.id);
-    }
-
-    if (!isNonEmptyString(rawItem.kana)) {
-      errors.push({ path: `${ip}.kana`, moduleId, nodeId, message: 'Falta "kana" en ítem SRS.' });
-    }
-    if (!isNonEmptyString(rawItem.romaji)) {
-      errors.push({ path: `${ip}.romaji`, moduleId, nodeId, message: 'Falta "romaji" en ítem SRS.' });
-    }
-    if (!isOptionalString(rawItem.audio)) {
-      errors.push({ path: `${ip}.audio`, moduleId, nodeId, message: '"audio" debe ser una cadena (URL/ruta o vacío).' });
-    }
-    const multimedia = parseMultimediaField(rawItem.multimedia, `${ip}.multimedia`, errors, moduleId, nodeId);
-
-    if (
-      isNonEmptyString(rawItem.id) &&
-      isNonEmptyString(rawItem.kana) &&
-      isNonEmptyString(rawItem.romaji)
-    ) {
-      items.push({
-        id: rawItem.id.trim(),
-        kana: rawItem.kana.trim(),
-        romaji: rawItem.romaji.trim(),
-        row: isNonEmptyString(rawItem.row) ? rawItem.row.trim() : undefined,
-        hint: isNonEmptyString(rawItem.hint) ? rawItem.hint.trim() : undefined,
-        audio: normalizeAudioField(rawItem.audio),
-        ...(multimedia !== undefined ? { multimedia } : {}),
-      });
-    }
+    const base = validateBaseKanaItem(rawItem, `${nodePath}.items[${idx}]`, seenItemIds, errors, {
+      moduleId,
+      nodeId,
+      itemLabel: 'ítem SRS',
+    });
+    if (!base) return;
+    const rawRecord = rawItem as Record<string, unknown>;
+    items.push({
+      ...base,
+      row: isNonEmptyString(rawRecord.row) ? rawRecord.row.trim() : undefined,
+    });
   });
 
   if (items.length === 0) return null;
@@ -364,9 +648,8 @@ function validateSrsNode(
     title: node.title as string,
     subtitle: isNonEmptyString(node.subtitle) ? node.subtitle.trim() : `${items.length} caracteres · Racha de ${streakRequired}`,
     streakRequired,
-    introAudio,
-    practiceAudio,
-    feedbackAudio,
+    ...phaseAudio,
+    ...commonFields,
     items,
   };
 }
@@ -394,6 +677,9 @@ function validateWordQuizNode(
     }
   }
 
+  const phaseAudio = parseNodePhaseAudio(node, nodePath, defaults, errors, moduleId, nodeId);
+  const commonFields = parseNodeCommonFields(node, nodePath, errors, moduleId, nodeId);
+
   if (!Array.isArray(node.words) || node.words.length === 0) {
     errors.push({
       path: `${nodePath}.words`,
@@ -408,53 +694,17 @@ function validateWordQuizNode(
   const words: QuizWord[] = [];
 
   node.words.forEach((rawWord, idx) => {
-    const wp = `${nodePath}.words[${idx}]`;
-    if (!isRecord(rawWord)) {
-      errors.push({ path: wp, moduleId, nodeId, message: 'Cada palabra del quiz debe ser un objeto.' });
-      return;
-    }
-    if (!isNonEmptyString(rawWord.id)) {
-      errors.push({ path: `${wp}.id`, moduleId, nodeId, message: 'Falta "id" en palabra.' });
-    } else if (seenWordIds.has(rawWord.id)) {
-      errors.push({
-        path: `${wp}.id`,
-        moduleId,
-        nodeId,
-        message: `ID de palabra duplicado en nodo "${nodeId}": "${rawWord.id}".`,
-      });
-    } else {
-      seenWordIds.add(rawWord.id);
-    }
-
-    if (!isNonEmptyString(rawWord.kana)) {
-      errors.push({ path: `${wp}.kana`, moduleId, nodeId, message: 'Falta "kana" en palabra.' });
-    }
-    if (!isNonEmptyString(rawWord.romaji)) {
-      errors.push({ path: `${wp}.romaji`, moduleId, nodeId, message: 'Falta "romaji" en palabra.' });
-    }
-    if (!isNonEmptyString(rawWord.meaning)) {
-      errors.push({ path: `${wp}.meaning`, moduleId, nodeId, message: 'Falta "meaning" en palabra de word_quiz.' });
-    }
-    if (!isOptionalString(rawWord.audio)) {
-      errors.push({ path: `${wp}.audio`, moduleId, nodeId, message: '"audio" debe ser una cadena (URL/ruta o vacío).' });
-    }
-    const multimedia = parseMultimediaField(rawWord.multimedia, `${wp}.multimedia`, errors, moduleId, nodeId);
-
-    if (
-      isNonEmptyString(rawWord.id) &&
-      isNonEmptyString(rawWord.kana) &&
-      isNonEmptyString(rawWord.romaji) &&
-      isNonEmptyString(rawWord.meaning)
-    ) {
-      words.push({
-        id: rawWord.id.trim(),
-        kana: rawWord.kana.trim(),
-        romaji: rawWord.romaji.trim(),
-        meaning: rawWord.meaning.trim(),
-        audio: normalizeAudioField(rawWord.audio),
-        ...(multimedia !== undefined ? { multimedia } : {}),
-      });
-    }
+    const base = validateBaseKanaItem(rawWord, `${nodePath}.words[${idx}]`, seenWordIds, errors, {
+      moduleId,
+      nodeId,
+      itemLabel: 'palabra de word_quiz',
+      requireMeaning: true,
+    });
+    if (!base) return;
+    words.push({
+      ...base,
+      meaning: base.meaning!,
+    });
   });
 
   if (words.length === 0) return null;
@@ -491,6 +741,8 @@ function validateWordQuizNode(
       : `Audio y lectura · Mín. ${Math.round(passThreshold * 100)}%`,
     passThreshold,
     sampleSize,
+    ...phaseAudio,
+    ...commonFields,
     words,
   };
 }
@@ -518,6 +770,9 @@ function validateBossBlocksNode(
     }
   }
 
+  const phaseAudio = parseNodePhaseAudio(node, nodePath, defaults, errors, moduleId, nodeId);
+  const commonFields = parseNodeCommonFields(node, nodePath, errors, moduleId, nodeId);
+
   if (!isNonEmptyString(node.translation)) {
     errors.push({
       path: `${nodePath}.translation`,
@@ -541,50 +796,17 @@ function validateBossBlocksNode(
   const blocks: BossBlock[] = [];
 
   node.blocks.forEach((rawBlock, idx) => {
-    const bp = `${nodePath}.blocks[${idx}]`;
-    if (!isRecord(rawBlock)) {
-      errors.push({ path: bp, moduleId, nodeId, message: 'Cada bloque debe ser un objeto.' });
-      return;
-    }
-    if (!isNonEmptyString(rawBlock.id)) {
-      errors.push({ path: `${bp}.id`, moduleId, nodeId, message: 'Falta "id" en bloque.' });
-    } else if (seenBlockIds.has(rawBlock.id)) {
-      errors.push({
-        path: `${bp}.id`,
-        moduleId,
-        nodeId,
-        message: `ID de bloque duplicado en nodo "${nodeId}": "${rawBlock.id}".`,
-      });
-    } else {
-      seenBlockIds.add(rawBlock.id);
-    }
-
-    if (!isNonEmptyString(rawBlock.kana)) {
-      errors.push({ path: `${bp}.kana`, moduleId, nodeId, message: 'Falta "kana" en bloque.' });
-    }
-    if (!isNonEmptyString(rawBlock.romaji)) {
-      errors.push({ path: `${bp}.romaji`, moduleId, nodeId, message: 'Falta "romaji" en bloque.' });
-    }
-    if (!isOptionalString(rawBlock.audio)) {
-      errors.push({ path: `${bp}.audio`, moduleId, nodeId, message: '"audio" debe ser una cadena (URL/ruta o vacío).' });
-    }
-    const multimedia = parseMultimediaField(rawBlock.multimedia, `${bp}.multimedia`, errors, moduleId, nodeId);
-
-    if (
-      isNonEmptyString(rawBlock.id) &&
-      isNonEmptyString(rawBlock.kana) &&
-      isNonEmptyString(rawBlock.romaji)
-    ) {
-      blocks.push({
-        id: rawBlock.id.trim(),
-        kana: rawBlock.kana.trim(),
-        romaji: rawBlock.romaji.trim(),
-        meaning: isNonEmptyString(rawBlock.meaning) ? rawBlock.meaning.trim() : undefined,
-        endsSentence: Boolean(rawBlock.endsSentence),
-        audio: normalizeAudioField(rawBlock.audio),
-        ...(multimedia !== undefined ? { multimedia } : {}),
-      });
-    }
+    const base = validateBaseKanaItem(rawBlock, `${nodePath}.blocks[${idx}]`, seenBlockIds, errors, {
+      moduleId,
+      nodeId,
+      itemLabel: 'bloque',
+    });
+    if (!base) return;
+    const rawRecord = rawBlock as Record<string, unknown>;
+    blocks.push({
+      ...base,
+      endsSentence: Boolean(rawRecord.endsSentence),
+    });
   });
 
   if (blocks.length === 0) return null;
@@ -603,6 +825,8 @@ function validateBossBlocksNode(
     translation: isNonEmptyString(node.translation) ? node.translation.trim() : '',
     passThreshold,
     audio: normalizeAudioField(node.audio),
+    ...phaseAudio,
+    ...commonFields,
     blocks,
   };
 }
@@ -731,6 +955,12 @@ export function validateModule(
         isNonEmptyString(c.rewardTitle) &&
         isNonEmptyString(c.rewardText)
       ) {
+        const chestMultimedia = parseMultimediaField(
+          c.multimedia,
+          `${basePath}.milestoneChest.multimedia`,
+          errors,
+          expectedId
+        );
         milestoneChest = {
           id: c.id.trim(),
           title: c.title.trim(),
@@ -738,6 +968,7 @@ export function validateModule(
           rewardTitle: c.rewardTitle.trim(),
           rewardText: c.rewardText.trim(),
           imageUrl: isNonEmptyString(c.imageUrl) ? c.imageUrl.trim() : undefined,
+          ...(chestMultimedia !== undefined ? { multimedia: chestMultimedia } : {}),
         };
       }
     }
@@ -802,6 +1033,8 @@ export function validateModule(
   const themeColor = (raw.themeColor as string).trim();
   const script = raw.script as ScriptType;
 
+  const unlockAfter = parseUnlockAfter(raw.unlockAfter, `${basePath}.unlockAfter`, errors, expectedId);
+
   return {
     ok: true,
     value: {
@@ -821,6 +1054,7 @@ export function validateModule(
       mascotUrl: isNonEmptyString(raw.mascotUrl) ? raw.mascotUrl.trim() : undefined,
       bossMascotUrl: isNonEmptyString(raw.bossMascotUrl) ? raw.bossMascotUrl.trim() : undefined,
       milestoneChest,
+      ...(unlockAfter ? { unlockAfter } : {}),
       nodes,
     },
   };
@@ -861,6 +1095,50 @@ export function buildParsedCourse(
       }
     }
   }
+  // Validate optional unlockAfter dependency references (modules and intra-module nodes)
+  const moduleIds = new Set(modules.map((m) => m.id));
+  for (const mod of modules) {
+    if (mod.unlockAfter) {
+      for (const depId of mod.unlockAfter) {
+        if (depId === mod.id) {
+          errors.push({
+            path: `modules.${mod.id}.unlockAfter`,
+            moduleId: mod.id,
+            message: `El módulo "${mod.id}" no puede depender de sí mismo en unlockAfter.`,
+          });
+        } else if (!moduleIds.has(depId)) {
+          errors.push({
+            path: `modules.${mod.id}.unlockAfter`,
+            moduleId: mod.id,
+            message: `El módulo "${mod.id}" referencia un unlockAfter inexistente: "${depId}".`,
+          });
+        }
+      }
+    }
+    const modNodeIds = new Set(mod.nodes.map((n) => n.id));
+    for (const node of mod.nodes) {
+      if (node.unlockAfter) {
+        for (const depNodeId of node.unlockAfter) {
+          if (depNodeId === node.id) {
+            errors.push({
+              path: `modules.${mod.id}.nodes.${node.id}.unlockAfter`,
+              moduleId: mod.id,
+              nodeId: node.id,
+              message: `El nodo "${node.id}" no puede depender de sí mismo en unlockAfter.`,
+            });
+          } else if (!modNodeIds.has(depNodeId)) {
+            errors.push({
+              path: `modules.${mod.id}.nodes.${node.id}.unlockAfter`,
+              moduleId: mod.id,
+              nodeId: node.id,
+              message: `El nodo "${node.id}" referencia un unlockAfter inexistente en el módulo "${mod.id}": "${depNodeId}".`,
+            });
+          }
+        }
+      }
+    }
+  }
+
   if (errors.length > 0) return { ok: false, errors };
 
   return {

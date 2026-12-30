@@ -6,15 +6,15 @@
   "description": "Los 46 caracteres básicos, dakuten/handakuten, yōon y lectura real sin pistas de audio.",
   "themeColor": "#58cc02",
   "themeColorDark": "#46a302",
-  "mascotUrl": "/src/assets/images/mascot_hiragana_fox_1798316768668.jpg",
-  "bossMascotUrl": "/src/assets/images/boss_shiba_scroll_1798316769605.jpg",
+  "mascotUrl": "src/assets/images/mascot_hiragana_fox_1798316768668.jpg",
+  "bossMascotUrl": "src/assets/images/boss_shiba_scroll_1798316769605.jpg",
   "milestoneChest": {
     "id": "h-chest-reward",
     "title": "Cofre de Hiragana",
     "subtitle": "Recompensa por completar todas las tandas y pruebas",
     "rewardTitle": "¡Hiragana completo dominado!",
     "rewardText": "Has superado los 46 básicos, dakuten/handakuten y yōon. Ya estás listo para leer el relato completo en Hiragana y desafiar al Jefe Final.",
-    "imageUrl": "/assets/aistudio/pngwing.com_b8c03d5f.png"
+    "imageUrl": "assets/aistudio/pngwing.com_b8c03d5f.png"
   },
   "nodes": [
     {

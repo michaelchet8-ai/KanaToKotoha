@@ -14,11 +14,11 @@
   "modules": [
     {
       "id": "hiragana-basic",
-      "path": "/courses/hiragana.json"
+      "path": "courses/hiragana.json"
     },
     {
       "id": "katakana-basic",
-      "path": "/courses/katakana.json"
+      "path": "courses/katakana.json"
     }
   ]
 }

@@ -136,6 +136,44 @@ export function isAudioOff(audioSetting?: string): boolean {
   return typeof audioSetting === 'string' && audioSetting.trim().toLowerCase() === 'off';
 }
 
+/**
+ * Checks whether audio is enabled for a card/phase based solely on course settings
+ * (item `audio` field + node/course phase toggle), independent of global mute.
+ */
+export function isPhaseAudioAllowed(
+  itemAudio?: string,
+  nodePhaseToggle?: 'on' | 'off'
+): boolean {
+  if (isAudioOff(itemAudio)) return false;
+  if (nodePhaseToggle === 'off') return false;
+  return true;
+}
+
+/**
+ * Unified gate deciding whether audio should actually play right now for a given phase.
+ */
+export function shouldPlayPhaseAudio(
+  itemAudio: string | undefined,
+  nodePhaseToggle: 'on' | 'off' | undefined,
+  muted: boolean
+): boolean {
+  if (muted) return false;
+  return isPhaseAudioAllowed(itemAudio, nodePhaseToggle);
+}
+
+/**
+ * Unified gate for post-answer feedback audio, preventing overlap with humorous reaction clips.
+ */
+export function shouldPlayFeedbackAudio(
+  itemAudio: string | undefined,
+  feedbackToggle: 'on' | 'off' | undefined,
+  muted: boolean,
+  reactionTriggered: boolean
+): boolean {
+  if (reactionTriggered) return false;
+  return shouldPlayPhaseAudio(itemAudio, feedbackToggle, muted);
+}
+
 export function resolveAudioSetting(audioSetting?: string): { enabled: boolean; url?: string } {
   const trimmed = audioSetting?.trim();
   if (!trimmed) {

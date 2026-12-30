@@ -1,14 +1,12 @@
 import { useEffect, useRef, useState } from 'react';
 import {
-  BookOpen,
   Check,
-  Crown,
   Gift,
-  Headphones,
   Lock,
   Volume2,
   VolumeX,
 } from 'lucide-react';
+import { getNodeMeta } from '../engine/nodeRegistry';
 import {
   getNodeAccessStatus,
   getNodeProgress,
@@ -22,7 +20,6 @@ import {
   ParsedCourseNode,
   UserProgressV2,
 } from '../types/course';
-import { isAudioOff } from '../utils/audio';
 import { resolveAppUrl } from '../utils/paths';
 import { AnnouncementBanner } from './AnnouncementBanner';
 import { ModuleDivider, ModuleDividerState } from './ModuleDivider';
@@ -60,20 +57,6 @@ function useIsMobile(breakpoint = 640): boolean {
   return isMobile;
 }
 
-function getNodeIcon(node: ParsedCourseNode) {
-  switch (node.type) {
-    case 'live_srs':
-      return BookOpen;
-    case 'word_quiz': {
-      const allWordsSilent =
-        node.words.length > 0 && node.words.every((w) => isAudioOff(w.audio));
-      return allWordsSilent ? BookOpen : Headphones;
-    }
-    case 'boss_blocks':
-      return Crown;
-  }
-}
-
 interface PathEntry {
   kind: 'node' | 'chest';
   key: string;
@@ -90,7 +73,8 @@ function buildVisualPathEntries(mod: ParsedCourseModule, reverseWave: boolean): 
   let insertedChest = false;
 
   for (const node of mod.nodes) {
-    if (chest && !insertedChest && node.type === 'boss_blocks') {
+    const meta = getNodeMeta(node.type);
+    if (chest && !insertedChest && meta.isBoss) {
       entries.push({
         kind: 'chest',
         key: `chest-${chest.id}`,
@@ -104,10 +88,9 @@ function buildVisualPathEntries(mod: ParsedCourseModule, reverseWave: boolean): 
       kind: 'node',
       key: node.id,
       node,
-      offsetX:
-        node.type === 'boss_blocks'
-          ? 0
-          : (ZIGZAG_PATTERN[waveIdx % ZIGZAG_PATTERN.length] ?? 0) * sign,
+      offsetX: meta.centerOnMap
+        ? 0
+        : (ZIGZAG_PATTERN[waveIdx % ZIGZAG_PATTERN.length] ?? 0) * sign,
     });
     waveIdx++;
   }
@@ -130,7 +113,7 @@ function buildLockedModuleMessage(
   if (!prevMod) {
     return `Completa el módulo anterior para desbloquear ${currentMod.title}.`;
   }
-  const bossNode = [...prevMod.nodes].reverse().find((n) => n.type === 'boss_blocks');
+  const bossNode = [...prevMod.nodes].reverse().find((n) => getNodeMeta(n.type).isBoss);
   if (bossNode) {
     return `Completa ${bossNode.title} para desbloquear ${currentMod.title}.`;
   }
@@ -230,7 +213,7 @@ export function LearningMap({
             const svgHeight = Math.max(220, (entries.length - 1) * verticalStep + 120);
             const getEntryX = (entry: PathEntry, idx: number) => {
               if (!isMobile) return svgCenterX + entry.offsetX;
-              if (entry.node?.type === 'boss_blocks') return 64;
+              if (entry.node && getNodeMeta(entry.node.type).centerOnMap) return 64;
               return MOBILE_PATH_X[idx % MOBILE_PATH_X.length] ?? 64;
             };
 
@@ -461,36 +444,29 @@ export function LearningMap({
                       }
 
                       const node = entry.node!;
+                      const meta = getNodeMeta(node.type);
                       const status = getNodeAccessStatus(course, mod, node.id, progress);
                       const nodeProg = getNodeProgress(progress, mod.id, node.id);
                       const isLocked = status === 'locked';
                       const isCompleted = status === 'completed';
                       const isCurrent = status === 'current';
                       const isUnlocked = !isLocked;
-                      const Icon = getNodeIcon(node);
+                      const Icon = meta.getIcon(node);
 
-                      let faceColor = '#1e2329';
-                      let bevelColor = '#121519';
-                      let iconColor = '#525866';
-
-                      if (node.type === 'boss_blocks' && isUnlocked) {
-                        faceColor = '#ffc800';
-                        bevelColor = '#c99700';
-                        iconColor = '#1f1600';
-                      } else if (isUnlocked) {
-                        faceColor = mod.themeColor;
-                        bevelColor = mod.themeColorDark;
-                        iconColor = '#061302';
-                      }
+                      const accentColor = meta.getAccentColor(mod);
+                      const faceColor = isUnlocked ? accentColor : '#1e2329';
+                      const bevelColor = isUnlocked ? meta.getBevelColor(mod) : '#121519';
+                      const iconColor = isUnlocked ? meta.getIconColor() : '#525866';
 
                       const bestPct =
                         nodeProg.bestScore !== undefined
                           ? Math.round(nodeProg.bestScore * 100)
                           : undefined;
+                      const passThreshold = meta.getPassThreshold(node);
                       const thresholdPct =
-                        node.type === 'live_srs'
-                          ? undefined
-                          : Math.round(node.passThreshold * 100);
+                        passThreshold !== undefined
+                          ? Math.round(passThreshold * 100)
+                          : undefined;
 
                       return (
                         <div key={entry.key}>
@@ -506,10 +482,8 @@ export function LearningMap({
                               <div
                                 className="pointer-events-none absolute -top-10 left-1/2 z-10 -translate-x-1/2 whitespace-nowrap rounded-lg border bg-[#0f1318] px-2 py-0.5 text-[11px] font-bold shadow-lg sm:-top-12 sm:px-2.5 sm:py-1 sm:text-xs"
                                 style={{
-                                  borderColor:
-                                    node.type === 'boss_blocks' ? '#ffc800' : mod.themeColor,
-                                  color:
-                                    node.type === 'boss_blocks' ? '#ffd84d' : mod.themeColor,
+                                  borderColor: accentColor,
+                                  color: meta.isBoss ? '#ffd84d' : accentColor,
                                 }}
                               >
                                 Empezar
@@ -525,8 +499,7 @@ export function LearningMap({
                                 <span
                                   className="animate-ring-pulse h-full w-full rounded-full border-[3px]"
                                   style={{
-                                    borderColor:
-                                      node.type === 'boss_blocks' ? '#ffc800' : mod.themeColor,
+                                    borderColor: accentColor,
                                   }}
                                 />
                               </span>

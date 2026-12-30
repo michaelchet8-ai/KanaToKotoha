@@ -1,10 +1,8 @@
 import { FormEvent, useEffect, useMemo, useRef, useState } from 'react';
 import {
-  ArrowLeft,
   Check,
   Crown,
   Play,
-  RotateCcw,
   Square,
   Volume2,
   VolumeX,
@@ -18,20 +16,28 @@ import {
   findNextUnansweredBlock,
   groupBlocksIntoSentences,
 } from '../engine/bossEngine';
-import { resolveAppUrl } from '../utils/paths';
-import { MultimediaPreview } from './MultimediaPreview';
 import {
   BossBlock,
   BossBlocksNode,
   ParsedCourseModule,
-  RomajiMatchMode,
 } from '../types/course';
-import { isAudioOff, playSfx, speakJapanese, stopJapaneseSpeech } from '../utils/audio';
+import {
+  isAudioOff,
+  isPhaseAudioAllowed,
+  playSfx,
+  shouldPlayFeedbackAudio,
+  shouldPlayPhaseAudio,
+  speakJapanese,
+  stopJapaneseSpeech,
+} from '../utils/audio';
+import { resolveAppUrl } from '../utils/paths';
+import { ExercisePromptInput } from './ExercisePromptInput';
+import { MultimediaPreview } from './MultimediaPreview';
+import { SessionHeader, SessionResultShell } from './SessionShell';
 
 interface BossReadingSessionProps {
   module: ParsedCourseModule;
   node: BossBlocksNode;
-  matchMode: RomajiMatchMode;
   muted: boolean;
   onToggleMute: () => void;
   onAnswerResult?: (correct: boolean) => boolean;
@@ -42,7 +48,6 @@ interface BossReadingSessionProps {
 export function BossReadingSession({
   module,
   node,
-  matchMode,
   muted,
   onToggleMute,
   onAnswerResult,
@@ -63,7 +68,6 @@ export function BossReadingSession({
     given: string;
   } | null>(null);
 
-  const inputRef = useRef<HTMLInputElement>(null);
   const finishTimerRef = useRef<number | null>(null);
 
   const clearFinishTimer = () => {
@@ -88,8 +92,10 @@ export function BossReadingSession({
 
   const fullJapaneseText = useMemo(() => buildFullPassageText(blocks), [blocks]);
   const sentences = useMemo(() => groupBlocksIntoSentences(blocks), [blocks]);
-  const fullAudioEnabled = !isAudioOff(node.audio);
-  const selectedAudioEnabled = selectedBlock ? !isAudioOff(selectedBlock.audio) : false;
+  const fullAudioEnabled = isPhaseAudioAllowed(node.audio, node.introAudio);
+  const selectedAudioEnabled = selectedBlock
+    ? isPhaseAudioAllowed(selectedBlock.audio, node.practiceAudio)
+    : false;
 
   useEffect(() => {
     return () => {
@@ -98,18 +104,13 @@ export function BossReadingSession({
     };
   }, []);
 
-  useEffect(() => {
-    if (!finished && selectedBlock && !resultsById[selectedBlock.id]) {
-      inputRef.current?.focus();
-    }
-  }, [selectedBlock, finished, resultsById]);
-
   const handleToggleFullAudio = () => {
     if (isPlayingFull) {
       stopJapaneseSpeech();
       setIsPlayingFull(false);
       return;
     }
+    if (!shouldPlayPhaseAudio(node.audio, node.introAudio, muted)) return;
     setIsPlayingFull(true);
     speakJapanese(fullJapaneseText, {
       audioUrl: node.audio,
@@ -126,18 +127,20 @@ export function BossReadingSession({
     }
     setSelectedId(block.id);
     setInput('');
-    speakJapanese(block.kana, {
-      audioUrl: block.audio,
-      muted,
-      rate: 0.86,
-    });
+    if (shouldPlayPhaseAudio(block.audio, node.practiceAudio, muted)) {
+      speakJapanese(block.kana, {
+        audioUrl: block.audio,
+        muted,
+        rate: 0.86,
+      });
+    }
   };
 
   const handleValidateBlock = (e: FormEvent) => {
     e.preventDefault();
     if (!selectedBlock || resultsById[selectedBlock.id] || !input.trim()) return;
 
-    const evalResult = evaluateBossBlockAnswer(selectedBlock, input, matchMode);
+    const evalResult = evaluateBossBlockAnswer(selectedBlock, input);
     const nextResults: Record<string, BossBlockResult> = {
       ...resultsById,
       [selectedBlock.id]: evalResult,
@@ -153,6 +156,10 @@ export function BossReadingSession({
     const reactionTriggered = onAnswerResult ? onAnswerResult(evalResult.correct) : false;
     if (!reactionTriggered) {
       playSfx(evalResult.correct ? 'correct' : 'wrong', muted);
+    }
+    if (
+      shouldPlayFeedbackAudio(selectedBlock.audio, node.feedbackAudio, muted, reactionTriggered)
+    ) {
       speakJapanese(selectedBlock.kana, {
         audioUrl: selectedBlock.audio,
         muted,
@@ -186,37 +193,44 @@ export function BossReadingSession({
     setFinished(false);
   };
 
+  const handleExitClean = () => {
+    clearFinishTimer();
+    stopJapaneseSpeech();
+    onExit();
+  };
+
   if (finished) {
     return (
-      <div className="mx-auto flex min-h-[calc(100vh-4rem)] max-w-2xl flex-col items-center justify-center px-4 py-10 text-center">
-        {module.bossMascotUrl ? (
-          <div className="h-32 w-32">
-            <img
-              src={resolveAppUrl(module.bossMascotUrl)}
-              alt="Guardián del Jefe Final"
-              referrerPolicy="no-referrer"
-              className="h-full w-full object-contain mix-blend-lighten"
-            />
-          </div>
-        ) : (
-          <div className="flex h-24 w-24 items-center justify-center rounded-full bg-amber-500/20 text-amber-400">
-            <Crown className="h-12 w-12" />
-          </div>
-        )}
-
-        <p className="mt-4 text-xs font-bold tracking-wider text-amber-400 uppercase">
-          {node.title}
-        </p>
-        <h1 className="font-display mt-2 text-3xl font-extrabold text-white sm:text-4xl">
-          {currentOutcome.passed ? '¡Jefe Final vencido!' : 'Sigue practicando'}
-        </h1>
-        <p className="mt-2 font-display text-5xl font-extrabold tabular-nums text-white">
-          {currentOutcome.scorePercent}%
-        </p>
-        <p className="mt-1 text-sm text-zinc-300 tabular-nums">
-          {currentOutcome.correctCount} de {currentOutcome.total} bloques correctos · Meta: {thresholdPct}%
-        </p>
-
+      <SessionResultShell
+        icon={
+          module.bossMascotUrl ? (
+            <div className="h-32 w-32">
+              <img
+                src={resolveAppUrl(module.bossMascotUrl)}
+                alt="Guardián del Jefe Final"
+                referrerPolicy="no-referrer"
+                className="h-full w-full object-contain mix-blend-lighten"
+              />
+            </div>
+          ) : (
+            <div className="flex h-24 w-24 items-center justify-center rounded-full bg-amber-500/20 text-amber-400">
+              <Crown className="h-12 w-12" />
+            </div>
+          )
+        }
+        eyebrow={node.title}
+        eyebrowClassName="mt-4 text-xs font-bold tracking-wider text-amber-400 uppercase"
+        title={currentOutcome.passed ? '¡Jefe Final vencido!' : 'Sigue practicando'}
+        scorePercent={currentOutcome.scorePercent}
+        subtitle={`${currentOutcome.correctCount} de ${currentOutcome.total} bloques correctos · Meta: ${thresholdPct}%`}
+        accentColor="#ffc800"
+        accentColorDark="#c99700"
+        primaryTextClass="text-[#1c1500]"
+        showRetry={!currentOutcome.passed}
+        retryLabel="Reintentar lectura"
+        onRetry={handleRetry}
+        onExit={onExit}
+      >
         {currentOutcome.passed && (
           <div className="mt-6 w-full max-w-lg rounded-2xl border border-amber-500/40 bg-[#171204] p-5 text-left">
             <p className="text-xs font-bold text-amber-400">
@@ -276,77 +290,21 @@ export function BossReadingSession({
             </div>
           </div>
         )}
-
-        <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
-          {!currentOutcome.passed && (
-            <button
-              type="button"
-              onClick={handleRetry}
-              className="btn-3d cursor-pointer rounded-2xl bg-[#ffc800] px-7 py-3.5 text-sm font-extrabold text-[#1c1500] shadow-[0_5px_0_#c99700]"
-            >
-              Reintentar lectura
-            </button>
-          )}
-          <button
-            type="button"
-            onClick={onExit}
-            className={`btn-3d cursor-pointer rounded-2xl px-8 py-3.5 text-sm font-extrabold ${
-              currentOutcome.passed
-                ? 'bg-[#ffc800] text-[#1c1500] shadow-[0_5px_0_#c99700]'
-                : 'border border-zinc-700 bg-zinc-900 text-zinc-200 hover:bg-zinc-800 shadow-none'
-            }`}
-          >
-            Volver a la ruta
-          </button>
-        </div>
-      </div>
+      </SessionResultShell>
     );
   }
 
   return (
     <div className="min-h-[calc(100vh-4rem)] bg-black pb-12">
-      <div className="mx-auto flex w-full max-w-4xl items-center gap-4 px-4 pt-5 pb-3 sm:px-6">
-        <button
-          type="button"
-          onClick={() => {
-            clearFinishTimer();
-            stopJapaneseSpeech();
-            onExit();
-          }}
-          aria-label="Salir a la ruta"
-          className="flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center rounded-xl border border-zinc-800 bg-[#0e1116] text-zinc-300 hover:bg-zinc-900 hover:text-white"
-        >
-          <ArrowLeft className="h-5 w-5" />
-        </button>
-
-        <div className="flex-1">
-          <div className="h-3 overflow-hidden rounded-full bg-zinc-900">
-            <div
-              className="h-full rounded-full bg-[#ffc800] transition-all duration-300"
-              style={{
-                width: `${Math.round((answeredCount / blocks.length) * 100)}%`,
-              }}
-            />
-          </div>
-        </div>
-
-        <span className="tabular-nums whitespace-nowrap text-xs font-bold text-zinc-300 sm:text-sm">
-          {answeredCount}/{blocks.length} bloques
-        </span>
-
-        <button
-          type="button"
-          onClick={onToggleMute}
-          aria-label={muted ? 'Activar audio' : 'Silenciar audio'}
-          className="flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center rounded-xl border border-zinc-800 bg-[#0e1116] text-zinc-300 hover:bg-zinc-900 hover:text-white"
-        >
-          {muted ? (
-            <VolumeX className="h-5 w-5 text-rose-400" />
-          ) : (
-            <Volume2 className="h-5 w-5 text-amber-400" />
-          )}
-        </button>
-      </div>
+      <SessionHeader
+        progressPercent={Math.round((answeredCount / blocks.length) * 100)}
+        accentColor="#ffc800"
+        counterLabel={`${answeredCount}/${blocks.length} bloques`}
+        muted={muted}
+        maxWidthClass="max-w-4xl"
+        onToggleMute={onToggleMute}
+        onExit={handleExitClean}
+      />
 
       <div className="mx-auto max-w-4xl px-4 pt-4 sm:px-6">
         <div className="flex flex-col gap-4 rounded-2xl border border-amber-500/30 bg-[#12100a] p-5 sm:flex-row sm:items-center sm:justify-between">
@@ -528,33 +486,23 @@ export function BossReadingSession({
                   )}
                 </div>
               ) : (
-                <form
+                <ExercisePromptInput
+                  id="boss-romaji-input"
+                  label={`Romaji del bloque ${selectedBlock.kana}`}
+                  value={input}
+                  onChange={setInput}
                   onSubmit={handleValidateBlock}
-                  className="flex w-full max-w-md flex-col gap-2.5 sm:flex-row"
-                >
-                  <label htmlFor="boss-romaji-input" className="sr-only">
-                    Romaji del bloque {selectedBlock.kana}
-                  </label>
-                  <input
-                    ref={inputRef}
-                    id="boss-romaji-input"
-                    type="text"
-                    autoComplete="off"
-                    autoCapitalize="none"
-                    spellCheck={false}
-                    value={input}
-                    onChange={(e) => setInput(e.target.value)}
-                    placeholder="Romaji exacto..."
-                    className="flex-1 rounded-xl border-2 border-zinc-700 bg-black px-4 py-3 font-display text-base font-bold text-white placeholder:text-zinc-600 focus:border-[#ffc800] focus:outline-none"
-                  />
-                  <button
-                    type="submit"
-                    disabled={!input.trim()}
-                    className="btn-3d cursor-pointer whitespace-nowrap rounded-xl bg-[#ffc800] px-5 py-3 text-sm font-extrabold text-[#1c1500] shadow-[0_4px_0_#c99700] hover:bg-[#ffd433] disabled:cursor-not-allowed disabled:bg-zinc-800 disabled:text-zinc-500 disabled:shadow-none"
-                  >
-                    Validar
-                  </button>
-                </form>
+                  inputMode={selectedBlock.inputMode ?? node.inputMode ?? 'romaji'}
+                  tileOptions={selectedBlock.tileOptions}
+                  autoFocusKey={selectedBlock.id}
+                  placeholder="Romaji exacto..."
+                  submitLabel="Validar"
+                  accentColor="#ffc800"
+                  accentColorDark="#c99700"
+                  submitTextClass="text-[#1c1500]"
+                  variant="inline"
+                  focusBorderClass="focus:border-[#ffc800]"
+                />
               )}
             </div>
 

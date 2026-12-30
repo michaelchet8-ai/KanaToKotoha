@@ -3,6 +3,7 @@ import { Gift } from 'lucide-react';
 import { MilestoneChest } from '../types/course';
 import { playSfx } from '../utils/audio';
 import { resolveAppUrl } from '../utils/paths';
+import { MultimediaPreview } from './MultimediaPreview';
 
 interface ChestModalProps {
   chest: MilestoneChest;
@@ -24,7 +25,13 @@ export function ChestModal({ chest, muted, onClaim }: ChestModalProps) {
     >
       <div className="animate-pop-in w-full max-w-md rounded-3xl border border-amber-500/40 bg-[#101114] p-7 text-center shadow-2xl">
         <div className="mx-auto mb-4 flex h-36 w-36 items-center justify-center">
-          {chest.imageUrl ? (
+          {chest.multimedia ? (
+            <MultimediaPreview
+              src={chest.multimedia}
+              alt="Cofre de recompensa desbloqueado"
+              className="h-full w-full object-contain animate-soft-float"
+            />
+          ) : chest.imageUrl ? (
             <img
               src={resolveAppUrl(chest.imageUrl)}
               alt="Cofre de recompensa desbloqueado"

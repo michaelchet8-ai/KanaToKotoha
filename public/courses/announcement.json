@@ -1,6 +1,6 @@
 {
-  "id": "expancion-2026-12-29",
+  "id": "expancion-2026-12-30",
   "enabled": true,
-  "title": "Nueva actualización en KanaToKotoha",
-  "body": "Ya aplicamos varias mejoras pensadas para que practiques de verdad y no te aburras en el camino: quitamos la tira inferior de fichas en orden para evitar atajos/trampas y reforzar el recuerdo real, sumamos reacciones animadas con GIF y audio sincronizado, para celebrar rachas o romper la tensión tras varios fallos, y ajustamos la sincronía para que no se corte el audio antes de tiempo. Tu progreso local se mantiene intacto. Si tienes sugerencias o quieres contarnos qué te pareció esta actualización, pásate por el grupo de Discord y déjanos tu feedback."
+  "title": "Reestruturacion de logica de la app en el codigo interno.",
+  "body": "Ya se ah solucionado problemas de logica y redundancia dentro del codigo de la app, para dar paso hacia futuras actualizaciones y expanciones de los cursos de Kana."
 }

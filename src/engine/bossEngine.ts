@@ -1,5 +1,5 @@
-import { BossBlock, BossBlocksNode, RomajiMatchMode } from '../types/course';
-import { isExactRomajiMatch, normalizeExactRomaji } from './romaji';
+import { BossBlock, BossBlocksNode } from '../types/course';
+import { AnswerEvaluator, getEvaluatorForMode, normalizeExactRomaji } from './romaji';
 
 /**
  * Pure boss_blocks engine — zero React/DOM dependencies.
@@ -24,12 +24,12 @@ export interface BossSessionOutcome {
 export function evaluateBossBlockAnswer(
   block: BossBlock,
   rawInput: string,
-  matchMode: RomajiMatchMode = 'exact_lowercase_trimmed'
+  evaluator: AnswerEvaluator = getEvaluatorForMode(block.inputMode)
 ): BossBlockResult {
   return {
     blockId: block.id,
     given: normalizeExactRomaji(rawInput),
-    correct: isExactRomajiMatch(rawInput, block.romaji, matchMode),
+    correct: evaluator(rawInput, block.romaji),
   };
 }
 

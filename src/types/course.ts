@@ -8,6 +8,24 @@ export type AudioToggle = 'on' | 'off';
 
 export type AppView = 'map' | 'chart' | 'progress';
 
+export type PromptMode = 'kana' | 'meaning' | 'audio';
+
+export type InputMode = 'romaji' | 'tile_bank';
+
+export type MultimediaType = 'image' | 'gif' | 'video';
+
+export interface MultimediaRef {
+  type: MultimediaType;
+  url: string;
+  alt?: string;
+}
+
+/**
+ * Unified optional multimedia contract:
+ * supports legacy/compact relative path strings, structured `{ type, url, alt? }` objects, or `null`.
+ */
+export type MultimediaField = string | MultimediaRef | null;
+
 /* =========================
    RAW EXTERNAL JSON CONTRACTS
 ========================= */
@@ -24,6 +42,8 @@ export interface CourseDefaults {
 export interface CourseManifestModuleRef {
   id: string;
   path: string;
+  /** Optional explicit dependency module IDs; when omitted, manifest array order applies. */
+  unlockAfter?: string[];
 }
 
 export interface CourseManifest {
@@ -34,33 +54,37 @@ export interface CourseManifest {
   modules: CourseManifestModuleRef[];
 }
 
-export interface SrsItem {
-  id: string;
-  kana: string;
-  romaji: string;
-  row?: string;
-  hint?: string;
-  audio?: string;
-  multimedia?: string | null;
-}
-
-export interface QuizWord {
-  id: string;
-  kana: string;
-  romaji: string;
-  meaning: string;
-  audio?: string;
-  multimedia?: string | null;
-}
-
-export interface BossBlock {
+/**
+ * Shared base contract for study items across live_srs, word_quiz, boss_blocks, and future node types.
+ */
+export interface BaseKanaItem {
   id: string;
   kana: string;
   romaji: string;
   meaning?: string;
-  endsSentence?: boolean;
+  hint?: string;
   audio?: string;
-  multimedia?: string | null;
+  multimedia?: MultimediaField;
+  /** Optional stimulus presentation override (defaults to 'kana'). */
+  promptMode?: PromptMode;
+  /** Optional interaction override (defaults to 'romaji'). */
+  inputMode?: InputMode;
+  /** Optional flag to show/hide item hints (defaults to true on intro cards). */
+  showHint?: boolean;
+  /** Optional distractor/answer options when inputMode is 'tile_bank'. */
+  tileOptions?: string[];
+}
+
+export interface SrsItem extends BaseKanaItem {
+  row?: string;
+}
+
+export interface QuizWord extends BaseKanaItem {
+  meaning: string;
+}
+
+export interface BossBlock extends BaseKanaItem {
+  endsSentence?: boolean;
 }
 
 export interface MilestoneChest {
@@ -70,35 +94,39 @@ export interface MilestoneChest {
   rewardTitle: string;
   rewardText: string;
   imageUrl?: string;
+  multimedia?: MultimediaField;
 }
 
-export interface LiveSrsNodeRaw {
+export interface CourseNodeBaseRaw {
   id: string;
-  type: 'live_srs';
   title: string;
   subtitle?: string;
-  streakRequired?: number;
+  /** Optional explicit node IDs within the same module required before unlocking. */
+  unlockAfter?: string[];
   introAudio?: AudioToggle;
   practiceAudio?: AudioToggle;
   feedbackAudio?: AudioToggle;
+  promptMode?: PromptMode;
+  inputMode?: InputMode;
+  showHint?: boolean;
+  multimedia?: MultimediaField;
+}
+
+export interface LiveSrsNodeRaw extends CourseNodeBaseRaw {
+  type: 'live_srs';
+  streakRequired?: number;
   items: SrsItem[];
 }
 
-export interface WordQuizNodeRaw {
-  id: string;
+export interface WordQuizNodeRaw extends CourseNodeBaseRaw {
   type: 'word_quiz';
-  title: string;
-  subtitle?: string;
   passThreshold?: number;
   sampleSize?: number;
   words: QuizWord[];
 }
 
-export interface BossBlocksNodeRaw {
-  id: string;
+export interface BossBlocksNodeRaw extends CourseNodeBaseRaw {
   type: 'boss_blocks';
-  title: string;
-  subtitle?: string;
   readingTitle?: string;
   intro?: string;
   translation: string;
@@ -120,6 +148,7 @@ export interface CourseModuleRaw {
   mascotUrl?: string;
   bossMascotUrl?: string;
   milestoneChest?: MilestoneChest;
+  unlockAfter?: string[];
   nodes: CourseNodeRaw[];
 }
 
@@ -137,10 +166,16 @@ export interface LiveSrsNode extends LiveSrsNodeRaw {
 export interface WordQuizNode extends WordQuizNodeRaw {
   passThreshold: number;
   sampleSize: number;
+  introAudio: AudioToggle;
+  practiceAudio: AudioToggle;
+  feedbackAudio: AudioToggle;
 }
 
 export interface BossBlocksNode extends BossBlocksNodeRaw {
   passThreshold: number;
+  introAudio: AudioToggle;
+  practiceAudio: AudioToggle;
+  feedbackAudio: AudioToggle;
 }
 
 export type ParsedCourseNode = LiveSrsNode | WordQuizNode | BossBlocksNode;
@@ -156,6 +191,7 @@ export interface ParsedCourseModule {
   mascotUrl?: string;
   bossMascotUrl?: string;
   milestoneChest?: MilestoneChest;
+  unlockAfter?: string[];
   nodes: ParsedCourseNode[];
 }
 

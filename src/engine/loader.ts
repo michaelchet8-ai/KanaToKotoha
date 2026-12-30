@@ -7,7 +7,7 @@ export type CourseLoadResult =
   | { ok: false; errors: CourseValidationError[] };
 
 export async function loadCourseFromManifest(
-  manifestUrl = '/courses/manifest.json'
+  manifestUrl = 'courses/manifest.json'
 ): Promise<CourseLoadResult> {
   const resolvedManifestUrl = resolveAppUrl(manifestUrl);
   let manifestRaw: unknown;
@@ -72,7 +72,11 @@ export async function loadCourseFromManifest(
     })
   );
 
-  // Strictly validate and accumulate learned kana in manifest ordering
+  /**
+   * INVARIANT (H-08): Learned kana accumulation (`cumulativeKana`) strictly follows
+   * `manifest.modules` and `mod.nodes` ordering. Future CMS editors must validate
+   * using this same sequence before saving reordered modules/nodes.
+   */
   const cumulativeKana = new Set<string>();
   for (const entry of fetchedRaw) {
     if (!entry.ok) continue;
@@ -85,7 +89,14 @@ export async function loadCourseFromManifest(
     if (!modResult.ok) {
       allErrors.push(...modResult.errors);
     } else {
-      parsedModules.push(modResult.value);
+      const mergedUnlockAfter =
+        modResult.value.unlockAfter && modResult.value.unlockAfter.length > 0
+          ? modResult.value.unlockAfter
+          : entry.ref.unlockAfter;
+      parsedModules.push({
+        ...modResult.value,
+        ...(mergedUnlockAfter ? { unlockAfter: mergedUnlockAfter } : {}),
+      });
       for (const node of modResult.value.nodes) {
         if (node.type === 'live_srs') {
           for (const item of node.items) {

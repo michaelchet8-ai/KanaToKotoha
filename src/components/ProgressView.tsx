@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Check, Lock, RotateCcw, Volume2, VolumeX } from 'lucide-react';
+import { getNodeMeta } from '../engine/nodeRegistry';
 import {
   getModuleStats,
   getNodeAccessStatus,
@@ -178,6 +179,8 @@ export function ProgressView({
                   const bestPct =
                     np.bestScore !== undefined ? Math.round(np.bestScore * 100) : undefined;
 
+                  const meta = getNodeMeta(node.type);
+
                   return (
                     <div
                       key={node.id}
@@ -192,7 +195,7 @@ export function ProgressView({
                           {node.title}
                         </p>
                         <p className="text-xs text-zinc-400 tabular-nums">
-                          <span className="font-mono text-zinc-500">{node.type}</span>
+                          <span className="font-mono text-zinc-500">{meta.label}</span>
                           <span aria-hidden="true" className="mx-1.5">·</span>
                           {bestPct !== undefined
                             ? `Mejor: ${bestPct}% (${np.attempts} int.)`
@@ -214,8 +217,7 @@ export function ProgressView({
                           style={
                             !isCompleted
                               ? {
-                                  backgroundColor:
-                                    node.type === 'boss_blocks' ? '#ffc800' : mod.themeColor,
+                                  backgroundColor: meta.getAccentColor(mod),
                                 }
                               : undefined
                           }

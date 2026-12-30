@@ -6,15 +6,15 @@
   "description": "Los 46 caracteres básicos de trazo recto usados para préstamos y énfasis.",
   "themeColor": "#1cb0f6",
   "themeColorDark": "#1899d6",
-  "mascotUrl": "/src/assets/images/mascot_katakana_cat_1798316769051.jpg",
-  "bossMascotUrl": "/src/assets/images/boss_shiba_scroll_1798316769605.jpg",
+  "mascotUrl": "src/assets/images/mascot_katakana_cat_1798316769051.jpg",
+  "bossMascotUrl": "src/assets/images/boss_shiba_scroll_1798316769605.jpg",
   "milestoneChest": {
     "id": "k-chest-reward",
     "title": "Cofre de Katakana",
     "subtitle": "Recompensa por completar las 3 tandas",
     "rewardTitle": "¡46 Katakana dominados!",
     "rewardText": "Increíble trabajo. Has reconocido las 3 tandas y superado sus pruebas con audio. Solo te queda vencer al Jefe Final de Katakana.",
-    "imageUrl": "/assets/aistudio/pngwing.com_b8c03d5f.png"
+    "imageUrl": "assets/aistudio/pngwing.com_b8c03d5f.png"
   },
   "nodes": [
     {

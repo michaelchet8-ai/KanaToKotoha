@@ -1,44 +1,46 @@
 import { useEffect, useState } from 'react';
-import { resolveAppUrl } from '../utils/paths';
+import { MultimediaField } from '../types/course';
+import { isPendingMultimediaUrl, normalizeMultimediaRef } from '../utils/paths';
 
-const VIDEO_EXT_PATTERN = /\.(mp4|webm)$/i;
-
-export function isPendingMultimedia(src?: string | null): boolean {
+export function isPendingMultimedia(src?: MultimediaField): boolean {
   if (!src) return true;
-  const normalized = src.trim().toLowerCase();
-  return !normalized || normalized.startsWith('media/pending/') || normalized.includes('/pending/');
+  return typeof src === 'string'
+    ? isPendingMultimediaUrl(src)
+    : isPendingMultimediaUrl(src.url);
 }
 
 interface MultimediaPreviewProps {
-  src?: string | null;
+  src?: MultimediaField;
   alt: string;
   className?: string;
 }
 
 /**
- * Renders unified optional multimedia (.webp, .png, .jpg, .jpeg, .gif, .mp4, .webm).
+ * Renders unified optional multimedia (.webp, .png, .jpg, .jpeg, .gif, .mp4, .webm),
+ * accepting either a compact relative path string or `{ type, url, alt? }`.
  * Safely skips null/omitted values and `media/pending/...` markers to prevent 404 noise.
  */
 export function MultimediaPreview({ src, alt, className = '' }: MultimediaPreviewProps) {
   const [failed, setFailed] = useState(false);
 
+  const normalized = normalizeMultimediaRef(src);
+  const resolvedUrl = normalized?.url ?? '';
+
   useEffect(() => {
     setFailed(false);
-  }, [src]);
+  }, [resolvedUrl]);
 
-  if (!src || isPendingMultimedia(src) || failed) {
+  if (!normalized || failed) {
     return null;
   }
 
-  const resolvedSrc = resolveAppUrl(src);
-  const cleanPath = src.trim().split(/[?#]/, 1)[0];
-  const isVideo = VIDEO_EXT_PATTERN.test(cleanPath);
+  const label = normalized.alt?.trim() || alt;
 
-  if (isVideo) {
+  if (normalized.type === 'video') {
     return (
       <video
-        src={resolvedSrc}
-        aria-label={alt}
+        src={normalized.url}
+        aria-label={label}
         autoPlay
         loop
         muted
@@ -51,8 +53,8 @@ export function MultimediaPreview({ src, alt, className = '' }: MultimediaPrevie
 
   return (
     <img
-      src={resolvedSrc}
-      alt={alt}
+      src={normalized.url}
+      alt={label}
       loading="lazy"
       referrerPolicy="no-referrer"
       onError={() => setFailed(true)}

@@ -51,7 +51,7 @@ export function AnnouncementBanner() {
 
     async function load() {
       try {
-        const res = await fetch(resolveAppUrl('/courses/announcement.json'), {
+        const res = await fetch(resolveAppUrl('courses/announcement.json'), {
           cache: 'no-store',
           signal: controller.signal,
         });
