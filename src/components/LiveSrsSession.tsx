@@ -236,7 +236,7 @@ export function LiveSrsSession({
   if (!currentItem) return null;
 
   return (
-    <div className="flex min-h-[calc(100vh-4rem)] flex-col bg-black">
+    <div className="flex min-h-dvh flex-col bg-black sm:min-h-[calc(100dvh-4rem)]">
       <SessionHeader
         progressPercent={stats.progressPercent}
         accentColor={module.themeColor}
@@ -247,8 +247,8 @@ export function LiveSrsSession({
       />
 
       {/* Main Centered Study Stage */}
-      <div className="mx-auto flex w-full max-w-2xl flex-1 flex-col items-center justify-center px-4 py-6 sm:px-6">
-        <div className="mb-3 text-center text-xs font-medium text-zinc-400">
+      <div className="mx-auto flex w-full max-w-2xl flex-1 flex-col items-center justify-center px-3 py-2 pb-[max(0.75rem,env(safe-area-inset-bottom))] sm:px-6 sm:py-5">
+        <div className="mb-2 text-center text-xs font-medium text-zinc-400 sm:mb-3">
           {node.title}
           <span aria-hidden="true" className="mx-1.5">·</span>
           {isIntroCard ? 'Nuevo carácter' : `Live SRS · Racha de ${required}`}
@@ -256,7 +256,7 @@ export function LiveSrsSession({
 
         <div
           key={isIntroCard ? `intro-${currentItem.id}` : `practice-${currentItem.id}-${shakeKey}`}
-          className={`w-full max-w-md rounded-3xl border bg-[#0d1015] p-8 text-center ${
+          className={`w-full max-w-lg rounded-3xl border bg-[#0d1015] p-4 text-center sm:p-7 ${
             feedback && !feedback.correct
               ? 'animate-shake border-rose-500/60'
               : feedback?.correct
@@ -266,7 +266,7 @@ export function LiveSrsSession({
         >
           {!isIntroCard && (
             <div
-              className="mb-4 flex items-center justify-center gap-2"
+              className="mb-2.5 flex items-center justify-center gap-2 sm:mb-4"
               aria-label={`Racha ${currentProgress?.streak ?? 0} de ${required}`}
             >
               {Array.from({ length: required }).map((_, step) => {
@@ -289,10 +289,12 @@ export function LiveSrsSession({
             promptMode={effectivePromptMode}
             audioAllowed={cardAudioEnabled}
             revealed={isIntroCard || Boolean(feedback)}
-            kanaClassName="my-2 select-none font-jp text-[84px] font-bold leading-none text-white sm:text-[128px]"
+            variant="character"
+            multimedia={currentItem.multimedia}
+            multimediaAlt={currentItem.meaning ?? currentItem.kana}
           />
 
-          <div className="mt-4 flex items-center justify-center gap-2">
+          <div className="mt-2.5 flex items-center justify-center gap-2 sm:mt-4">
             {cardAudioEnabled ? (
               <button
                 type="button"
@@ -317,21 +319,21 @@ export function LiveSrsSession({
           </div>
 
           {isIntroCard ? (
-            <div className="mt-6 border-t border-zinc-800/80 pt-5">
+            <div className="mt-3.5 border-t border-zinc-800/80 pt-3.5 sm:mt-5 sm:pt-5">
               <p className="text-xs font-medium text-zinc-400">Romaji exacto</p>
               <p
-                className="font-display mt-1 text-4xl font-extrabold tracking-tight"
+                className="font-display mt-0.5 text-3xl font-extrabold tracking-tight sm:mt-1 sm:text-4xl"
                 style={{ color: module.themeColor }}
               >
                 {currentItem.romaji}
               </p>
               {effectiveShowHint && currentItem.hint && (
-                <p className="mt-2 text-sm text-zinc-300">{currentItem.hint}</p>
+                <p className="mt-1 text-sm text-zinc-300 sm:mt-2">{currentItem.hint}</p>
               )}
               <button
                 type="button"
                 onClick={handleConfirmIntro}
-                className="btn-3d mt-6 w-full cursor-pointer rounded-2xl px-6 py-3.5 text-sm font-extrabold text-black"
+                className="btn-3d mt-3.5 w-full cursor-pointer rounded-2xl px-6 py-3 text-sm font-extrabold text-black sm:mt-5 sm:py-3.5"
                 style={{
                   backgroundColor: module.themeColor,
                   boxShadow: `0 5px 0 ${module.themeColorDark}`,
@@ -385,8 +387,6 @@ export function LiveSrsSession({
           }
           actionLabel="Continuar"
           showRetryIcon
-          multimedia={feedback.item.multimedia}
-          multimediaAlt={feedback.item.meaning ?? feedback.item.kana}
           onContinue={handleAdvance}
         />
       )}

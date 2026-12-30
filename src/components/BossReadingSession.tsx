@@ -295,7 +295,7 @@ export function BossReadingSession({
   }
 
   return (
-    <div className="min-h-[calc(100vh-4rem)] bg-black pb-12">
+    <div className="min-h-dvh bg-black pb-[max(2rem,env(safe-area-inset-bottom))] sm:min-h-[calc(100dvh-4rem)] sm:pb-12">
       <SessionHeader
         progressPercent={Math.round((answeredCount / blocks.length) * 100)}
         accentColor="#ffc800"

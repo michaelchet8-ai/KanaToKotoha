@@ -6,9 +6,16 @@ interface TopBarProps {
   onNavigate: (view: AppView) => void;
   onContinue: () => void;
   hasNextNode: boolean;
+  inSession?: boolean;
 }
 
-export function TopBar({ activeView, onNavigate, onContinue, hasNextNode }: TopBarProps) {
+export function TopBar({
+  activeView,
+  onNavigate,
+  onContinue,
+  hasNextNode,
+  inSession = false,
+}: TopBarProps) {
   const navItems: { id: AppView; label: string; icon: typeof Map }[] = [
     { id: 'map', label: 'Ruta', icon: Map },
     { id: 'chart', label: 'Silabarios', icon: BookOpen },
@@ -17,7 +24,11 @@ export function TopBar({ activeView, onNavigate, onContinue, hasNextNode }: TopB
 
   return (
     <>
-      <header className="sticky top-0 z-30 border-b border-zinc-900 bg-black/95 backdrop-blur-md">
+      <header
+        className={`${
+          inSession ? 'hidden sm:block ' : ''
+        }sticky top-0 z-30 border-b border-zinc-900 bg-black/95 backdrop-blur-md`}
+      >
         <div className="mx-auto flex h-14 max-w-[1140px] items-center justify-between gap-3 px-4 sm:h-16 sm:gap-8 sm:px-6">
           <button
             type="button"
@@ -66,36 +77,38 @@ export function TopBar({ activeView, onNavigate, onContinue, hasNextNode }: TopB
         </div>
       </header>
 
-      <nav
-        aria-label="Navegación móvil"
-        className="fixed right-0 bottom-0 left-0 z-30 border-t border-zinc-900 bg-black/95 pb-[env(safe-area-inset-bottom)] backdrop-blur-md sm:hidden"
-      >
-        <div className="grid h-16 grid-cols-3">
-          {navItems.map((item) => {
-            const isActive = activeView === item.id;
-            const Icon = item.icon;
-            return (
-              <button
-                key={item.id}
-                type="button"
-                onClick={() => onNavigate(item.id)}
-                className={`relative flex cursor-pointer flex-col items-center justify-center gap-1 text-[11px] font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#58cc02] ${
-                  isActive ? 'text-[#58cc02]' : 'text-zinc-400 hover:text-zinc-100'
-                }`}
-              >
-                {isActive && (
-                  <span
-                    aria-hidden="true"
-                    className="absolute top-0 left-1/2 h-[2px] w-10 -translate-x-1/2 rounded-full bg-[#58cc02]"
-                  />
-                )}
-                <Icon className="h-5 w-5" aria-hidden="true" />
-                <span>{item.label}</span>
-              </button>
-            );
-          })}
-        </div>
-      </nav>
+      {!inSession && (
+        <nav
+          aria-label="Navegación móvil"
+          className="fixed right-0 bottom-0 left-0 z-30 border-t border-zinc-900 bg-black/95 pb-[env(safe-area-inset-bottom)] backdrop-blur-md sm:hidden"
+        >
+          <div className="grid h-16 grid-cols-3">
+            {navItems.map((item) => {
+              const isActive = activeView === item.id;
+              const Icon = item.icon;
+              return (
+                <button
+                  key={item.id}
+                  type="button"
+                  onClick={() => onNavigate(item.id)}
+                  className={`relative flex cursor-pointer flex-col items-center justify-center gap-1 text-[11px] font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#58cc02] ${
+                    isActive ? 'text-[#58cc02]' : 'text-zinc-400 hover:text-zinc-100'
+                  }`}
+                >
+                  {isActive && (
+                    <span
+                      aria-hidden="true"
+                      className="absolute top-0 left-1/2 h-[2px] w-10 -translate-x-1/2 rounded-full bg-[#58cc02]"
+                    />
+                  )}
+                  <Icon className="h-5 w-5" aria-hidden="true" />
+                  <span>{item.label}</span>
+                </button>
+              );
+            })}
+          </div>
+        </nav>
+      )}
     </>
   );
 }

@@ -217,7 +217,7 @@ export function WordQuizSession({
   const progressPct = Math.round(((index + (currentResult ? 1 : 0)) / questions.length) * 100);
 
   return (
-    <div className="flex min-h-[calc(100vh-4rem)] flex-col bg-black">
+    <div className="flex min-h-dvh flex-col bg-black sm:min-h-[calc(100dvh-4rem)]">
       <SessionHeader
         progressPercent={progressPct}
         accentColor={module.themeColor}
@@ -227,15 +227,15 @@ export function WordQuizSession({
         onExit={onExit}
       />
 
-      <div className="mx-auto flex w-full max-w-2xl flex-1 flex-col items-center justify-center px-4 py-6 sm:px-6">
-        <div className="mb-3 text-center text-xs font-medium text-zinc-400">
+      <div className="mx-auto flex w-full max-w-2xl flex-1 flex-col items-center justify-center px-3 py-2 pb-[max(0.75rem,env(safe-area-inset-bottom))] sm:px-6 sm:py-5">
+        <div className="mb-2 text-center text-xs font-medium text-zinc-400 sm:mb-3">
           {node.title}
           <span aria-hidden="true" className="mx-1.5">·</span>
           Meta: {thresholdPct}%
         </div>
 
         <div
-          className={`w-full max-w-md rounded-3xl border bg-[#0d1015] p-8 text-center ${
+          className={`w-full max-w-lg rounded-3xl border bg-[#0d1015] p-4 text-center sm:p-7 ${
             currentResult
               ? currentResult.correct
                 ? 'border-[#58cc02]/60'
@@ -256,9 +256,12 @@ export function WordQuizSession({
             promptMode={effectivePromptMode}
             audioAllowed={wordAudioEnabled}
             revealed={Boolean(currentResult)}
+            variant="word"
+            multimedia={currentWord.multimedia}
+            multimediaAlt={currentWord.meaning ?? currentWord.kana}
           />
 
-          <div className="mb-6 flex items-center justify-center gap-2.5">
+          <div className="mb-3.5 flex items-center justify-center gap-2.5 sm:mb-6">
             {wordAudioEnabled ? (
               <>
                 <button
@@ -328,8 +331,6 @@ export function WordQuizSession({
             </>
           }
           actionLabel={index + 1 >= questions.length ? 'Ver resultado' : 'Siguiente'}
-          multimedia={currentResult.word.multimedia}
-          multimediaAlt={currentResult.word.meaning}
           onContinue={handleNext}
         />
       )}

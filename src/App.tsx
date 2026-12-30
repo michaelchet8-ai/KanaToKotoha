@@ -297,16 +297,19 @@ export default function App() {
     return renderer(mod, node);
   };
 
+  const inSession = Boolean(activeModule && activeNode);
+
   return (
-    <div className="min-h-screen bg-black text-zinc-100">
+    <div className="min-h-dvh bg-black text-zinc-100">
       <TopBar
         activeView={activeView}
         onNavigate={handleNavigate}
         onContinue={handleContinue}
         hasNextNode={Boolean(nextTarget)}
+        inSession={inSession}
       />
 
-      <main className="pb-20 sm:pb-0">
+      <main className={inSession ? '' : 'pb-20 sm:pb-0'}>
         {activeModule && activeNode ? (
           renderActiveSession(activeModule, activeNode)
         ) : (

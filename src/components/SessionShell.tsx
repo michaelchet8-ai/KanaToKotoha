@@ -1,7 +1,5 @@
 import { ReactNode } from 'react';
 import { ArrowLeft, Check, RotateCcw, Volume2, VolumeX, X } from 'lucide-react';
-import { MultimediaField } from '../types/course';
-import { MultimediaPreview } from './MultimediaPreview';
 
 interface SessionHeaderProps {
   progressPercent: number;
@@ -27,7 +25,7 @@ export function SessionHeader({
   onExit,
 }: SessionHeaderProps) {
   return (
-    <div className={`mx-auto flex w-full ${maxWidthClass} items-center gap-4 px-4 pt-5 pb-3 sm:px-6`}>
+    <div className={`mx-auto flex w-full ${maxWidthClass} items-center gap-3 px-4 pt-[max(0.75rem,env(safe-area-inset-top))] pb-2 sm:gap-4 sm:px-6 sm:pt-5 sm:pb-3`}>
       <button
         type="button"
         onClick={onExit}
@@ -105,7 +103,7 @@ export function SessionResultShell({
   children,
 }: SessionResultShellProps) {
   return (
-    <div className="mx-auto flex min-h-[calc(100vh-4rem)] max-w-2xl flex-col items-center justify-center px-4 py-10 text-center">
+    <div className="mx-auto flex min-h-dvh max-w-2xl flex-col items-center justify-center px-4 py-8 text-center sm:min-h-[calc(100dvh-4rem)] sm:py-10">
       {icon}
       <p className={eyebrowClassName}>{eyebrow}</p>
       <h1 className="font-display mt-2 text-3xl font-extrabold text-white sm:text-4xl">
@@ -166,13 +164,12 @@ interface SessionFeedbackBarProps {
   body: ReactNode;
   actionLabel: string;
   showRetryIcon?: boolean;
-  multimedia?: MultimediaField;
-  multimediaAlt?: string;
   onContinue: () => void;
 }
 
 /**
  * Shared sticky bottom feedback drawer across SRS and quiz sessions (H-01).
+ * Intentionally excludes item multimedia so the strip stays clean and separate from card media and reactions.
  */
 export function SessionFeedbackBar({
   correct,
@@ -180,19 +177,17 @@ export function SessionFeedbackBar({
   body,
   actionLabel,
   showRetryIcon = false,
-  multimedia,
-  multimediaAlt = '',
   onContinue,
 }: SessionFeedbackBarProps) {
   return (
     <div
-      className={`animate-pop-in sticky bottom-0 border-t px-4 py-5 sm:px-6 ${
+      className={`animate-pop-in sticky bottom-0 border-t px-4 py-3.5 pb-[max(0.875rem,env(safe-area-inset-bottom))] sm:px-6 sm:py-5 ${
         correct
           ? 'border-[#58cc02]/40 bg-[#101c0b]'
           : 'border-rose-500/40 bg-[#1e0d0f]'
       }`}
     >
-      <div className="mx-auto flex max-w-2xl flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+      <div className="mx-auto flex max-w-2xl flex-col gap-3 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
         <div className="flex items-start gap-3">
           <div
             className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full ${
@@ -215,13 +210,6 @@ export function SessionFeedbackBar({
             </p>
             <p className="text-sm text-zinc-200">{body}</p>
           </div>
-          {multimedia && (
-            <MultimediaPreview
-              src={multimedia}
-              alt={multimediaAlt}
-              className="h-14 w-14 shrink-0 border border-zinc-700/80"
-            />
-          )}
         </div>
 
         <button
