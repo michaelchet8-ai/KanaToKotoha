@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>KanaToKotoha — CMS / Editor Local de Cursos</title>
+    <link rel="stylesheet" href="./css/base.css" />
+    <link rel="stylesheet" href="./css/layout.css" />
+    <link rel="stylesheet" href="./css/components.css" />
+  </head>
+  <body>
+    <div id="app-shell" class="app-shell">
+      <header class="topbar">
+        <div class="topbar-brand">
+          <span class="brand-badge">CMS</span>
+          <div>
+            <h1>KanaToKotoha Editor</h1>
+            <p id="course-subtitle" class="muted-text">Sin curso cargado</p>
+          </div>
+        </div>
+
+        <div class="topbar-actions">
+          <button id="btn-load-local" type="button" class="btn btn-secondary">
+            Cargar desde /public/courses
+          </button>
+          <button id="btn-import-files" type="button" class="btn btn-secondary">
+            Importar JSONs
+          </button>
+          <input
+            id="file-input-hidden"
+            type="file"
+            accept=".json,application/json"
+            multiple
+            hidden
+          />
+          <button id="btn-undo" type="button" class="btn btn-ghost" disabled>
+            Deshacer
+          </button>
+          <button id="btn-export" type="button" class="btn btn-primary" disabled>
+            Exportar JSONs
+          </button>
+        </div>
+      </header>
+
+      <main class="workspace">
+        <aside class="sidebar">
+          <div class="panel-header">
+            <h2>Estructura del Curso</h2>
+            <button id="btn-add-module" type="button" class="btn btn-sm btn-secondary" disabled>
+              + Módulo
+            </button>
+          </div>
+          <div id="course-tree" class="tree-container">
+            <p class="empty-state">Carga un curso para explorar módulos, nodos e ítems.</p>
+          </div>
+        </aside>
+
+        <section class="editor-pane">
+          <div class="panel-header">
+            <h2 id="editor-title">Editor</h2>
+            <span id="editor-context-badge" class="badge badge-neutral">Listo</span>
+          </div>
+          <div id="editor-body" class="editor-body">
+            <div class="empty-card">
+              <h3>Bienvenido al Editor Local de KanaToKotoha</h3>
+              <p>
+                Usa <strong>Cargar desde /public/courses</strong> (si abriste el editor desde la raíz del repo)
+                o <strong>Importar JSONs</strong> para seleccionar <code>manifest.json</code> y los módulos.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <aside class="inspector-pane">
+          <div class="panel-header">
+            <h2>Validación y Vista Previa</h2>
+            <span id="validation-summary-badge" class="badge badge-neutral">0 errores</span>
+          </div>
+
+          <div class="inspector-section">
+            <h3>Validación en vivo</h3>
+            <div id="validation-list" class="validation-list">
+              <p class="muted-text">Sin datos para validar.</p>
+            </div>
+          </div>
+
+          <div class="inspector-section">
+            <h3>Vista previa de ejercicio</h3>
+            <div id="preview-box" class="preview-box">
+              <p class="muted-text">Selecciona un ítem para previsualizar estímulo, entrada y multimedia.</p>
+            </div>
+          </div>
+        </aside>
+      </main>
+    </div>
+
+    <div id="confirm-modal" class="modal-backdrop" hidden>
+      <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <h3 id="modal-title">Confirmar acción</h3>
+        <p id="modal-message"></p>
+        <div class="modal-actions">
+          <button id="modal-cancel" type="button" class="btn btn-ghost">Cancelar</button>
+          <button id="modal-confirm" type="button" class="btn btn-danger">Confirmar</button>
+        </div>
+      </div>
+    </div>
+
+    <script type="module" src="./js/app.js"></script>
+  </body>
+</html>
