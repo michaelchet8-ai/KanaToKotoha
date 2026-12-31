@@ -8,6 +8,7 @@ export type StimulusVariant = 'character' | 'word';
 interface StimulusScale {
   textClass: string;
   mediaImgClass: string;
+  svgBoxClass: string;
 }
 
 /**
@@ -27,10 +28,12 @@ function getStimulusScale(
         ? {
             textClass: 'text-[clamp(3.25rem,14vw,4.5rem)] sm:text-[clamp(4.5rem,10vw,6.25rem)]',
             mediaImgClass: 'max-h-[clamp(5.6rem,22vh,8.4rem)] max-w-[clamp(5.6rem,36vw,8.4rem)] sm:max-h-[clamp(6.65rem,25vh,10.15rem)] sm:max-w-[clamp(6.65rem,30vw,10.15rem)]',
+            svgBoxClass: 'h-[clamp(5.6rem,min(22vh,36vw),8.4rem)] w-[clamp(5.6rem,min(22vh,36vw),8.4rem)] sm:h-[clamp(6.65rem,min(25vh,30vw),10.15rem)] sm:w-[clamp(6.65rem,min(25vh,30vw),10.15rem)]',
           }
         : {
             textClass: 'text-[80px] sm:text-[120px]',
             mediaImgClass: '',
+            svgBoxClass: '',
           };
     }
     if (textLength <= 5) {
@@ -39,6 +42,7 @@ function getStimulusScale(
           ? 'text-[clamp(2rem,8vw,2.75rem)] sm:text-[clamp(2.75rem,6vw,3.75rem)]'
           : 'text-[52px] sm:text-[76px]',
         mediaImgClass: 'max-h-[clamp(5.25rem,21vh,7.7rem)] max-w-[clamp(5.25rem,34vw,7.7rem)] sm:max-h-[clamp(5.95rem,24vh,8.75rem)] sm:max-w-[clamp(5.95rem,28vw,8.75rem)]',
+        svgBoxClass: 'h-[clamp(5.25rem,min(21vh,34vw),7.7rem)] w-[clamp(5.25rem,min(21vh,34vw),7.7rem)] sm:h-[clamp(5.95rem,min(24vh,28vw),8.75rem)] sm:w-[clamp(5.95rem,min(24vh,28vw),8.75rem)]',
       };
     }
     if (textLength <= 10) {
@@ -47,11 +51,13 @@ function getStimulusScale(
           ? 'text-[clamp(1.375rem,5.5vw,1.875rem)] sm:text-[clamp(1.75rem,4vw,2.5rem)]'
           : 'text-3xl sm:text-5xl',
         mediaImgClass: 'max-h-[clamp(4.55rem,18vh,6.65rem)] max-w-[clamp(4.55rem,30vw,6.65rem)] sm:max-h-[clamp(5.25rem,21vh,7.35rem)] sm:max-w-[clamp(5.25rem,24vw,7.35rem)]',
+        svgBoxClass: 'h-[clamp(4.55rem,min(18vh,30vw),6.65rem)] w-[clamp(4.55rem,min(18vh,30vw),6.65rem)] sm:h-[clamp(5.25rem,min(21vh,24vw),7.35rem)] sm:w-[clamp(5.25rem,min(21vh,24vw),7.35rem)]',
       };
     }
     return {
       textClass: 'text-lg sm:text-2xl',
       mediaImgClass: 'max-h-[clamp(3.85rem,15vh,5.6rem)] max-w-[clamp(3.85rem,25vw,5.6rem)] sm:max-h-[clamp(4.55rem,18vh,6.3rem)] sm:max-w-[clamp(4.55rem,21vw,6.3rem)]',
+      svgBoxClass: 'h-[clamp(3.85rem,min(15vh,25vw),5.6rem)] w-[clamp(3.85rem,min(15vh,25vw),5.6rem)] sm:h-[clamp(4.55rem,min(18vh,21vw),6.3rem)] sm:w-[clamp(4.55rem,min(18vh,21vw),6.3rem)]',
     };
   }
 
@@ -61,10 +67,12 @@ function getStimulusScale(
       ? {
           textClass: 'text-[clamp(2.25rem,10vw,3rem)] sm:text-[clamp(2.75rem,6.5vw,3.75rem)]',
           mediaImgClass: 'max-h-[clamp(5.6rem,22vh,8.05rem)] max-w-[clamp(5.6rem,35vw,8.05rem)] sm:max-h-[clamp(6.65rem,25vh,9.45rem)] sm:max-w-[clamp(6.65rem,29vw,9.45rem)]',
+          svgBoxClass: 'h-[clamp(5.6rem,min(22vh,35vw),8.05rem)] w-[clamp(5.6rem,min(22vh,35vw),8.05rem)] sm:h-[clamp(6.65rem,min(25vh,29vw),9.45rem)] sm:w-[clamp(6.65rem,min(25vh,29vw),9.45rem)]',
         }
       : {
           textClass: 'text-5xl sm:text-7xl',
           mediaImgClass: '',
+          svgBoxClass: '',
         };
   }
   if (textLength <= 6) {
@@ -72,10 +80,12 @@ function getStimulusScale(
       ? {
           textClass: 'text-[clamp(1.75rem,7.2vw,2.25rem)] sm:text-[clamp(2.25rem,5vw,3rem)]',
           mediaImgClass: 'max-h-[clamp(5.25rem,21vh,7.35rem)] max-w-[clamp(5.25rem,33vw,7.35rem)] sm:max-h-[clamp(5.95rem,24vh,8.75rem)] sm:max-w-[clamp(5.95rem,28vw,8.75rem)]',
+          svgBoxClass: 'h-[clamp(5.25rem,min(21vh,33vw),7.35rem)] w-[clamp(5.25rem,min(21vh,33vw),7.35rem)] sm:h-[clamp(5.95rem,min(24vh,28vw),8.75rem)] sm:w-[clamp(5.95rem,min(24vh,28vw),8.75rem)]',
         }
       : {
           textClass: 'text-4xl sm:text-6xl',
           mediaImgClass: '',
+          svgBoxClass: '',
         };
   }
   if (textLength <= 12) {
@@ -83,15 +93,18 @@ function getStimulusScale(
       ? {
           textClass: 'text-[clamp(1.25rem,5.2vw,1.625rem)] sm:text-[clamp(1.625rem,3.6vw,2.125rem)]',
           mediaImgClass: 'max-h-[clamp(4.55rem,18vh,6.3rem)] max-w-[clamp(4.55rem,28vw,6.3rem)] sm:max-h-[clamp(5.25rem,20vh,7rem)] sm:max-w-[clamp(5.25rem,24vw,7rem)]',
+          svgBoxClass: 'h-[clamp(4.55rem,min(18vh,28vw),6.3rem)] w-[clamp(4.55rem,min(18vh,28vw),6.3rem)] sm:h-[clamp(5.25rem,min(20vh,24vw),7rem)] sm:w-[clamp(5.25rem,min(20vh,24vw),7rem)]',
         }
       : {
           textClass: 'text-3xl sm:text-4xl',
           mediaImgClass: '',
+          svgBoxClass: '',
         };
   }
   return {
     textClass: 'text-base sm:text-xl',
     mediaImgClass: 'max-h-[clamp(3.85rem,15vh,5.25rem)] max-w-[clamp(3.85rem,25vw,5.25rem)] sm:max-h-[clamp(4.2rem,17vh,5.95rem)] sm:max-w-[clamp(4.2rem,20vw,5.95rem)]',
+    svgBoxClass: 'h-[clamp(3.85rem,min(15vh,25vw),5.25rem)] w-[clamp(3.85rem,min(15vh,25vw),5.25rem)] sm:h-[clamp(4.2rem,min(17vh,20vw),5.95rem)] sm:w-[clamp(4.2rem,min(17vh,20vw),5.95rem)]',
   };
 }
 
@@ -168,6 +181,7 @@ export function ExerciseStimulus({
           src={mediaSrc}
           alt={multimediaAlt ?? item.meaning ?? item.kana}
           mediaClassName={scale.mediaImgClass}
+          svgBoxClassName={scale.svgBoxClass}
           onError={markFailed}
         />
       )}
