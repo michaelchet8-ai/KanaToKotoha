@@ -4,7 +4,7 @@ import {
   registerPendingMediaBlob,
 } from './state.js';
 
-const SUPPORTED_EXT = /\.(webp|png|jpe?g|gif|mp4|webm)$/i;
+const SUPPORTED_EXT = /\.(webp|png|jpe?g|gif|svg|mp4|webm)$/i;
 const EXTERNAL_PATTERN = /^(?:[a-z][a-z\d+.-]*:|\/\/)/i;
 
 export const MIME_TO_EXT = {
@@ -12,13 +12,19 @@ export const MIME_TO_EXT = {
   'image/jpeg': 'jpg',
   'image/webp': 'webp',
   'image/gif': 'gif',
+  'image/svg+xml': 'svg',
   'video/mp4': 'mp4',
   'video/webm': 'webm',
 };
 
+function getNormalizedMime(file) {
+  return String(file?.type || '').split(';', 1)[0].trim().toLowerCase();
+}
+
 export function isSupportedMediaFile(file) {
   if (!file) return false;
-  if (file.type && MIME_TO_EXT[file.type]) return true;
+  const mime = getNormalizedMime(file);
+  if (mime && MIME_TO_EXT[mime]) return true;
   return SUPPORTED_EXT.test(file.name || '');
 }
 
@@ -28,7 +34,8 @@ export function buildCleanMediaFilename(itemId, file) {
     .replace(/[^a-zA-Z0-9_-]+/g, '-')
     .replace(/^-+|-+$/g, '') || 'media';
 
-  let ext = file?.type ? MIME_TO_EXT[file.type] : '';
+  const mime = getNormalizedMime(file);
+  let ext = mime ? MIME_TO_EXT[mime] : '';
   if (!ext && file?.name) {
     const m = file.name.match(/\.([a-zA-Z0-9]+)$/);
     if (m) ext = m[1].toLowerCase();
@@ -49,7 +56,7 @@ export async function pickMediaDirectory() {
 export async function processMediaFile(file, itemId, targetFolder = 'assets/media') {
   if (!isSupportedMediaFile(file)) {
     throw new Error(
-      'Formato no soportado. Usa PNG, JPEG, WEBP, GIF, MP4 o WEBM.'
+      'Formato no soportado. Usa PNG, JPEG, WEBP, GIF, SVG, MP4 o WEBM.'
     );
   }
 
@@ -147,7 +154,7 @@ export function validateMediaPath(rawValue) {
   if (!SUPPORTED_EXT.test(cleanPath)) {
     return {
       valid: false,
-      warning: 'Formato no soportado. Usa .webp, .png, .jpg, .jpeg, .gif, .mp4 o .webm.',
+      warning: 'Formato no soportado. Usa .webp, .png, .jpg, .jpeg, .gif, .svg, .mp4 o .webm.',
     };
   }
 

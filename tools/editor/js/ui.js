@@ -321,13 +321,13 @@ export function renderEditor(container, titleEl, badgeEl, handlers) {
     el(
       'p',
       'muted-text',
-      'Arrastra aquí una imagen/GIF/video o pega con Ctrl+V (PNG, JPG, WEBP, GIF, MP4, WEBM).'
+      'Arrastra aquí una imagen/GIF/video o pega con Ctrl+V (PNG, JPG, WEBP, GIF, SVG, MP4, WEBM).'
     )
   );
 
   const hiddenPicker = document.createElement('input');
   hiddenPicker.type = 'file';
-  hiddenPicker.accept = 'image/png,image/jpeg,image/webp,image/gif,video/mp4,video/webm';
+  hiddenPicker.accept = 'image/png,image/jpeg,image/webp,image/gif,image/svg+xml,video/mp4,video/webm';
   hiddenPicker.hidden = true;
   hiddenPicker.addEventListener('change', () => {
     const file = hiddenPicker.files?.[0];

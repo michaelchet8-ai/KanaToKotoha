@@ -41,7 +41,7 @@ interface MultimediaPreviewProps {
 }
 
 /**
- * Renders unified optional multimedia (.webp, .png, .jpg, .jpeg, .gif, .mp4, .webm),
+ * Renders unified optional multimedia (.webp, .png, .jpg, .jpeg, .gif, .svg, .mp4, .webm),
  * accepting either a compact relative path string or `{ type, url, alt? }`.
  * Safely skips null/omitted values and `media/pending/...` markers to prevent 404 noise.
  */

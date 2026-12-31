@@ -55,7 +55,7 @@ function normalizeAudioField(value: unknown): string | undefined {
   return trimmed;
 }
 
-const SUPPORTED_MULTIMEDIA_EXT = /\.(webp|png|jpe?g|gif|mp4|webm)$/i;
+const SUPPORTED_MULTIMEDIA_EXT = /\.(webp|png|jpe?g|gif|svg|mp4|webm)$/i;
 const VALID_MULTIMEDIA_TYPES = new Set<MultimediaType>(['image', 'gif', 'video']);
 const VALID_PROMPT_MODES = new Set<PromptMode>(['kana', 'meaning', 'audio']);
 const VALID_INPUT_MODES = new Set<InputMode>(['romaji', 'tile_bank']);
@@ -73,7 +73,7 @@ function validateMultimediaUrl(
       path,
       moduleId,
       nodeId,
-      message: `Formato multimedia no soportado en "${trimmed}". Permitidos: .webp, .png, .jpg, .jpeg, .gif, .mp4, .webm.`,
+      message: `Formato multimedia no soportado en "${trimmed}". Permitidos: .webp, .png, .jpg, .jpeg, .gif, .svg, .mp4, .webm.`,
     });
     return false;
   }
