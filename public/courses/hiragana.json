@@ -1,2241 +1,2312 @@
 {
-  "id": "hiragana-basic",
-  "script": "hiragana",
-  "title": "Hiragana",
-  "japaneseLabel": "ひらがな",
-  "description": "Los 46 caracteres básicos, dakuten/handakuten, yōon y lectura real sin pistas de audio.",
-  "themeColor": "#58cc02",
-  "themeColorDark": "#46a302",
-  "mascotUrl": "src/assets/images/mascot_hiragana_fox_1798316768668.jpg",
-  "bossMascotUrl": "src/assets/images/boss_shiba_scroll_1798316769605.jpg",
-  "milestoneChest": {
-    "id": "h-chest-reward",
-    "title": "Cofre de Hiragana",
-    "subtitle": "Recompensa por completar todas las tandas y pruebas",
-    "rewardTitle": "¡Hiragana completo dominado!",
-    "rewardText": "Has superado los 46 básicos, dakuten/handakuten y yōon. Ya estás listo para leer el relato completo en Hiragana y desafiar al Jefe Final.",
-    "imageUrl": "assets/aistudio/pngwing.com_b8c03d5f.png"
-  },
-  "nodes": [
-    {
-      "id": "h-srs-1",
-      "type": "live_srs",
-      "title": "Tanda 1: Vocales, K y S",
-      "subtitle": "15 caracteres · Racha de 3",
-      "introAudio": "on",
-      "practiceAudio": "off",
-      "items": [
-        {
-          "id": "h-a",
-          "kana": "あ",
-          "romaji": "a",
-          "row": "Vocales",
-          "hint": "Como la «a» en casa.",
-          "audio": "on",
-          "multimedia": "assets/media/h-a.gif"
-        },
-        {
-          "id": "h-i",
-          "kana": "い",
-          "romaji": "i",
-          "row": "Vocales",
-          "hint": "Como la «i» en isla.",
-          "audio": "on"
-        },
-        {
-          "id": "h-u",
-          "kana": "う",
-          "romaji": "u",
-          "row": "Vocales",
-          "hint": "Como una «u» suave y corta.",
-          "audio": "on"
-        },
-        {
-          "id": "h-e",
-          "kana": "え",
-          "romaji": "e",
-          "row": "Vocales",
-          "hint": "Como la «e» en eco.",
-          "audio": "on"
-        },
-        {
-          "id": "h-o",
-          "kana": "お",
-          "romaji": "o",
-          "row": "Vocales",
-          "hint": "Como la «o» en ola.",
-          "audio": "on"
-        },
-        {
-          "id": "h-ka",
-          "kana": "か",
-          "romaji": "ka",
-          "row": "K",
-          "audio": "on"
-        },
-        {
-          "id": "h-ki",
-          "kana": "き",
-          "romaji": "ki",
-          "row": "K",
-          "audio": "on"
-        },
-        {
-          "id": "h-ku",
-          "kana": "く",
-          "romaji": "ku",
-          "row": "K",
-          "audio": "on"
-        },
-        {
-          "id": "h-ke",
-          "kana": "け",
-          "romaji": "ke",
-          "row": "K",
-          "audio": "on"
-        },
-        {
-          "id": "h-ko",
-          "kana": "こ",
-          "romaji": "ko",
-          "row": "K",
-          "audio": "on"
-        },
-        {
-          "id": "h-sa",
-          "kana": "さ",
-          "romaji": "sa",
-          "row": "S",
-          "audio": "on"
-        },
-        {
-          "id": "h-shi",
-          "kana": "し",
-          "romaji": "shi",
-          "row": "S",
-          "hint": "Se escribe exactamente «shi».",
-          "audio": "on"
-        },
-        {
-          "id": "h-su",
-          "kana": "す",
-          "romaji": "su",
-          "row": "S",
-          "audio": "on"
-        },
-        {
-          "id": "h-se",
-          "kana": "せ",
-          "romaji": "se",
-          "row": "S",
-          "audio": "on"
-        },
-        {
-          "id": "h-so",
-          "kana": "そ",
-          "romaji": "so",
-          "row": "S",
-          "audio": "on"
-        }
-      ]
-    },
-    {
-      "id": "h-quiz-1",
-      "type": "word_quiz",
-      "title": "Prueba de palabras 1",
-      "subtitle": "Lectura sin pista de audio · Mín. 80%",
-      "sampleSize": 10,
-      "words": [
-        {
-          "id": "hw1-ai",
-          "kana": "あい",
-          "romaji": "ai",
-          "meaning": "amor",
-          "audio": "off",
-          "multimedia": "media/pending/hw1-ai.webp"
-        },
-        {
-          "id": "hw1-asa",
-          "kana": "あさ",
-          "romaji": "asa",
-          "meaning": "mañana",
-          "audio": "off",
-          "multimedia": "media/pending/hw1-asa.webp"
-        },
-        {
-          "id": "hw1-ashi",
-          "kana": "あし",
-          "romaji": "ashi",
-          "meaning": "pie / pierna",
-          "audio": "off",
-          "multimedia": "media/pending/hw1-ashi.webp"
-        },
-        {
-          "id": "hw1-ie",
-          "kana": "いえ",
-          "romaji": "ie",
-          "meaning": "casa",
-          "audio": "off",
-          "multimedia": "media/pending/hw1-ie.webp"
-        },
-        {
-          "id": "hw1-isu",
-          "kana": "いす",
-          "romaji": "isu",
-          "meaning": "silla",
-          "audio": "off",
-          "multimedia": "media/pending/hw1-isu.webp"
-        },
-        {
-          "id": "hw1-ue",
-          "kana": "うえ",
-          "romaji": "ue",
-          "meaning": "arriba",
-          "audio": "off",
-          "multimedia": "media/pending/hw1-ue.webp"
-        },
-        {
-          "id": "hw1-ushi",
-          "kana": "うし",
-          "romaji": "ushi",
-          "meaning": "vaca",
-          "audio": "off",
-          "multimedia": "media/pending/hw1-ushi.webp"
-        },
-        {
-          "id": "hw1-uso",
-          "kana": "うそ",
-          "romaji": "uso",
-          "meaning": "mentira",
-          "audio": "off",
-          "multimedia": "media/pending/hw1-uso.webp"
-        },
-        {
-          "id": "hw1-kao",
-          "kana": "かお",
-          "romaji": "kao",
-          "meaning": "cara",
-          "audio": "off",
-          "multimedia": "media/pending/hw1-kao.webp"
-        },
-        {
-          "id": "hw1-kasa",
-          "kana": "かさ",
-          "romaji": "kasa",
-          "meaning": "paraguas",
-          "audio": "off",
-          "multimedia": "media/pending/hw1-kasa.webp"
-        },
-        {
-          "id": "hw1-kiku",
-          "kana": "きく",
-          "romaji": "kiku",
-          "meaning": "escuchar",
-          "audio": "off",
-          "multimedia": "media/pending/hw1-kiku.webp"
-        },
-        {
-          "id": "hw1-kushi",
-          "kana": "くし",
-          "romaji": "kushi",
-          "meaning": "peine",
-          "audio": "off",
-          "multimedia": "media/pending/hw1-kushi.webp"
-        },
-        {
-          "id": "hw1-kesa",
-          "kana": "けさ",
-          "romaji": "kesa",
-          "meaning": "esta mañana",
-          "audio": "off",
-          "multimedia": "media/pending/hw1-kesa.webp"
-        },
-        {
-          "id": "hw1-koe",
-          "kana": "こえ",
-          "romaji": "koe",
-          "meaning": "voz",
-          "audio": "off",
-          "multimedia": "media/pending/hw1-koe.webp"
-        },
-        {
-          "id": "hw1-sake",
-          "kana": "さけ",
-          "romaji": "sake",
-          "meaning": "salmón / sake",
-          "audio": "off",
-          "multimedia": "media/pending/hw1-sake.webp"
-        },
-        {
-          "id": "hw1-shika",
-          "kana": "しか",
-          "romaji": "shika",
-          "meaning": "ciervo",
-          "audio": "off",
-          "multimedia": "media/pending/hw1-shika.webp"
-        },
-        {
-          "id": "hw1-sushi",
-          "kana": "すし",
-          "romaji": "sushi",
-          "meaning": "sushi",
-          "audio": "off",
-          "multimedia": "media/pending/hw1-sushi.webp"
-        },
-        {
-          "id": "hw1-sekai",
-          "kana": "せかい",
-          "romaji": "sekai",
-          "meaning": "mundo",
-          "audio": "off",
-          "multimedia": "media/pending/hw1-sekai.webp"
-        },
-        {
-          "id": "hw1-soko",
-          "kana": "そこ",
-          "romaji": "soko",
-          "meaning": "allí",
-          "audio": "off",
-          "multimedia": "media/pending/hw1-soko.webp"
-        },
-        {
-          "id": "hw1-ike",
-          "kana": "いけ",
-          "romaji": "ike",
-          "meaning": "estanque",
-          "audio": "off",
-          "multimedia": "media/pending/hw1-ike.webp"
-        }
-      ]
-    },
-    {
-      "id": "h-srs-2",
-      "type": "live_srs",
-      "title": "Tanda 2: T, N y H",
-      "subtitle": "15 caracteres · Racha de 3",
-      "introAudio": "on",
-      "practiceAudio": "off",
-      "items": [
-        {
-          "id": "h-ta",
-          "kana": "た",
-          "romaji": "ta",
-          "row": "T",
-          "audio": "on"
-        },
-        {
-          "id": "h-chi",
-          "kana": "ち",
-          "romaji": "chi",
-          "row": "T",
-          "hint": "Se escribe exactamente «chi».",
-          "audio": "on"
-        },
-        {
-          "id": "h-tsu",
-          "kana": "つ",
-          "romaji": "tsu",
-          "row": "T",
-          "hint": "Se escribe exactamente «tsu».",
-          "audio": "on"
-        },
-        {
-          "id": "h-te",
-          "kana": "て",
-          "romaji": "te",
-          "row": "T",
-          "audio": "on"
-        },
-        {
-          "id": "h-to",
-          "kana": "と",
-          "romaji": "to",
-          "row": "T",
-          "audio": "on"
-        },
-        {
-          "id": "h-na",
-          "kana": "な",
-          "romaji": "na",
-          "row": "N",
-          "audio": "on"
-        },
-        {
-          "id": "h-ni",
-          "kana": "に",
-          "romaji": "ni",
-          "row": "N",
-          "audio": "on"
-        },
-        {
-          "id": "h-nu",
-          "kana": "ぬ",
-          "romaji": "nu",
-          "row": "N",
-          "audio": "on"
-        },
-        {
-          "id": "h-ne",
-          "kana": "ね",
-          "romaji": "ne",
-          "row": "N",
-          "audio": "on"
-        },
-        {
-          "id": "h-no",
-          "kana": "の",
-          "romaji": "no",
-          "row": "N",
-          "audio": "on"
-        },
-        {
-          "id": "h-ha",
-          "kana": "は",
-          "romaji": "ha",
-          "row": "H",
-          "hint": "Sonido suave de «h» aspirada.",
-          "audio": "on"
-        },
-        {
-          "id": "h-hi",
-          "kana": "ひ",
-          "romaji": "hi",
-          "row": "H",
-          "audio": "on"
-        },
-        {
-          "id": "h-fu",
-          "kana": "ふ",
-          "romaji": "fu",
-          "row": "H",
-          "hint": "Se escribe exactamente «fu».",
-          "audio": "on"
-        },
-        {
-          "id": "h-he",
-          "kana": "へ",
-          "romaji": "he",
-          "row": "H",
-          "audio": "on"
-        },
-        {
-          "id": "h-ho",
-          "kana": "ほ",
-          "romaji": "ho",
-          "row": "H",
-          "audio": "on"
-        }
-      ]
-    },
-    {
-      "id": "h-quiz-2",
-      "type": "word_quiz",
-      "title": "Prueba de palabras 2",
-      "subtitle": "Acumulativa · Mín. 80%",
-      "sampleSize": 10,
-      "words": [
-        {
-          "id": "hw2-tako",
-          "kana": "たこ",
-          "romaji": "tako",
-          "meaning": "pulpo",
-          "audio": "off",
-          "multimedia": "media/pending/hw2-tako.webp"
-        },
-        {
-          "id": "hw2-tane",
-          "kana": "たね",
-          "romaji": "tane",
-          "meaning": "semilla",
-          "audio": "off",
-          "multimedia": "media/pending/hw2-tane.webp"
-        },
-        {
-          "id": "hw2-chichi",
-          "kana": "ちち",
-          "romaji": "chichi",
-          "meaning": "padre",
-          "audio": "off",
-          "multimedia": "media/pending/hw2-chichi.webp"
-        },
-        {
-          "id": "hw2-tsuki",
-          "kana": "つき",
-          "romaji": "tsuki",
-          "meaning": "luna",
-          "audio": "off",
-          "multimedia": "media/pending/hw2-tsuki.webp"
-        },
-        {
-          "id": "hw2-te",
-          "kana": "て",
-          "romaji": "te",
-          "meaning": "mano",
-          "audio": "off",
-          "multimedia": "media/pending/hw2-te.webp"
-        },
-        {
-          "id": "hw2-tokei",
-          "kana": "とけい",
-          "romaji": "tokei",
-          "meaning": "reloj",
-          "audio": "off",
-          "multimedia": "media/pending/hw2-tokei.webp"
-        },
-        {
-          "id": "hw2-natsu",
-          "kana": "なつ",
-          "romaji": "natsu",
-          "meaning": "verano",
-          "audio": "off",
-          "multimedia": "media/pending/hw2-natsu.webp"
-        },
-        {
-          "id": "hw2-nashi",
-          "kana": "なし",
-          "romaji": "nashi",
-          "meaning": "pera",
-          "audio": "off",
-          "multimedia": "media/pending/hw2-nashi.webp"
-        },
-        {
-          "id": "hw2-neko",
-          "kana": "ねこ",
-          "romaji": "neko",
-          "meaning": "gato",
-          "audio": "off",
-          "multimedia": "media/pending/hw2-neko.webp"
-        },
-        {
-          "id": "hw2-hana",
-          "kana": "はな",
-          "romaji": "hana",
-          "meaning": "flor",
-          "audio": "off",
-          "multimedia": "media/pending/hw2-hana.webp"
-        },
-        {
-          "id": "hw2-haha",
-          "kana": "はは",
-          "romaji": "haha",
-          "meaning": "madre",
-          "audio": "off",
-          "multimedia": "media/pending/hw2-haha.webp"
-        },
-        {
-          "id": "hw2-hito",
-          "kana": "ひと",
-          "romaji": "hito",
-          "meaning": "persona",
-          "audio": "off",
-          "multimedia": "media/pending/hw2-hito.webp"
-        },
-        {
-          "id": "hw2-fune",
-          "kana": "ふね",
-          "romaji": "fune",
-          "meaning": "barco",
-          "audio": "off",
-          "multimedia": "media/pending/hw2-fune.webp"
-        },
-        {
-          "id": "hw2-hoshi",
-          "kana": "ほし",
-          "romaji": "hoshi",
-          "meaning": "estrella",
-          "audio": "off",
-          "multimedia": "media/pending/hw2-hoshi.webp"
-        },
-        {
-          "id": "hw2-kutsu",
-          "kana": "くつ",
-          "romaji": "kutsu",
-          "meaning": "zapato",
-          "audio": "off",
-          "multimedia": "media/pending/hw2-kutsu.webp"
-        },
-        {
-          "id": "hw2-kitsune",
-          "kana": "きつね",
-          "romaji": "kitsune",
-          "meaning": "zorro",
-          "audio": "off",
-          "multimedia": "media/pending/hw2-kitsune.webp"
-        },
-        {
-          "id": "hw2-soto",
-          "kana": "そと",
-          "romaji": "soto",
-          "meaning": "afuera",
-          "audio": "off",
-          "multimedia": "media/pending/hw2-soto.webp"
-        },
-        {
-          "id": "hw2-shita",
-          "kana": "した",
-          "romaji": "shita",
-          "meaning": "abajo",
-          "audio": "off",
-          "multimedia": "media/pending/hw2-shita.webp"
-        },
-        {
-          "id": "hw2-kuchi",
-          "kana": "くち",
-          "romaji": "kuchi",
-          "meaning": "boca",
-          "audio": "off",
-          "multimedia": "media/pending/hw2-kuchi.webp"
-        },
-        {
-          "id": "hw2-fuku",
-          "kana": "ふく",
-          "romaji": "fuku",
-          "meaning": "ropa",
-          "audio": "off",
-          "multimedia": "media/pending/hw2-fuku.webp"
-        }
-      ]
-    },
-    {
-      "id": "h-srs-3",
-      "type": "live_srs",
-      "title": "Tanda 3: M, Y, R, W y N",
-      "subtitle": "16 caracteres · Racha de 3",
-      "introAudio": "on",
-      "practiceAudio": "off",
-      "items": [
-        {
-          "id": "h-ma",
-          "kana": "ま",
-          "romaji": "ma",
-          "row": "M",
-          "audio": "on"
-        },
-        {
-          "id": "h-mi",
-          "kana": "み",
-          "romaji": "mi",
-          "row": "M",
-          "audio": "on"
-        },
-        {
-          "id": "h-mu",
-          "kana": "む",
-          "romaji": "mu",
-          "row": "M",
-          "audio": "on"
-        },
-        {
-          "id": "h-me",
-          "kana": "め",
-          "romaji": "me",
-          "row": "M",
-          "audio": "on"
-        },
-        {
-          "id": "h-mo",
-          "kana": "も",
-          "romaji": "mo",
-          "row": "M",
-          "audio": "on"
-        },
-        {
-          "id": "h-ya",
-          "kana": "や",
-          "romaji": "ya",
-          "row": "Y",
-          "audio": "on"
-        },
-        {
-          "id": "h-yu",
-          "kana": "ゆ",
-          "romaji": "yu",
-          "row": "Y",
-          "audio": "on"
-        },
-        {
-          "id": "h-yo",
-          "kana": "よ",
-          "romaji": "yo",
-          "row": "Y",
-          "audio": "on"
-        },
-        {
-          "id": "h-ra",
-          "kana": "ら",
-          "romaji": "ra",
-          "row": "R",
-          "hint": "Sonido de «r» suave, como en «cara».",
-          "audio": "on"
-        },
-        {
-          "id": "h-ri",
-          "kana": "り",
-          "romaji": "ri",
-          "row": "R",
-          "audio": "on"
-        },
-        {
-          "id": "h-ru",
-          "kana": "る",
-          "romaji": "ru",
-          "row": "R",
-          "audio": "on"
-        },
-        {
-          "id": "h-re",
-          "kana": "れ",
-          "romaji": "re",
-          "row": "R",
-          "audio": "on"
-        },
-        {
-          "id": "h-ro",
-          "kana": "ろ",
-          "romaji": "ro",
-          "row": "R",
-          "audio": "on"
-        },
-        {
-          "id": "h-wa",
-          "kana": "わ",
-          "romaji": "wa",
-          "row": "W / N",
-          "audio": "on"
-        },
-        {
-          "id": "h-wo",
-          "kana": "を",
-          "romaji": "wo",
-          "row": "W / N",
-          "hint": "Se escribe exactamente «wo».",
-          "audio": "on"
-        },
-        {
-          "id": "h-n",
-          "kana": "ん",
-          "romaji": "n",
-          "row": "W / N",
-          "hint": "Consonante nasal «n».",
-          "audio": "on"
-        }
-      ]
-    },
-    {
-      "id": "h-quiz-3",
-      "type": "word_quiz",
-      "title": "Prueba de palabras 3",
-      "subtitle": "46 caracteres + bases -masu · Mín. 80%",
-      "sampleSize": 10,
-      "words": [
-        {
-          "id": "hw3-yama",
-          "kana": "やま",
-          "romaji": "yama",
-          "meaning": "montaña",
-          "audio": "off",
-          "multimedia": "media/pending/hw3-yama.webp"
-        },
-        {
-          "id": "hw3-kawa",
-          "kana": "かわ",
-          "romaji": "kawa",
-          "meaning": "río",
-          "audio": "off",
-          "multimedia": "media/pending/hw3-kawa.webp"
-        },
-        {
-          "id": "hw3-umi",
-          "kana": "うみ",
-          "romaji": "umi",
-          "meaning": "mar",
-          "audio": "off",
-          "multimedia": "media/pending/hw3-umi.webp"
-        },
-        {
-          "id": "hw3-sora",
-          "kana": "そら",
-          "romaji": "sora",
-          "meaning": "cielo",
-          "audio": "off",
-          "multimedia": "media/pending/hw3-sora.webp"
-        },
-        {
-          "id": "hw3-mori",
-          "kana": "もり",
-          "romaji": "mori",
-          "meaning": "bosque",
-          "audio": "off",
-          "multimedia": "media/pending/hw3-mori.webp"
-        },
-        {
-          "id": "hw3-yuki",
-          "kana": "ゆき",
-          "romaji": "yuki",
-          "meaning": "nieve",
-          "audio": "off",
-          "multimedia": "media/pending/hw3-yuki.webp"
-        },
-        {
-          "id": "hw3-yoru",
-          "kana": "よる",
-          "romaji": "yoru",
-          "meaning": "noche",
-          "audio": "off",
-          "multimedia": "media/pending/hw3-yoru.webp"
-        },
-        {
-          "id": "hw3-kuruma",
-          "kana": "くるま",
-          "romaji": "kuruma",
-          "meaning": "coche",
-          "audio": "off",
-          "multimedia": "media/pending/hw3-kuruma.webp"
-        },
-        {
-          "id": "hw3-sakura",
-          "kana": "さくら",
-          "romaji": "sakura",
-          "meaning": "cerezo",
-          "audio": "off",
-          "multimedia": "media/pending/hw3-sakura.webp"
-        },
-        {
-          "id": "hw3-mikan",
-          "kana": "みかん",
-          "romaji": "mikan",
-          "meaning": "mandarina",
-          "audio": "off",
-          "multimedia": "media/pending/hw3-mikan.webp"
-        },
-        {
-          "id": "hw3-nihon",
-          "kana": "にほん",
-          "romaji": "nihon",
-          "meaning": "Japón",
-          "audio": "off",
-          "multimedia": "media/pending/hw3-nihon.webp"
-        },
-        {
-          "id": "hw3-watashi",
-          "kana": "わたし",
-          "romaji": "watashi",
-          "meaning": "yo",
-          "audio": "off",
-          "multimedia": "media/pending/hw3-watashi.webp"
-        },
-        {
-          "id": "hw3-risu",
-          "kana": "りす",
-          "romaji": "risu",
-          "meaning": "ardilla",
-          "audio": "off",
-          "multimedia": "media/pending/hw3-risu.webp"
-        },
-        {
-          "id": "hw3-yume",
-          "kana": "ゆめ",
-          "romaji": "yume",
-          "meaning": "sueño",
-          "audio": "off",
-          "multimedia": "media/pending/hw3-yume.webp"
-        },
-        {
-          "id": "hw3-wani",
-          "kana": "わに",
-          "romaji": "wani",
-          "meaning": "cocodrilo",
-          "audio": "off",
-          "multimedia": "media/pending/hw3-wani.webp"
-        },
-        {
-          "id": "hw3-kame",
-          "kana": "かめ",
-          "romaji": "kame",
-          "meaning": "tortuga",
-          "audio": "off",
-          "multimedia": "media/pending/hw3-kame.webp"
-        },
-        {
-          "id": "hw3-kuma",
-          "kana": "くま",
-          "romaji": "kuma",
-          "meaning": "oso",
-          "audio": "off",
-          "multimedia": "media/pending/hw3-kuma.webp"
-        },
-        {
-          "id": "hw3-ikimasu",
-          "kana": "いきます",
-          "romaji": "ikimasu",
-          "meaning": "voy / ir",
-          "audio": "off",
-          "multimedia": "media/pending/hw3-ikimasu.webp"
-        },
-        {
-          "id": "hw3-arimasu",
-          "kana": "あります",
-          "romaji": "arimasu",
-          "meaning": "hay / existir",
-          "audio": "off",
-          "multimedia": "media/pending/hw3-arimasu.webp"
-        },
-        {
-          "id": "hw3-mimasu",
-          "kana": "みます",
-          "romaji": "mimasu",
-          "meaning": "ver / mirar",
-          "audio": "off",
-          "multimedia": "media/pending/hw3-mimasu.webp"
-        }
-      ]
-    },
-    {
-      "id": "h-srs-4",
-      "type": "live_srs",
-      "title": "Tanda 4: Dakuten y Handakuten",
-      "subtitle": "25 caracteres · G, Z, D, B, P",
-      "introAudio": "on",
-      "practiceAudio": "off",
-      "items": [
-        {
-          "id": "h-ga",
-          "kana": "が",
-          "romaji": "ga",
-          "row": "G",
-          "hint": "K + dakuten (゛).",
-          "audio": "on"
-        },
-        {
-          "id": "h-gi",
-          "kana": "ぎ",
-          "romaji": "gi",
-          "row": "G",
-          "audio": "on"
-        },
-        {
-          "id": "h-gu",
-          "kana": "ぐ",
-          "romaji": "gu",
-          "row": "G",
-          "audio": "on"
-        },
-        {
-          "id": "h-ge",
-          "kana": "げ",
-          "romaji": "ge",
-          "row": "G",
-          "audio": "on"
-        },
-        {
-          "id": "h-go",
-          "kana": "ご",
-          "romaji": "go",
-          "row": "G",
-          "audio": "on"
-        },
-        {
-          "id": "h-za",
-          "kana": "ざ",
-          "romaji": "za",
-          "row": "Z",
-          "hint": "S + dakuten (゛).",
-          "audio": "on"
-        },
-        {
-          "id": "h-ji",
-          "kana": "じ",
-          "romaji": "ji",
-          "row": "Z",
-          "hint": "Se escribe exactamente «ji».",
-          "audio": "on"
-        },
-        {
-          "id": "h-zu",
-          "kana": "ず",
-          "romaji": "zu",
-          "row": "Z",
-          "audio": "on"
-        },
-        {
-          "id": "h-ze",
-          "kana": "ぜ",
-          "romaji": "ze",
-          "row": "Z",
-          "audio": "on"
-        },
-        {
-          "id": "h-zo",
-          "kana": "ぞ",
-          "romaji": "zo",
-          "row": "Z",
-          "audio": "on"
-        },
-        {
-          "id": "h-da",
-          "kana": "だ",
-          "romaji": "da",
-          "row": "D",
-          "hint": "T + dakuten (゛).",
-          "audio": "on"
-        },
-        {
-          "id": "h-dji",
-          "kana": "ぢ",
-          "romaji": "ji",
-          "row": "D",
-          "hint": "Poco común; se lee como «ji».",
-          "audio": "on"
-        },
-        {
-          "id": "h-dzu",
-          "kana": "づ",
-          "romaji": "zu",
-          "row": "D",
-          "hint": "Poco común; se lee como «zu».",
-          "audio": "on"
-        },
-        {
-          "id": "h-de",
-          "kana": "で",
-          "romaji": "de",
-          "row": "D",
-          "audio": "on"
-        },
-        {
-          "id": "h-do",
-          "kana": "ど",
-          "romaji": "do",
-          "row": "D",
-          "audio": "on"
-        },
-        {
-          "id": "h-ba",
-          "kana": "ば",
-          "romaji": "ba",
-          "row": "B",
-          "hint": "H + dakuten (゛).",
-          "audio": "on"
-        },
-        {
-          "id": "h-bi",
-          "kana": "び",
-          "romaji": "bi",
-          "row": "B",
-          "audio": "on"
-        },
-        {
-          "id": "h-bu",
-          "kana": "ぶ",
-          "romaji": "bu",
-          "row": "B",
-          "audio": "on"
-        },
-        {
-          "id": "h-be",
-          "kana": "べ",
-          "romaji": "be",
-          "row": "B",
-          "audio": "on"
-        },
-        {
-          "id": "h-bo",
-          "kana": "ぼ",
-          "romaji": "bo",
-          "row": "B",
-          "audio": "on"
-        },
-        {
-          "id": "h-pa",
-          "kana": "ぱ",
-          "romaji": "pa",
-          "row": "P",
-          "hint": "H + handakuten (゜).",
-          "audio": "on"
-        },
-        {
-          "id": "h-pi",
-          "kana": "ぴ",
-          "romaji": "pi",
-          "row": "P",
-          "audio": "on"
-        },
-        {
-          "id": "h-pu",
-          "kana": "ぷ",
-          "romaji": "pu",
-          "row": "P",
-          "audio": "on"
-        },
-        {
-          "id": "h-pe",
-          "kana": "ぺ",
-          "romaji": "pe",
-          "row": "P",
-          "audio": "on"
-        },
-        {
-          "id": "h-po",
-          "kana": "ぽ",
-          "romaji": "po",
-          "row": "P",
-          "audio": "on"
-        }
-      ]
-    },
-    {
-      "id": "h-quiz-4",
-      "type": "word_quiz",
-      "title": "Prueba de palabras 4",
-      "subtitle": "Dakuten y Handakuten · Mín. 80%",
-      "sampleSize": 10,
-      "words": [
-        {
-          "id": "hw4-kagi",
-          "kana": "かぎ",
-          "romaji": "kagi",
-          "meaning": "llave",
-          "audio": "off",
-          "multimedia": "media/pending/hw4-kagi.webp"
-        },
-        {
-          "id": "hw4-gohan",
-          "kana": "ごはん",
-          "romaji": "gohan",
-          "meaning": "comida / arroz",
-          "audio": "off",
-          "multimedia": "media/pending/hw4-gohan.webp"
-        },
-        {
-          "id": "hw4-mizu",
-          "kana": "みず",
-          "romaji": "mizu",
-          "meaning": "agua",
-          "audio": "off",
-          "multimedia": "media/pending/hw4-mizu.webp"
-        },
-        {
-          "id": "hw4-kaze",
-          "kana": "かぜ",
-          "romaji": "kaze",
-          "meaning": "viento",
-          "audio": "off",
-          "multimedia": "media/pending/hw4-kaze.webp"
-        },
-        {
-          "id": "hw4-denwa",
-          "kana": "でんわ",
-          "romaji": "denwa",
-          "meaning": "teléfono",
-          "audio": "off",
-          "multimedia": "media/pending/hw4-denwa.webp"
-        },
-        {
-          "id": "hw4-mado",
-          "kana": "まど",
-          "romaji": "mado",
-          "meaning": "ventana",
-          "audio": "off",
-          "multimedia": "media/pending/hw4-mado.webp"
-        },
-        {
-          "id": "hw4-taberu",
-          "kana": "たべる",
-          "romaji": "taberu",
-          "meaning": "comer",
-          "audio": "off",
-          "multimedia": "media/pending/hw4-taberu.webp"
-        },
-        {
-          "id": "hw4-kaban",
-          "kana": "かばん",
-          "romaji": "kaban",
-          "meaning": "bolso / mochila",
-          "audio": "off",
-          "multimedia": "media/pending/hw4-kaban.webp"
-        },
-        {
-          "id": "hw4-pan",
-          "kana": "ぱん",
-          "romaji": "pan",
-          "meaning": "pan",
-          "audio": "off",
-          "multimedia": "media/pending/hw4-pan.webp"
-        },
-        {
-          "id": "hw4-sanpo",
-          "kana": "さんぽ",
-          "romaji": "sanpo",
-          "meaning": "paseo",
-          "audio": "off",
-          "multimedia": "media/pending/hw4-sanpo.webp"
-        },
-        {
-          "id": "hw4-tegami",
-          "kana": "てがみ",
-          "romaji": "tegami",
-          "meaning": "carta",
-          "audio": "off",
-          "multimedia": "media/pending/hw4-tegami.webp"
-        },
-        {
-          "id": "hw4-ebi",
-          "kana": "えび",
-          "romaji": "ebi",
-          "meaning": "camarón",
-          "audio": "off",
-          "multimedia": "media/pending/hw4-ebi.webp"
-        },
-        {
-          "meaning": "amigo",
-          "kana": "ともだち",
-          "id": "hw4-tomodachi",
-          "audio": "off",
-          "romaji": "tomodachi",
-          "multimedia": "media/pending/hw4-tomodachi.webp"
-        },
-        {
-          "meaning": "tiempo / hora",
-          "kana": "じかん",
-          "id": "hw4-jikan",
-          "audio": "off",
-          "romaji": "jikan",
-          "multimedia": "media/pending/hw4-jikan.webp"
-        },
-        {
-          "meaning": "sombrero",
-          "kana": "ぼうし",
-          "id": "hw4-boushi",
-          "audio": "off",
-          "romaji": "boushi",
-          "multimedia": "media/pending/hw4-boushi.webp"
-        },
-        {
-          "meaning": "familia",
-          "kana": "かぞく",
-          "id": "hw4-kazoku",
-          "audio": "off",
-          "romaji": "kazoku",
-          "multimedia": "media/pending/hw4-kazoku.webp"
-        }
-      ]
-    },
-    {
-      "id": "h-srs-5",
-      "type": "live_srs",
-      "title": "Tanda 5: Yōon y っ",
-      "subtitle": "34 compuestos con ゃ, ゅ, ょ y っ · Racha de 3",
-      "introAudio": "on",
-      "practiceAudio": "off",
-      "items": [
-        {
-          "id": "h-kya",
-          "kana": "きゃ",
-          "romaji": "kya",
-          "row": "Yōon K",
-          "audio": "on"
-        },
-        {
-          "id": "h-kyu",
-          "kana": "きゅ",
-          "romaji": "kyu",
-          "row": "Yōon K",
-          "audio": "on"
-        },
-        {
-          "id": "h-kyo",
-          "kana": "きょ",
-          "romaji": "kyo",
-          "row": "Yōon K",
-          "audio": "on"
-        },
-        {
-          "id": "h-sha",
-          "kana": "しゃ",
-          "romaji": "sha",
-          "row": "Yōon S",
-          "audio": "on"
-        },
-        {
-          "id": "h-shu",
-          "kana": "しゅ",
-          "romaji": "shu",
-          "row": "Yōon S",
-          "audio": "on"
-        },
-        {
-          "id": "h-sho",
-          "kana": "しょ",
-          "romaji": "sho",
-          "row": "Yōon S",
-          "audio": "on"
-        },
-        {
-          "id": "h-cha",
-          "kana": "ちゃ",
-          "romaji": "cha",
-          "row": "Yōon T",
-          "audio": "on"
-        },
-        {
-          "id": "h-chu",
-          "kana": "ちゅ",
-          "romaji": "chu",
-          "row": "Yōon T",
-          "audio": "on"
-        },
-        {
-          "id": "h-cho",
-          "kana": "ちょ",
-          "romaji": "cho",
-          "row": "Yōon T",
-          "audio": "on"
-        },
-        {
-          "id": "h-nya",
-          "kana": "にゃ",
-          "romaji": "nya",
-          "row": "Yōon N",
-          "audio": "on"
-        },
-        {
-          "id": "h-nyu",
-          "kana": "にゅ",
-          "romaji": "nyu",
-          "row": "Yōon N",
-          "audio": "on"
-        },
-        {
-          "id": "h-nyo",
-          "kana": "にょ",
-          "romaji": "nyo",
-          "row": "Yōon N",
-          "audio": "on"
-        },
-        {
-          "id": "h-hya",
-          "kana": "ひゃ",
-          "romaji": "hya",
-          "row": "Yōon H",
-          "audio": "on"
-        },
-        {
-          "id": "h-hyu",
-          "kana": "ひゅ",
-          "romaji": "hyu",
-          "row": "Yōon H",
-          "audio": "on"
-        },
-        {
-          "id": "h-hyo",
-          "kana": "ひょ",
-          "romaji": "hyo",
-          "row": "Yōon H",
-          "audio": "on"
-        },
-        {
-          "id": "h-mya",
-          "kana": "みゃ",
-          "romaji": "mya",
-          "row": "Yōon M",
-          "audio": "on"
-        },
-        {
-          "id": "h-myu",
-          "kana": "みゅ",
-          "romaji": "myu",
-          "row": "Yōon M",
-          "audio": "on"
-        },
-        {
-          "id": "h-myo",
-          "kana": "みょ",
-          "romaji": "myo",
-          "row": "Yōon M",
-          "audio": "on"
-        },
-        {
-          "id": "h-rya",
-          "kana": "りゃ",
-          "romaji": "rya",
-          "row": "Yōon R",
-          "audio": "on"
-        },
-        {
-          "id": "h-ryu",
-          "kana": "りゅ",
-          "romaji": "ryu",
-          "row": "Yōon R",
-          "audio": "on"
-        },
-        {
-          "id": "h-ryo",
-          "kana": "りょ",
-          "romaji": "ryo",
-          "row": "Yōon R",
-          "audio": "on"
-        },
-        {
-          "id": "h-gya",
-          "kana": "ぎゃ",
-          "romaji": "gya",
-          "row": "Yōon G",
-          "audio": "on"
-        },
-        {
-          "id": "h-gyu",
-          "kana": "ぎゅ",
-          "romaji": "gyu",
-          "row": "Yōon G",
-          "audio": "on"
-        },
-        {
-          "id": "h-gyo",
-          "kana": "ぎょ",
-          "romaji": "gyo",
-          "row": "Yōon G",
-          "audio": "on"
-        },
-        {
-          "id": "h-ja",
-          "kana": "じゃ",
-          "romaji": "ja",
-          "row": "Yōon Z",
-          "audio": "on"
-        },
-        {
-          "id": "h-ju",
-          "kana": "じゅ",
-          "romaji": "ju",
-          "row": "Yōon Z",
-          "audio": "on"
-        },
-        {
-          "id": "h-jo",
-          "kana": "じょ",
-          "romaji": "jo",
-          "row": "Yōon Z",
-          "audio": "on"
-        },
-        {
-          "id": "h-bya",
-          "kana": "びゃ",
-          "romaji": "bya",
-          "row": "Yōon B",
-          "audio": "on"
-        },
-        {
-          "id": "h-byu",
-          "kana": "びゅ",
-          "romaji": "byu",
-          "row": "Yōon B",
-          "audio": "on"
-        },
-        {
-          "id": "h-byo",
-          "kana": "びょ",
-          "romaji": "byo",
-          "row": "Yōon B",
-          "audio": "on"
-        },
-        {
-          "id": "h-pya",
-          "kana": "ぴゃ",
-          "romaji": "pya",
-          "row": "Yōon P",
-          "audio": "on"
-        },
-        {
-          "id": "h-pyu",
-          "kana": "ぴゅ",
-          "romaji": "pyu",
-          "row": "Yōon P",
-          "audio": "on"
-        },
-        {
-          "id": "h-pyo",
-          "kana": "ぴょ",
-          "romaji": "pyo",
-          "row": "Yōon P",
-          "audio": "on"
-        },
-        {
-          "id": "h-sokuon",
-          "kana": "っ",
-          "romaji": "xtsu",
-          "row": "Sokuon",
-          "hint": "Doble consonante. Sola se escribe «xtsu»; en palabras dobla la consonante siguiente (きって = kitte, しゅっぱつ = shuppatsu).",
-          "audio": "off"
-        }
-      ]
-    },
-    {
-      "id": "h-quiz-5",
-      "type": "word_quiz",
-      "title": "Prueba de palabras 5",
-      "subtitle": "Yōon, っ y vocales largas · Mín. 80%",
-      "sampleSize": 10,
-      "words": [
-        {
-          "id": "hw5-ocha",
-          "kana": "おちゃ",
-          "romaji": "ocha",
-          "meaning": "té verde",
-          "audio": "off",
-          "multimedia": "media/pending/hw5-ocha.webp"
-        },
-        {
-          "id": "hw5-isha",
-          "kana": "いしゃ",
-          "romaji": "isha",
-          "meaning": "médico",
-          "audio": "off",
-          "multimedia": "media/pending/hw5-isha.webp"
-        },
-        {
-          "id": "hw5-kyou",
-          "kana": "きょう",
-          "romaji": "kyou",
-          "meaning": "hoy",
-          "audio": "off",
-          "multimedia": "media/pending/hw5-kyou.webp"
-        },
-        {
-          "id": "hw5-jisho",
-          "kana": "じしょ",
-          "romaji": "jisho",
-          "meaning": "diccionario",
-          "audio": "off",
-          "multimedia": "media/pending/hw5-jisho.webp"
-        },
-        {
-          "id": "hw5-ryokou",
-          "kana": "りょこう",
-          "romaji": "ryokou",
-          "meaning": "viaje",
-          "audio": "off",
-          "multimedia": "media/pending/hw5-ryokou.webp"
-        },
-        {
-          "id": "hw5-kitte",
-          "kana": "きって",
-          "romaji": "kitte",
-          "meaning": "estampilla",
-          "audio": "off",
-          "multimedia": "media/pending/hw5-kitte.webp"
-        },
-        {
-          "id": "hw5-matte",
-          "kana": "まって",
-          "romaji": "matte",
-          "meaning": "espera",
-          "audio": "off",
-          "multimedia": "media/pending/hw5-matte.webp"
-        },
-        {
-          "id": "hw5-okaasan",
-          "kana": "おかあさん",
-          "romaji": "okaasan",
-          "meaning": "mamá",
-          "audio": "off",
-          "multimedia": "media/pending/hw5-okaasan.webp"
-        },
-        {
-          "id": "hw5-oniisan",
-          "kana": "おにいさん",
-          "romaji": "oniisan",
-          "meaning": "hermano mayor",
-          "audio": "off",
-          "multimedia": "media/pending/hw5-oniisan.webp"
-        },
-        {
-          "id": "hw5-gakusei",
-          "kana": "がくせい",
-          "romaji": "gakusei",
-          "meaning": "estudiante",
-          "audio": "off",
-          "multimedia": "media/pending/hw5-gakusei.webp"
-        },
-        {
-          "meaning": "boleto",
-          "kana": "きっぷ",
-          "id": "hw5-kippu",
-          "audio": "off",
-          "romaji": "kippu",
-          "multimedia": "media/pending/hw5-kippu.webp"
-        },
-        {
-          "meaning": "revista",
-          "kana": "ざっし",
-          "id": "hw5-zasshi",
-          "audio": "off",
-          "romaji": "zasshi",
-          "multimedia": "media/pending/hw5-zasshi.webp"
-        },
-        {
-          "meaning": "hospital",
-          "kana": "びょういん",
-          "id": "hw5-byouin",
-          "audio": "off",
-          "romaji": "byouin",
-          "multimedia": "media/pending/hw5-byouin.webp"
-        },
-        {
-          "meaning": "foto",
-          "kana": "しゃしん",
-          "id": "hw5-shashin",
-          "audio": "off",
-          "romaji": "shashin",
-          "multimedia": "media/pending/hw5-shashin.webp"
-        },
-        {
-          "meaning": "jugo",
-          "kana": "じゅうす",
-          "id": "hw5-juusu",
-          "audio": "off",
-          "romaji": "juusu",
-          "multimedia": "media/pending/hw5-juusu.webp"
-        },
-        {
-          "meaning": "tren",
-          "kana": "でんしゃ",
-          "id": "hw4-densha",
-          "audio": "off",
-          "romaji": "densha",
-          "multimedia": "media/pending/hw4-densha.webp"
-        }
-      ]
-    },
-    {
-      "id": "h-boss",
-      "type": "boss_blocks",
-      "title": "Jefe Final: Hiragana",
-      "subtitle": "Lectura por bloques · Mín. 90%",
-      "readingTitle": "Relato completo en la montaña",
-      "intro": "Selecciona cada bloque y escribe su romaji exacto para leer el texto completo. Sin pistas de audio hasta terminar (la partícula は se escribe literalmente «ha»). Alcanza al menos 90% de aciertos para avanzar.",
-      "translation": "«Por la mañana voy a la montaña con mi gato. El tren y el avión avanzan firmemente. En el río veo camarones y agua. En el cielo también hay cerezos y estrellas. En la ciudad como pan y sushi. Hoy, con la partida del viaje, preparo la estampilla y la mochila. Espero un momento, choca de un salto y se oye un pequeño sonido. Por la noche sueño con un diccionario.»",
-      "passThreshold": 0.9,
-      "audio": "on",
-      "blocks": [
-        {
-          "id": "hb-1",
-          "kana": "あさ",
-          "romaji": "asa",
-          "meaning": "mañana",
-          "audio": "off",
-          "multimedia": "media/pending/hb-1.webp"
-        },
-        {
-          "id": "hb-2",
-          "kana": "わたし",
-          "romaji": "watashi",
-          "meaning": "yo",
-          "audio": "off",
-          "multimedia": "media/pending/hb-2.webp"
-        },
-        {
-          "id": "hb-3",
-          "kana": "の",
-          "romaji": "no",
-          "meaning": "de / mi",
-          "audio": "off",
-          "multimedia": null
-        },
-        {
-          "id": "hb-4",
-          "kana": "ねこ",
-          "romaji": "neko",
-          "meaning": "gato",
-          "audio": "off",
-          "multimedia": "media/pending/hb-4.webp"
-        },
-        {
-          "id": "hb-5",
-          "kana": "と",
-          "romaji": "to",
-          "meaning": "con",
-          "audio": "off",
-          "multimedia": null
-        },
-        {
-          "id": "hb-6",
-          "kana": "やま",
-          "romaji": "yama",
-          "meaning": "montaña",
-          "audio": "off",
-          "multimedia": "media/pending/hb-6.webp"
-        },
-        {
-          "id": "hb-7",
-          "kana": "に",
-          "romaji": "ni",
-          "meaning": "a",
-          "audio": "off",
-          "multimedia": null
-        },
-        {
-          "id": "hb-8",
-          "kana": "いきます",
-          "romaji": "ikimasu",
-          "meaning": "voy",
-          "endsSentence": true,
-          "audio": "off",
-          "multimedia": "media/pending/hb-8.webp"
-        },
-        {
-          "id": "hb-9",
-          "kana": "でんしゃ",
-          "romaji": "densha",
-          "meaning": "tren",
-          "audio": "off",
-          "multimedia": "media/pending/hb-9.webp"
-        },
-        {
-          "id": "hb-10",
-          "kana": "と",
-          "romaji": "to",
-          "meaning": "y",
-          "audio": "off",
-          "multimedia": null
-        },
-        {
-          "id": "hb-11",
-          "kana": "ひこうき",
-          "romaji": "hikouki",
-          "meaning": "avión",
-          "audio": "off",
-          "multimedia": "media/pending/hb-11.webp"
-        },
-        {
-          "id": "hb-12",
-          "kana": "は",
-          "romaji": "ha",
-          "meaning": "tema (pron. «wa», literal «ha»)",
-          "audio": "off",
-          "multimedia": null
-        },
-        {
-          "id": "hb-13",
-          "kana": "ぎゅっと",
-          "romaji": "gyutto",
-          "meaning": "firme / apretado",
-          "audio": "off",
-          "multimedia": "media/pending/hb-13.webp"
-        },
-        {
-          "id": "hb-14",
-          "kana": "はしります",
-          "romaji": "hashirimasu",
-          "meaning": "corre / avanza",
-          "endsSentence": true,
-          "audio": "off",
-          "multimedia": "media/pending/hb-14.webp"
-        },
-        {
-          "id": "hb-15",
-          "kana": "かわ",
-          "romaji": "kawa",
-          "meaning": "río",
-          "audio": "off",
-          "multimedia": "media/pending/hb-15.webp"
-        },
-        {
-          "id": "hb-16",
-          "kana": "で",
-          "romaji": "de",
-          "meaning": "en",
-          "audio": "off",
-          "multimedia": null
-        },
-        {
-          "id": "hb-17",
-          "kana": "えび",
-          "romaji": "ebi",
-          "meaning": "camarón",
-          "audio": "off",
-          "multimedia": "media/pending/hb-17.webp"
-        },
-        {
-          "id": "hb-18",
-          "kana": "や",
-          "romaji": "ya",
-          "meaning": "y cosas como",
-          "audio": "off",
-          "multimedia": null
-        },
-        {
-          "id": "hb-19",
-          "kana": "みず",
-          "romaji": "mizu",
-          "meaning": "agua",
-          "audio": "off",
-          "multimedia": "media/pending/hb-19.webp"
-        },
-        {
-          "id": "hb-20",
-          "kana": "を",
-          "romaji": "wo",
-          "meaning": "(objeto)",
-          "audio": "off",
-          "multimedia": null
-        },
-        {
-          "id": "hb-21",
-          "kana": "みます",
-          "romaji": "mimasu",
-          "meaning": "veo",
-          "endsSentence": true,
-          "audio": "off",
-          "multimedia": "media/pending/hb-21.webp"
-        },
-        {
-          "id": "hb-22",
-          "kana": "そら",
-          "romaji": "sora",
-          "meaning": "cielo",
-          "audio": "off",
-          "multimedia": "media/pending/hb-22.webp"
-        },
-        {
-          "id": "hb-23",
-          "kana": "に",
-          "romaji": "ni",
-          "meaning": "en",
-          "audio": "off",
-          "multimedia": null
-        },
-        {
-          "id": "hb-24",
-          "kana": "さくら",
-          "romaji": "sakura",
-          "meaning": "cerezo",
-          "audio": "off",
-          "multimedia": "media/pending/hb-24.webp"
-        },
-        {
-          "id": "hb-25",
-          "kana": "と",
-          "romaji": "to",
-          "meaning": "y",
-          "audio": "off",
-          "multimedia": null
-        },
-        {
-          "id": "hb-26",
-          "kana": "ほし",
-          "romaji": "hoshi",
-          "meaning": "estrella",
-          "audio": "off",
-          "multimedia": "media/pending/hb-26.webp"
-        },
-        {
-          "id": "hb-27",
-          "kana": "も",
-          "romaji": "mo",
-          "meaning": "también",
-          "audio": "off",
-          "multimedia": null
-        },
-        {
-          "id": "hb-28",
-          "kana": "あります",
-          "romaji": "arimasu",
-          "meaning": "hay",
-          "endsSentence": true,
-          "audio": "off",
-          "multimedia": "media/pending/hb-28.webp"
-        },
-        {
-          "id": "hb-29",
-          "kana": "まち",
-          "romaji": "machi",
-          "meaning": "ciudad / pueblo",
-          "audio": "off",
-          "multimedia": "media/pending/hb-29.webp"
-        },
-        {
-          "id": "hb-30",
-          "kana": "で",
-          "romaji": "de",
-          "meaning": "en",
-          "audio": "off",
-          "multimedia": null
-        },
-        {
-          "id": "hb-31",
-          "kana": "ぱん",
-          "romaji": "pan",
-          "meaning": "pan",
-          "audio": "off",
-          "multimedia": "media/pending/hb-31.webp"
-        },
-        {
-          "id": "hb-32",
-          "kana": "や",
-          "romaji": "ya",
-          "meaning": "y",
-          "audio": "off",
-          "multimedia": null
-        },
-        {
-          "id": "hb-33",
-          "kana": "すし",
-          "romaji": "sushi",
-          "meaning": "sushi",
-          "audio": "off",
-          "multimedia": "media/pending/hb-33.webp"
-        },
-        {
-          "id": "hb-34",
-          "kana": "を",
-          "romaji": "wo",
-          "meaning": "(objeto)",
-          "audio": "off",
-          "multimedia": null
-        },
-        {
-          "id": "hb-35",
-          "kana": "たべます",
-          "romaji": "tabemasu",
-          "meaning": "como",
-          "endsSentence": true,
-          "audio": "off",
-          "multimedia": "media/pending/hb-35.webp"
-        },
-        {
-          "id": "hb-36",
-          "kana": "きょう",
-          "romaji": "kyou",
-          "meaning": "hoy",
-          "audio": "off",
-          "multimedia": "media/pending/hb-36.webp"
-        },
-        {
-          "id": "hb-37",
-          "kana": "りょこう",
-          "romaji": "ryokou",
-          "meaning": "viaje",
-          "audio": "off",
-          "multimedia": "media/pending/hb-37.webp"
-        },
-        {
-          "id": "hb-38",
-          "kana": "しゅっぱつ",
-          "romaji": "shuppatsu",
-          "meaning": "partida",
-          "audio": "off",
-          "multimedia": "media/pending/hb-38.webp"
-        },
-        {
-          "id": "hb-39",
-          "kana": "で",
-          "romaji": "de",
-          "meaning": "con",
-          "audio": "off",
-          "multimedia": null
-        },
-        {
-          "id": "hb-40",
-          "kana": "きって",
-          "romaji": "kitte",
-          "meaning": "estampilla",
-          "audio": "off",
-          "multimedia": "media/pending/hb-40.webp"
-        },
-        {
-          "id": "hb-41",
-          "kana": "と",
-          "romaji": "to",
-          "meaning": "y",
-          "audio": "off",
-          "multimedia": null
-        },
-        {
-          "id": "hb-42",
-          "kana": "かばん",
-          "romaji": "kaban",
-          "meaning": "mochila",
-          "audio": "off",
-          "multimedia": "media/pending/hb-42.webp"
-        },
-        {
-          "id": "hb-43",
-          "kana": "を",
-          "romaji": "wo",
-          "meaning": "(objeto)",
-          "audio": "off",
-          "multimedia": null
-        },
-        {
-          "id": "hb-44",
-          "kana": "じゅんび",
-          "romaji": "junbi",
-          "meaning": "preparación",
-          "audio": "off",
-          "multimedia": "media/pending/hb-44.webp"
-        },
-        {
-          "id": "hb-45",
-          "kana": "します",
-          "romaji": "shimasu",
-          "meaning": "hago",
-          "endsSentence": true,
-          "audio": "off",
-          "multimedia": "media/pending/hb-45.webp"
-        },
-        {
-          "id": "hb-46",
-          "kana": "まって",
-          "romaji": "matte",
-          "meaning": "espera",
-          "audio": "off",
-          "multimedia": "media/pending/hb-46.webp"
-        },
-        {
-          "id": "hb-47",
-          "kana": "ぴょん",
-          "romaji": "pyon",
-          "meaning": "salto",
-          "audio": "off",
-          "multimedia": "media/pending/hb-47.webp"
-        },
-        {
-          "id": "hb-48",
-          "kana": "と",
-          "romaji": "to",
-          "meaning": "de un",
-          "audio": "off",
-          "multimedia": null
-        },
-        {
-          "id": "hb-49",
-          "kana": "ぶつかり",
-          "romaji": "butsukari",
-          "meaning": "choque",
-          "audio": "off",
-          "multimedia": "media/pending/hb-49.webp"
-        },
-        {
-          "id": "hb-50",
-          "kana": "ぷち",
-          "romaji": "puchi",
-          "meaning": "pequeño",
-          "audio": "off",
-          "multimedia": "media/pending/hb-50.webp"
-        },
-        {
-          "id": "hb-51",
-          "kana": "おと",
-          "romaji": "oto",
-          "meaning": "sonido",
-          "audio": "off",
-          "multimedia": "media/pending/hb-51.webp"
-        },
-        {
-          "id": "hb-52",
-          "kana": "が",
-          "romaji": "ga",
-          "meaning": "sujeto",
-          "audio": "off",
-          "multimedia": null
-        },
-        {
-          "id": "hb-53",
-          "kana": "なります",
-          "romaji": "narimasu",
-          "meaning": "suena",
-          "endsSentence": true,
-          "audio": "off",
-          "multimedia": "media/pending/hb-53.webp"
-        },
-        {
-          "id": "hb-54",
-          "kana": "よる",
-          "romaji": "yoru",
-          "meaning": "noche",
-          "audio": "off",
-          "multimedia": "media/pending/hb-54.webp"
-        },
-        {
-          "id": "hb-55",
-          "kana": "じしょ",
-          "romaji": "jisho",
-          "meaning": "diccionario",
-          "audio": "off",
-          "multimedia": "media/pending/hb-55.webp"
-        },
-        {
-          "id": "hb-56",
-          "kana": "の",
-          "romaji": "no",
-          "meaning": "de",
-          "audio": "off",
-          "multimedia": null
-        },
-        {
-          "id": "hb-57",
-          "kana": "ゆめ",
-          "romaji": "yume",
-          "meaning": "sueño",
-          "audio": "off",
-          "multimedia": "media/pending/hb-57.webp"
-        },
-        {
-          "id": "hb-58",
-          "kana": "を",
-          "romaji": "wo",
-          "meaning": "(objeto)",
-          "audio": "off",
-          "multimedia": null
-        },
-        {
-          "id": "hb-59",
-          "kana": "みます",
-          "romaji": "mimasu",
-          "meaning": "veo / sueño",
-          "endsSentence": true,
-          "audio": "off",
-          "multimedia": "media/pending/hb-59.webp"
-        },
-        {
-          "meaning": "hoy",
-          "kana": "きょう",
-          "id": "hb-60",
-          "audio": "off",
-          "romaji": "kyou",
-          "multimedia": "media/pending/hb-60.webp"
-        },
-        {
-          "meaning": "partícula de tema",
-          "kana": "は",
-          "id": "hb-61",
-          "audio": "off",
-          "romaji": "ha",
-          "multimedia": null
-        },
-        {
-          "meaning": "amigo",
-          "kana": "ともだち",
-          "id": "hb-62",
-          "audio": "off",
-          "romaji": "tomodachi",
-          "multimedia": "media/pending/hb-62.webp"
-        },
-        {
-          "meaning": "con",
-          "kana": "と",
-          "id": "hb-63",
-          "audio": "off",
-          "romaji": "to",
-          "multimedia": null
-        },
-        {
-          "meaning": "tren",
-          "kana": "でんしゃ",
-          "id": "hb-64",
-          "audio": "off",
-          "romaji": "densha",
-          "multimedia": "media/pending/hb-64.webp"
-        },
-        {
-          "meaning": "en",
-          "kana": "で",
-          "id": "hb-65",
-          "audio": "off",
-          "romaji": "de",
-          "multimedia": null
-        },
-        {
-          "meaning": "viaje",
-          "kana": "りょこう",
-          "id": "hb-66",
-          "audio": "off",
-          "romaji": "ryokou",
-          "multimedia": "media/pending/hb-66.webp"
-        },
-        {
-          "meaning": "hacer",
-          "kana": "し",
-          "id": "hb-67",
-          "audio": "off",
-          "romaji": "shi",
-          "multimedia": "media/pending/hb-67.webp"
-        },
-        {
-          "id": "hb-68",
-          "endsSentence": true,
-          "romaji": "masu",
-          "meaning": "verbo cortés",
-          "kana": "ます",
-          "audio": "off",
-          "multimedia": null
-        },
-        {
-          "meaning": "boleto",
-          "kana": "きっぷ",
-          "id": "hb-69",
-          "audio": "off",
-          "romaji": "kippu",
-          "multimedia": "media/pending/hb-69.webp"
-        },
-        {
-          "meaning": "y",
-          "kana": "と",
-          "id": "hb-70",
-          "audio": "off",
-          "romaji": "to",
-          "multimedia": null
-        },
-        {
-          "meaning": "revista",
-          "kana": "ざっし",
-          "id": "hb-71",
-          "audio": "off",
-          "romaji": "zasshi",
-          "multimedia": "media/pending/hb-71.webp"
-        },
-        {
-          "meaning": "partícula de objeto",
-          "kana": "を",
-          "id": "hb-72",
-          "audio": "off",
-          "romaji": "wo",
-          "multimedia": null
-        },
-        {
-          "meaning": "llevando",
-          "kana": "もって",
-          "id": "hb-73",
-          "audio": "off",
-          "romaji": "motte",
-          "multimedia": "media/pending/hb-73.webp"
-        },
-        {
-          "meaning": "té verde",
-          "kana": "おちゃ",
-          "id": "hb-74",
-          "audio": "off",
-          "romaji": "ocha",
-          "multimedia": "media/pending/hb-74.webp"
-        },
-        {
-          "meaning": "partícula de objeto",
-          "kana": "を",
-          "id": "hb-75",
-          "audio": "off",
-          "romaji": "wo",
-          "multimedia": null
-        },
-        {
-          "id": "hb-76",
-          "endsSentence": true,
-          "romaji": "nomimasu",
-          "meaning": "bebo",
-          "kana": "のみます",
-          "audio": "off",
-          "multimedia": "media/pending/hb-76.webp"
-        }
-      ]
-    }
-  ]
+    "id":  "hiragana-basic",
+    "script":  "hiragana",
+    "title":  "Hiragana",
+    "japaneseLabel":  "ひらがな",
+    "description":  "Los 46 caracteres básicos, dakuten/handakuten, yōon y lectura real sin pistas de audio.",
+    "themeColor":  "#58cc02",
+    "themeColorDark":  "#46a302",
+    "mascotUrl":  "src/assets/images/mascot_hiragana_fox_1798316768668.jpg",
+    "bossMascotUrl":  "src/assets/images/boss_shiba_scroll_1798316769605.jpg",
+    "milestoneChest":  {
+                           "id":  "h-chest-reward",
+                           "title":  "Cofre de Hiragana",
+                           "subtitle":  "Recompensa por completar todas las tandas y pruebas",
+                           "rewardTitle":  "¡Hiragana completo dominado!",
+                           "rewardText":  "Has superado los 46 básicos, dakuten/handakuten y yōon. Ya estás listo para leer el relato completo en Hiragana y desafiar al Jefe Final.",
+                           "imageUrl":  "assets/aistudio/pngwing.com_b8c03d5f.png"
+                       },
+    "nodes":  [
+                  {
+                      "id":  "h-srs-1",
+                      "type":  "live_srs",
+                      "title":  "Tanda 1: Vocales, K y S",
+                      "subtitle":  "15 caracteres · Racha de 3",
+                      "introAudio":  "on",
+                      "practiceAudio":  "off",
+                      "items":  [
+                                    {
+                                        "id":  "h-a",
+                                        "kana":  "あ",
+                                        "romaji":  "a",
+                                        "row":  "Vocales",
+                                        "hint":  "Como la «a» en casa.",
+                                        "audio":  "on",
+                                        "multimedia":  "assets/media/kana/12354.svg"
+                                    },
+                                    {
+                                        "id":  "h-i",
+                                        "kana":  "い",
+                                        "romaji":  "i",
+                                        "row":  "Vocales",
+                                        "hint":  "Como la «i» en isla.",
+                                        "audio":  "on",
+                                        "multimedia":  "assets/media/kana/12356.svg"
+                                    },
+                                    {
+                                        "id":  "h-u",
+                                        "kana":  "う",
+                                        "romaji":  "u",
+                                        "row":  "Vocales",
+                                        "hint":  "Como una «u» suave y corta.",
+                                        "audio":  "on",
+                                        "multimedia":  "assets/media/kana/12358.svg"
+                                    },
+                                    {
+                                        "id":  "h-e",
+                                        "kana":  "え",
+                                        "romaji":  "e",
+                                        "row":  "Vocales",
+                                        "hint":  "Como la «e» en eco.",
+                                        "audio":  "on",
+                                        "multimedia":  "assets/media/kana/12360.svg"
+                                    },
+                                    {
+                                        "id":  "h-o",
+                                        "kana":  "お",
+                                        "romaji":  "o",
+                                        "row":  "Vocales",
+                                        "hint":  "Como la «o» en ola.",
+                                        "audio":  "on",
+                                        "multimedia":  "assets/media/kana/12362.svg"
+                                    },
+                                    {
+                                        "id":  "h-ka",
+                                        "kana":  "か",
+                                        "romaji":  "ka",
+                                        "row":  "K",
+                                        "audio":  "on",
+                                        "multimedia":  "assets/media/kana/12363.svg"
+                                    },
+                                    {
+                                        "id":  "h-ki",
+                                        "kana":  "き",
+                                        "romaji":  "ki",
+                                        "row":  "K",
+                                        "audio":  "on",
+                                        "multimedia":  "assets/media/kana/12365.svg"
+                                    },
+                                    {
+                                        "id":  "h-ku",
+                                        "kana":  "く",
+                                        "romaji":  "ku",
+                                        "row":  "K",
+                                        "audio":  "on",
+                                        "multimedia":  "assets/media/kana/12367.svg"
+                                    },
+                                    {
+                                        "id":  "h-ke",
+                                        "kana":  "け",
+                                        "romaji":  "ke",
+                                        "row":  "K",
+                                        "audio":  "on",
+                                        "multimedia":  "assets/media/kana/12369.svg"
+                                    },
+                                    {
+                                        "id":  "h-ko",
+                                        "kana":  "こ",
+                                        "romaji":  "ko",
+                                        "row":  "K",
+                                        "audio":  "on",
+                                        "multimedia":  "assets/media/kana/12371.svg"
+                                    },
+                                    {
+                                        "id":  "h-sa",
+                                        "kana":  "さ",
+                                        "romaji":  "sa",
+                                        "row":  "S",
+                                        "audio":  "on",
+                                        "multimedia":  "assets/media/kana/12373.svg"
+                                    },
+                                    {
+                                        "id":  "h-shi",
+                                        "kana":  "し",
+                                        "romaji":  "shi",
+                                        "row":  "S",
+                                        "hint":  "Se escribe exactamente «shi».",
+                                        "audio":  "on",
+                                        "multimedia":  "assets/media/kana/12375.svg"
+                                    },
+                                    {
+                                        "id":  "h-su",
+                                        "kana":  "す",
+                                        "romaji":  "su",
+                                        "row":  "S",
+                                        "audio":  "on",
+                                        "multimedia":  "assets/media/kana/12377.svg"
+                                    },
+                                    {
+                                        "id":  "h-se",
+                                        "kana":  "せ",
+                                        "romaji":  "se",
+                                        "row":  "S",
+                                        "audio":  "on",
+                                        "multimedia":  "assets/media/kana/12379.svg"
+                                    },
+                                    {
+                                        "id":  "h-so",
+                                        "kana":  "そ",
+                                        "romaji":  "so",
+                                        "row":  "S",
+                                        "audio":  "on",
+                                        "multimedia":  "assets/media/kana/12381.svg"
+                                    }
+                                ]
+                  },
+                  {
+                      "id":  "h-quiz-1",
+                      "type":  "word_quiz",
+                      "title":  "Prueba de palabras 1",
+                      "subtitle":  "Lectura sin pista de audio · Mín. 80%",
+                      "sampleSize":  10,
+                      "words":  [
+                                    {
+                                        "id":  "hw1-ai",
+                                        "kana":  "あい",
+                                        "romaji":  "ai",
+                                        "meaning":  "amor",
+                                        "audio":  "off",
+                                        "multimedia":  "media/pending/hw1-ai.webp"
+                                    },
+                                    {
+                                        "id":  "hw1-asa",
+                                        "kana":  "あさ",
+                                        "romaji":  "asa",
+                                        "meaning":  "mañana",
+                                        "audio":  "off",
+                                        "multimedia":  "media/pending/hw1-asa.webp"
+                                    },
+                                    {
+                                        "id":  "hw1-ashi",
+                                        "kana":  "あし",
+                                        "romaji":  "ashi",
+                                        "meaning":  "pie / pierna",
+                                        "audio":  "off",
+                                        "multimedia":  "media/pending/hw1-ashi.webp"
+                                    },
+                                    {
+                                        "id":  "hw1-ie",
+                                        "kana":  "いえ",
+                                        "romaji":  "ie",
+                                        "meaning":  "casa",
+                                        "audio":  "off",
+                                        "multimedia":  "media/pending/hw1-ie.webp"
+                                    },
+                                    {
+                                        "id":  "hw1-isu",
+                                        "kana":  "いす",
+                                        "romaji":  "isu",
+                                        "meaning":  "silla",
+                                        "audio":  "off",
+                                        "multimedia":  "media/pending/hw1-isu.webp"
+                                    },
+                                    {
+                                        "id":  "hw1-ue",
+                                        "kana":  "うえ",
+                                        "romaji":  "ue",
+                                        "meaning":  "arriba",
+                                        "audio":  "off",
+                                        "multimedia":  "media/pending/hw1-ue.webp"
+                                    },
+                                    {
+                                        "id":  "hw1-ushi",
+                                        "kana":  "うし",
+                                        "romaji":  "ushi",
+                                        "meaning":  "vaca",
+                                        "audio":  "off",
+                                        "multimedia":  "media/pending/hw1-ushi.webp"
+                                    },
+                                    {
+                                        "id":  "hw1-uso",
+                                        "kana":  "うそ",
+                                        "romaji":  "uso",
+                                        "meaning":  "mentira",
+                                        "audio":  "off",
+                                        "multimedia":  "media/pending/hw1-uso.webp"
+                                    },
+                                    {
+                                        "id":  "hw1-kao",
+                                        "kana":  "かお",
+                                        "romaji":  "kao",
+                                        "meaning":  "cara",
+                                        "audio":  "off",
+                                        "multimedia":  "media/pending/hw1-kao.webp"
+                                    },
+                                    {
+                                        "id":  "hw1-kasa",
+                                        "kana":  "かさ",
+                                        "romaji":  "kasa",
+                                        "meaning":  "paraguas",
+                                        "audio":  "off",
+                                        "multimedia":  "media/pending/hw1-kasa.webp"
+                                    },
+                                    {
+                                        "id":  "hw1-kiku",
+                                        "kana":  "きく",
+                                        "romaji":  "kiku",
+                                        "meaning":  "escuchar",
+                                        "audio":  "off",
+                                        "multimedia":  "media/pending/hw1-kiku.webp"
+                                    },
+                                    {
+                                        "id":  "hw1-kushi",
+                                        "kana":  "くし",
+                                        "romaji":  "kushi",
+                                        "meaning":  "peine",
+                                        "audio":  "off",
+                                        "multimedia":  "media/pending/hw1-kushi.webp"
+                                    },
+                                    {
+                                        "id":  "hw1-kesa",
+                                        "kana":  "けさ",
+                                        "romaji":  "kesa",
+                                        "meaning":  "esta mañana",
+                                        "audio":  "off",
+                                        "multimedia":  "media/pending/hw1-kesa.webp"
+                                    },
+                                    {
+                                        "id":  "hw1-koe",
+                                        "kana":  "こえ",
+                                        "romaji":  "koe",
+                                        "meaning":  "voz",
+                                        "audio":  "off",
+                                        "multimedia":  "media/pending/hw1-koe.webp"
+                                    },
+                                    {
+                                        "id":  "hw1-sake",
+                                        "kana":  "さけ",
+                                        "romaji":  "sake",
+                                        "meaning":  "salmón / sake",
+                                        "audio":  "off",
+                                        "multimedia":  "media/pending/hw1-sake.webp"
+                                    },
+                                    {
+                                        "id":  "hw1-shika",
+                                        "kana":  "しか",
+                                        "romaji":  "shika",
+                                        "meaning":  "ciervo",
+                                        "audio":  "off",
+                                        "multimedia":  "media/pending/hw1-shika.webp"
+                                    },
+                                    {
+                                        "id":  "hw1-sushi",
+                                        "kana":  "すし",
+                                        "romaji":  "sushi",
+                                        "meaning":  "sushi",
+                                        "audio":  "off",
+                                        "multimedia":  "media/pending/hw1-sushi.webp"
+                                    },
+                                    {
+                                        "id":  "hw1-sekai",
+                                        "kana":  "せかい",
+                                        "romaji":  "sekai",
+                                        "meaning":  "mundo",
+                                        "audio":  "off",
+                                        "multimedia":  "media/pending/hw1-sekai.webp"
+                                    },
+                                    {
+                                        "id":  "hw1-soko",
+                                        "kana":  "そこ",
+                                        "romaji":  "soko",
+                                        "meaning":  "allí",
+                                        "audio":  "off",
+                                        "multimedia":  "media/pending/hw1-soko.webp"
+                                    },
+                                    {
+                                        "id":  "hw1-ike",
+                                        "kana":  "いけ",
+                                        "romaji":  "ike",
+                                        "meaning":  "estanque",
+                                        "audio":  "off",
+                                        "multimedia":  "media/pending/hw1-ike.webp"
+                                    }
+                                ]
+                  },
+                  {
+                      "id":  "h-srs-2",
+                      "type":  "live_srs",
+                      "title":  "Tanda 2: T, N y H",
+                      "subtitle":  "15 caracteres · Racha de 3",
+                      "introAudio":  "on",
+                      "practiceAudio":  "off",
+                      "items":  [
+                                    {
+                                        "id":  "h-ta",
+                                        "kana":  "た",
+                                        "romaji":  "ta",
+                                        "row":  "T",
+                                        "audio":  "on",
+                                        "multimedia":  "assets/media/kana/12383.svg"
+                                    },
+                                    {
+                                        "id":  "h-chi",
+                                        "kana":  "ち",
+                                        "romaji":  "chi",
+                                        "row":  "T",
+                                        "hint":  "Se escribe exactamente «chi».",
+                                        "audio":  "on",
+                                        "multimedia":  "assets/media/kana/12385.svg"
+                                    },
+                                    {
+                                        "id":  "h-tsu",
+                                        "kana":  "つ",
+                                        "romaji":  "tsu",
+                                        "row":  "T",
+                                        "hint":  "Se escribe exactamente «tsu».",
+                                        "audio":  "on",
+                                        "multimedia":  "assets/media/kana/12388.svg"
+                                    },
+                                    {
+                                        "id":  "h-te",
+                                        "kana":  "て",
+                                        "romaji":  "te",
+                                        "row":  "T",
+                                        "audio":  "on",
+                                        "multimedia":  "assets/media/kana/12390.svg"
+                                    },
+                                    {
+                                        "id":  "h-to",
+                                        "kana":  "と",
+                                        "romaji":  "to",
+                                        "row":  "T",
+                                        "audio":  "on",
+                                        "multimedia":  "assets/media/kana/12392.svg"
+                                    },
+                                    {
+                                        "id":  "h-na",
+                                        "kana":  "な",
+                                        "romaji":  "na",
+                                        "row":  "N",
+                                        "audio":  "on",
+                                        "multimedia":  "assets/media/kana/12394.svg"
+                                    },
+                                    {
+                                        "id":  "h-ni",
+                                        "kana":  "に",
+                                        "romaji":  "ni",
+                                        "row":  "N",
+                                        "audio":  "on",
+                                        "multimedia":  "assets/media/kana/12395.svg"
+                                    },
+                                    {
+                                        "id":  "h-nu",
+                                        "kana":  "ぬ",
+                                        "romaji":  "nu",
+                                        "row":  "N",
+                                        "audio":  "on",
+                                        "multimedia":  "assets/media/kana/12396.svg"
+                                    },
+                                    {
+                                        "id":  "h-ne",
+                                        "kana":  "ね",
+                                        "romaji":  "ne",
+                                        "row":  "N",
+                                        "audio":  "on",
+                                        "multimedia":  "assets/media/kana/12397.svg"
+                                    },
+                                    {
+                                        "id":  "h-no",
+                                        "kana":  "の",
+                                        "romaji":  "no",
+                                        "row":  "N",
+                                        "audio":  "on",
+                                        "multimedia":  "assets/media/kana/12398.svg"
+                                    },
+                                    {
+                                        "id":  "h-ha",
+                                        "kana":  "は",
+                                        "romaji":  "ha",
+                                        "row":  "H",
+                                        "hint":  "Sonido suave de «h» aspirada.",
+                                        "audio":  "on",
+                                        "multimedia":  "assets/media/kana/12399.svg"
+                                    },
+                                    {
+                                        "id":  "h-hi",
+                                        "kana":  "ひ",
+                                        "romaji":  "hi",
+                                        "row":  "H",
+                                        "audio":  "on",
+                                        "multimedia":  "assets/media/kana/12402.svg"
+                                    },
+                                    {
+                                        "id":  "h-fu",
+                                        "kana":  "ふ",
+                                        "romaji":  "fu",
+                                        "row":  "H",
+                                        "hint":  "Se escribe exactamente «fu».",
+                                        "audio":  "on",
+                                        "multimedia":  "assets/media/kana/12405.svg"
+                                    },
+                                    {
+                                        "id":  "h-he",
+                                        "kana":  "へ",
+                                        "romaji":  "he",
+                                        "row":  "H",
+                                        "audio":  "on",
+                                        "multimedia":  "assets/media/kana/12408.svg"
+                                    },
+                                    {
+                                        "id":  "h-ho",
+                                        "kana":  "ほ",
+                                        "romaji":  "ho",
+                                        "row":  "H",
+                                        "audio":  "on",
+                                        "multimedia":  "assets/media/kana/12411.svg"
+                                    }
+                                ]
+                  },
+                  {
+                      "id":  "h-quiz-2",
+                      "type":  "word_quiz",
+                      "title":  "Prueba de palabras 2",
+                      "subtitle":  "Acumulativa · Mín. 80%",
+                      "sampleSize":  10,
+                      "words":  [
+                                    {
+                                        "id":  "hw2-tako",
+                                        "kana":  "たこ",
+                                        "romaji":  "tako",
+                                        "meaning":  "pulpo",
+                                        "audio":  "off",
+                                        "multimedia":  "media/pending/hw2-tako.webp"
+                                    },
+                                    {
+                                        "id":  "hw2-tane",
+                                        "kana":  "たね",
+                                        "romaji":  "tane",
+                                        "meaning":  "semilla",
+                                        "audio":  "off",
+                                        "multimedia":  "media/pending/hw2-tane.webp"
+                                    },
+                                    {
+                                        "id":  "hw2-chichi",
+                                        "kana":  "ちち",
+                                        "romaji":  "chichi",
+                                        "meaning":  "padre",
+                                        "audio":  "off",
+                                        "multimedia":  "media/pending/hw2-chichi.webp"
+                                    },
+                                    {
+                                        "id":  "hw2-tsuki",
+                                        "kana":  "つき",
+                                        "romaji":  "tsuki",
+                                        "meaning":  "luna",
+                                        "audio":  "off",
+                                        "multimedia":  "media/pending/hw2-tsuki.webp"
+                                    },
+                                    {
+                                        "id":  "hw2-te",
+                                        "kana":  "て",
+                                        "romaji":  "te",
+                                        "meaning":  "mano",
+                                        "audio":  "off",
+                                        "multimedia":  "assets/media/kana/12390.svg"
+                                    },
+                                    {
+                                        "id":  "hw2-tokei",
+                                        "kana":  "とけい",
+                                        "romaji":  "tokei",
+                                        "meaning":  "reloj",
+                                        "audio":  "off",
+                                        "multimedia":  "media/pending/hw2-tokei.webp"
+                                    },
+                                    {
+                                        "id":  "hw2-natsu",
+                                        "kana":  "なつ",
+                                        "romaji":  "natsu",
+                                        "meaning":  "verano",
+                                        "audio":  "off",
+                                        "multimedia":  "media/pending/hw2-natsu.webp"
+                                    },
+                                    {
+                                        "id":  "hw2-nashi",
+                                        "kana":  "なし",
+                                        "romaji":  "nashi",
+                                        "meaning":  "pera",
+                                        "audio":  "off",
+                                        "multimedia":  "media/pending/hw2-nashi.webp"
+                                    },
+                                    {
+                                        "id":  "hw2-neko",
+                                        "kana":  "ねこ",
+                                        "romaji":  "neko",
+                                        "meaning":  "gato",
+                                        "audio":  "off",
+                                        "multimedia":  "media/pending/hw2-neko.webp"
+                                    },
+                                    {
+                                        "id":  "hw2-hana",
+                                        "kana":  "はな",
+                                        "romaji":  "hana",
+                                        "meaning":  "flor",
+                                        "audio":  "off",
+                                        "multimedia":  "media/pending/hw2-hana.webp"
+                                    },
+                                    {
+                                        "id":  "hw2-haha",
+                                        "kana":  "はは",
+                                        "romaji":  "haha",
+                                        "meaning":  "madre",
+                                        "audio":  "off",
+                                        "multimedia":  "media/pending/hw2-haha.webp"
+                                    },
+                                    {
+                                        "id":  "hw2-hito",
+                                        "kana":  "ひと",
+                                        "romaji":  "hito",
+                                        "meaning":  "persona",
+                                        "audio":  "off",
+                                        "multimedia":  "media/pending/hw2-hito.webp"
+                                    },
+                                    {
+                                        "id":  "hw2-fune",
+                                        "kana":  "ふね",
+                                        "romaji":  "fune",
+                                        "meaning":  "barco",
+                                        "audio":  "off",
+                                        "multimedia":  "media/pending/hw2-fune.webp"
+                                    },
+                                    {
+                                        "id":  "hw2-hoshi",
+                                        "kana":  "ほし",
+                                        "romaji":  "hoshi",
+                                        "meaning":  "estrella",
+                                        "audio":  "off",
+                                        "multimedia":  "media/pending/hw2-hoshi.webp"
+                                    },
+                                    {
+                                        "id":  "hw2-kutsu",
+                                        "kana":  "くつ",
+                                        "romaji":  "kutsu",
+                                        "meaning":  "zapato",
+                                        "audio":  "off",
+                                        "multimedia":  "media/pending/hw2-kutsu.webp"
+                                    },
+                                    {
+                                        "id":  "hw2-kitsune",
+                                        "kana":  "きつね",
+                                        "romaji":  "kitsune",
+                                        "meaning":  "zorro",
+                                        "audio":  "off",
+                                        "multimedia":  "media/pending/hw2-kitsune.webp"
+                                    },
+                                    {
+                                        "id":  "hw2-soto",
+                                        "kana":  "そと",
+                                        "romaji":  "soto",
+                                        "meaning":  "afuera",
+                                        "audio":  "off",
+                                        "multimedia":  "media/pending/hw2-soto.webp"
+                                    },
+                                    {
+                                        "id":  "hw2-shita",
+                                        "kana":  "した",
+                                        "romaji":  "shita",
+                                        "meaning":  "abajo",
+                                        "audio":  "off",
+                                        "multimedia":  "media/pending/hw2-shita.webp"
+                                    },
+                                    {
+                                        "id":  "hw2-kuchi",
+                                        "kana":  "くち",
+                                        "romaji":  "kuchi",
+                                        "meaning":  "boca",
+                                        "audio":  "off",
+                                        "multimedia":  "media/pending/hw2-kuchi.webp"
+                                    },
+                                    {
+                                        "id":  "hw2-fuku",
+                                        "kana":  "ふく",
+                                        "romaji":  "fuku",
+                                        "meaning":  "ropa",
+                                        "audio":  "off",
+                                        "multimedia":  "media/pending/hw2-fuku.webp"
+                                    }
+                                ]
+                  },
+                  {
+                      "id":  "h-srs-3",
+                      "type":  "live_srs",
+                      "title":  "Tanda 3: M, Y, R, W y N",
+                      "subtitle":  "16 caracteres · Racha de 3",
+                      "introAudio":  "on",
+                      "practiceAudio":  "off",
+                      "items":  [
+                                    {
+                                        "id":  "h-ma",
+                                        "kana":  "ま",
+                                        "romaji":  "ma",
+                                        "row":  "M",
+                                        "audio":  "on",
+                                        "multimedia":  "assets/media/kana/12414.svg"
+                                    },
+                                    {
+                                        "id":  "h-mi",
+                                        "kana":  "み",
+                                        "romaji":  "mi",
+                                        "row":  "M",
+                                        "audio":  "on",
+                                        "multimedia":  "assets/media/kana/12415.svg"
+                                    },
+                                    {
+                                        "id":  "h-mu",
+                                        "kana":  "む",
+                                        "romaji":  "mu",
+                                        "row":  "M",
+                                        "audio":  "on",
+                                        "multimedia":  "assets/media/kana/12416.svg"
+                                    },
+                                    {
+                                        "id":  "h-me",
+                                        "kana":  "め",
+                                        "romaji":  "me",
+                                        "row":  "M",
+                                        "audio":  "on",
+                                        "multimedia":  "assets/media/kana/12417.svg"
+                                    },
+                                    {
+                                        "id":  "h-mo",
+                                        "kana":  "も",
+                                        "romaji":  "mo",
+                                        "row":  "M",
+                                        "audio":  "on",
+                                        "multimedia":  "assets/media/kana/12418.svg"
+                                    },
+                                    {
+                                        "id":  "h-ya",
+                                        "kana":  "や",
+                                        "romaji":  "ya",
+                                        "row":  "Y",
+                                        "audio":  "on",
+                                        "multimedia":  "assets/media/kana/12420.svg"
+                                    },
+                                    {
+                                        "id":  "h-yu",
+                                        "kana":  "ゆ",
+                                        "romaji":  "yu",
+                                        "row":  "Y",
+                                        "audio":  "on",
+                                        "multimedia":  "assets/media/kana/12422.svg"
+                                    },
+                                    {
+                                        "id":  "h-yo",
+                                        "kana":  "よ",
+                                        "romaji":  "yo",
+                                        "row":  "Y",
+                                        "audio":  "on",
+                                        "multimedia":  "assets/media/kana/12424.svg"
+                                    },
+                                    {
+                                        "id":  "h-ra",
+                                        "kana":  "ら",
+                                        "romaji":  "ra",
+                                        "row":  "R",
+                                        "hint":  "Sonido de «r» suave, como en «cara».",
+                                        "audio":  "on",
+                                        "multimedia":  "assets/media/kana/12425.svg"
+                                    },
+                                    {
+                                        "id":  "h-ri",
+                                        "kana":  "り",
+                                        "romaji":  "ri",
+                                        "row":  "R",
+                                        "audio":  "on",
+                                        "multimedia":  "assets/media/kana/12426.svg"
+                                    },
+                                    {
+                                        "id":  "h-ru",
+                                        "kana":  "る",
+                                        "romaji":  "ru",
+                                        "row":  "R",
+                                        "audio":  "on",
+                                        "multimedia":  "assets/media/kana/12427.svg"
+                                    },
+                                    {
+                                        "id":  "h-re",
+                                        "kana":  "れ",
+                                        "romaji":  "re",
+                                        "row":  "R",
+                                        "audio":  "on",
+                                        "multimedia":  "assets/media/kana/12428.svg"
+                                    },
+                                    {
+                                        "id":  "h-ro",
+                                        "kana":  "ろ",
+                                        "romaji":  "ro",
+                                        "row":  "R",
+                                        "audio":  "on",
+                                        "multimedia":  "assets/media/kana/12429.svg"
+                                    },
+                                    {
+                                        "id":  "h-wa",
+                                        "kana":  "わ",
+                                        "romaji":  "wa",
+                                        "row":  "W / N",
+                                        "audio":  "on",
+                                        "multimedia":  "assets/media/kana/12431.svg"
+                                    },
+                                    {
+                                        "id":  "h-wo",
+                                        "kana":  "を",
+                                        "romaji":  "wo",
+                                        "row":  "W / N",
+                                        "hint":  "Se escribe exactamente «wo».",
+                                        "audio":  "on",
+                                        "multimedia":  "assets/media/kana/12434.svg"
+                                    },
+                                    {
+                                        "id":  "h-n",
+                                        "kana":  "ん",
+                                        "romaji":  "n",
+                                        "row":  "W / N",
+                                        "hint":  "Consonante nasal «n».",
+                                        "audio":  "on",
+                                        "multimedia":  "assets/media/kana/12435.svg"
+                                    }
+                                ]
+                  },
+                  {
+                      "id":  "h-quiz-3",
+                      "type":  "word_quiz",
+                      "title":  "Prueba de palabras 3",
+                      "subtitle":  "46 caracteres + bases -masu · Mín. 80%",
+                      "sampleSize":  10,
+                      "words":  [
+                                    {
+                                        "id":  "hw3-yama",
+                                        "kana":  "やま",
+                                        "romaji":  "yama",
+                                        "meaning":  "montaña",
+                                        "audio":  "off",
+                                        "multimedia":  "media/pending/hw3-yama.webp"
+                                    },
+                                    {
+                                        "id":  "hw3-kawa",
+                                        "kana":  "かわ",
+                                        "romaji":  "kawa",
+                                        "meaning":  "río",
+                                        "audio":  "off",
+                                        "multimedia":  "media/pending/hw3-kawa.webp"
+                                    },
+                                    {
+                                        "id":  "hw3-umi",
+                                        "kana":  "うみ",
+                                        "romaji":  "umi",
+                                        "meaning":  "mar",
+                                        "audio":  "off",
+                                        "multimedia":  "media/pending/hw3-umi.webp"
+                                    },
+                                    {
+                                        "id":  "hw3-sora",
+                                        "kana":  "そら",
+                                        "romaji":  "sora",
+                                        "meaning":  "cielo",
+                                        "audio":  "off",
+                                        "multimedia":  "media/pending/hw3-sora.webp"
+                                    },
+                                    {
+                                        "id":  "hw3-mori",
+                                        "kana":  "もり",
+                                        "romaji":  "mori",
+                                        "meaning":  "bosque",
+                                        "audio":  "off",
+                                        "multimedia":  "media/pending/hw3-mori.webp"
+                                    },
+                                    {
+                                        "id":  "hw3-yuki",
+                                        "kana":  "ゆき",
+                                        "romaji":  "yuki",
+                                        "meaning":  "nieve",
+                                        "audio":  "off",
+                                        "multimedia":  "media/pending/hw3-yuki.webp"
+                                    },
+                                    {
+                                        "id":  "hw3-yoru",
+                                        "kana":  "よる",
+                                        "romaji":  "yoru",
+                                        "meaning":  "noche",
+                                        "audio":  "off",
+                                        "multimedia":  "media/pending/hw3-yoru.webp"
+                                    },
+                                    {
+                                        "id":  "hw3-kuruma",
+                                        "kana":  "くるま",
+                                        "romaji":  "kuruma",
+                                        "meaning":  "coche",
+                                        "audio":  "off",
+                                        "multimedia":  "media/pending/hw3-kuruma.webp"
+                                    },
+                                    {
+                                        "id":  "hw3-sakura",
+                                        "kana":  "さくら",
+                                        "romaji":  "sakura",
+                                        "meaning":  "cerezo",
+                                        "audio":  "off",
+                                        "multimedia":  "media/pending/hw3-sakura.webp"
+                                    },
+                                    {
+                                        "id":  "hw3-mikan",
+                                        "kana":  "みかん",
+                                        "romaji":  "mikan",
+                                        "meaning":  "mandarina",
+                                        "audio":  "off",
+                                        "multimedia":  "media/pending/hw3-mikan.webp"
+                                    },
+                                    {
+                                        "id":  "hw3-nihon",
+                                        "kana":  "にほん",
+                                        "romaji":  "nihon",
+                                        "meaning":  "Japón",
+                                        "audio":  "off",
+                                        "multimedia":  "media/pending/hw3-nihon.webp"
+                                    },
+                                    {
+                                        "id":  "hw3-watashi",
+                                        "kana":  "わたし",
+                                        "romaji":  "watashi",
+                                        "meaning":  "yo",
+                                        "audio":  "off",
+                                        "multimedia":  "media/pending/hw3-watashi.webp"
+                                    },
+                                    {
+                                        "id":  "hw3-risu",
+                                        "kana":  "りす",
+                                        "romaji":  "risu",
+                                        "meaning":  "ardilla",
+                                        "audio":  "off",
+                                        "multimedia":  "media/pending/hw3-risu.webp"
+                                    },
+                                    {
+                                        "id":  "hw3-yume",
+                                        "kana":  "ゆめ",
+                                        "romaji":  "yume",
+                                        "meaning":  "sueño",
+                                        "audio":  "off",
+                                        "multimedia":  "media/pending/hw3-yume.webp"
+                                    },
+                                    {
+                                        "id":  "hw3-wani",
+                                        "kana":  "わに",
+                                        "romaji":  "wani",
+                                        "meaning":  "cocodrilo",
+                                        "audio":  "off",
+                                        "multimedia":  "media/pending/hw3-wani.webp"
+                                    },
+                                    {
+                                        "id":  "hw3-kame",
+                                        "kana":  "かめ",
+                                        "romaji":  "kame",
+                                        "meaning":  "tortuga",
+                                        "audio":  "off",
+                                        "multimedia":  "media/pending/hw3-kame.webp"
+                                    },
+                                    {
+                                        "id":  "hw3-kuma",
+                                        "kana":  "くま",
+                                        "romaji":  "kuma",
+                                        "meaning":  "oso",
+                                        "audio":  "off",
+                                        "multimedia":  "media/pending/hw3-kuma.webp"
+                                    },
+                                    {
+                                        "id":  "hw3-ikimasu",
+                                        "kana":  "いきます",
+                                        "romaji":  "ikimasu",
+                                        "meaning":  "voy / ir",
+                                        "audio":  "off",
+                                        "multimedia":  "media/pending/hw3-ikimasu.webp"
+                                    },
+                                    {
+                                        "id":  "hw3-arimasu",
+                                        "kana":  "あります",
+                                        "romaji":  "arimasu",
+                                        "meaning":  "hay / existir",
+                                        "audio":  "off",
+                                        "multimedia":  "media/pending/hw3-arimasu.webp"
+                                    },
+                                    {
+                                        "id":  "hw3-mimasu",
+                                        "kana":  "みます",
+                                        "romaji":  "mimasu",
+                                        "meaning":  "ver / mirar",
+                                        "audio":  "off",
+                                        "multimedia":  "media/pending/hw3-mimasu.webp"
+                                    }
+                                ]
+                  },
+                  {
+                      "id":  "h-srs-4",
+                      "type":  "live_srs",
+                      "title":  "Tanda 4: Dakuten y Handakuten",
+                      "subtitle":  "25 caracteres · G, Z, D, B, P",
+                      "introAudio":  "on",
+                      "practiceAudio":  "off",
+                      "items":  [
+                                    {
+                                        "id":  "h-ga",
+                                        "kana":  "が",
+                                        "romaji":  "ga",
+                                        "row":  "G",
+                                        "hint":  "K + dakuten (゛).",
+                                        "audio":  "on",
+                                        "multimedia":  "assets/media/kana/12364.svg"
+                                    },
+                                    {
+                                        "id":  "h-gi",
+                                        "kana":  "ぎ",
+                                        "romaji":  "gi",
+                                        "row":  "G",
+                                        "audio":  "on",
+                                        "multimedia":  "assets/media/kana/12366.svg"
+                                    },
+                                    {
+                                        "id":  "h-gu",
+                                        "kana":  "ぐ",
+                                        "romaji":  "gu",
+                                        "row":  "G",
+                                        "audio":  "on",
+                                        "multimedia":  "assets/media/kana/12368.svg"
+                                    },
+                                    {
+                                        "id":  "h-ge",
+                                        "kana":  "げ",
+                                        "romaji":  "ge",
+                                        "row":  "G",
+                                        "audio":  "on",
+                                        "multimedia":  "assets/media/kana/12370.svg"
+                                    },
+                                    {
+                                        "id":  "h-go",
+                                        "kana":  "ご",
+                                        "romaji":  "go",
+                                        "row":  "G",
+                                        "audio":  "on",
+                                        "multimedia":  "assets/media/kana/12372.svg"
+                                    },
+                                    {
+                                        "id":  "h-za",
+                                        "kana":  "ざ",
+                                        "romaji":  "za",
+                                        "row":  "Z",
+                                        "hint":  "S + dakuten (゛).",
+                                        "audio":  "on",
+                                        "multimedia":  "assets/media/kana/12374.svg"
+                                    },
+                                    {
+                                        "id":  "h-ji",
+                                        "kana":  "じ",
+                                        "romaji":  "ji",
+                                        "row":  "Z",
+                                        "hint":  "Se escribe exactamente «ji».",
+                                        "audio":  "on",
+                                        "multimedia":  "assets/media/kana/12376.svg"
+                                    },
+                                    {
+                                        "id":  "h-zu",
+                                        "kana":  "ず",
+                                        "romaji":  "zu",
+                                        "row":  "Z",
+                                        "audio":  "on",
+                                        "multimedia":  "assets/media/kana/12378.svg"
+                                    },
+                                    {
+                                        "id":  "h-ze",
+                                        "kana":  "ぜ",
+                                        "romaji":  "ze",
+                                        "row":  "Z",
+                                        "audio":  "on",
+                                        "multimedia":  "assets/media/kana/12380.svg"
+                                    },
+                                    {
+                                        "id":  "h-zo",
+                                        "kana":  "ぞ",
+                                        "romaji":  "zo",
+                                        "row":  "Z",
+                                        "audio":  "on",
+                                        "multimedia":  "assets/media/kana/12382.svg"
+                                    },
+                                    {
+                                        "id":  "h-da",
+                                        "kana":  "だ",
+                                        "romaji":  "da",
+                                        "row":  "D",
+                                        "hint":  "T + dakuten (゛).",
+                                        "audio":  "on",
+                                        "multimedia":  "assets/media/kana/12384.svg"
+                                    },
+                                    {
+                                        "id":  "h-dji",
+                                        "kana":  "ぢ",
+                                        "romaji":  "ji",
+                                        "row":  "D",
+                                        "hint":  "Poco común; se lee como «ji».",
+                                        "audio":  "on",
+                                        "multimedia":  "assets/media/kana/12386.svg"
+                                    },
+                                    {
+                                        "id":  "h-dzu",
+                                        "kana":  "づ",
+                                        "romaji":  "zu",
+                                        "row":  "D",
+                                        "hint":  "Poco común; se lee como «zu».",
+                                        "audio":  "on",
+                                        "multimedia":  "assets/media/kana/12389.svg"
+                                    },
+                                    {
+                                        "id":  "h-de",
+                                        "kana":  "で",
+                                        "romaji":  "de",
+                                        "row":  "D",
+                                        "audio":  "on",
+                                        "multimedia":  "assets/media/kana/12391.svg"
+                                    },
+                                    {
+                                        "id":  "h-do",
+                                        "kana":  "ど",
+                                        "romaji":  "do",
+                                        "row":  "D",
+                                        "audio":  "on",
+                                        "multimedia":  "assets/media/kana/12393.svg"
+                                    },
+                                    {
+                                        "id":  "h-ba",
+                                        "kana":  "ば",
+                                        "romaji":  "ba",
+                                        "row":  "B",
+                                        "hint":  "H + dakuten (゛).",
+                                        "audio":  "on",
+                                        "multimedia":  "assets/media/kana/12400.svg"
+                                    },
+                                    {
+                                        "id":  "h-bi",
+                                        "kana":  "び",
+                                        "romaji":  "bi",
+                                        "row":  "B",
+                                        "audio":  "on",
+                                        "multimedia":  "assets/media/kana/12403.svg"
+                                    },
+                                    {
+                                        "id":  "h-bu",
+                                        "kana":  "ぶ",
+                                        "romaji":  "bu",
+                                        "row":  "B",
+                                        "audio":  "on",
+                                        "multimedia":  "assets/media/kana/12406.svg"
+                                    },
+                                    {
+                                        "id":  "h-be",
+                                        "kana":  "べ",
+                                        "romaji":  "be",
+                                        "row":  "B",
+                                        "audio":  "on",
+                                        "multimedia":  "assets/media/kana/12409.svg"
+                                    },
+                                    {
+                                        "id":  "h-bo",
+                                        "kana":  "ぼ",
+                                        "romaji":  "bo",
+                                        "row":  "B",
+                                        "audio":  "on",
+                                        "multimedia":  "assets/media/kana/12412.svg"
+                                    },
+                                    {
+                                        "id":  "h-pa",
+                                        "kana":  "ぱ",
+                                        "romaji":  "pa",
+                                        "row":  "P",
+                                        "hint":  "H + handakuten (゜).",
+                                        "audio":  "on",
+                                        "multimedia":  "assets/media/kana/12401.svg"
+                                    },
+                                    {
+                                        "id":  "h-pi",
+                                        "kana":  "ぴ",
+                                        "romaji":  "pi",
+                                        "row":  "P",
+                                        "audio":  "on",
+                                        "multimedia":  "assets/media/kana/12404.svg"
+                                    },
+                                    {
+                                        "id":  "h-pu",
+                                        "kana":  "ぷ",
+                                        "romaji":  "pu",
+                                        "row":  "P",
+                                        "audio":  "on",
+                                        "multimedia":  "assets/media/kana/12407.svg"
+                                    },
+                                    {
+                                        "id":  "h-pe",
+                                        "kana":  "ぺ",
+                                        "romaji":  "pe",
+                                        "row":  "P",
+                                        "audio":  "on",
+                                        "multimedia":  "assets/media/kana/12410.svg"
+                                    },
+                                    {
+                                        "id":  "h-po",
+                                        "kana":  "ぽ",
+                                        "romaji":  "po",
+                                        "row":  "P",
+                                        "audio":  "on",
+                                        "multimedia":  "assets/media/kana/12413.svg"
+                                    }
+                                ]
+                  },
+                  {
+                      "id":  "h-quiz-4",
+                      "type":  "word_quiz",
+                      "title":  "Prueba de palabras 4",
+                      "subtitle":  "Dakuten y Handakuten · Mín. 80%",
+                      "sampleSize":  10,
+                      "words":  [
+                                    {
+                                        "id":  "hw4-kagi",
+                                        "kana":  "かぎ",
+                                        "romaji":  "kagi",
+                                        "meaning":  "llave",
+                                        "audio":  "off",
+                                        "multimedia":  "media/pending/hw4-kagi.webp"
+                                    },
+                                    {
+                                        "id":  "hw4-gohan",
+                                        "kana":  "ごはん",
+                                        "romaji":  "gohan",
+                                        "meaning":  "comida / arroz",
+                                        "audio":  "off",
+                                        "multimedia":  "media/pending/hw4-gohan.webp"
+                                    },
+                                    {
+                                        "id":  "hw4-mizu",
+                                        "kana":  "みず",
+                                        "romaji":  "mizu",
+                                        "meaning":  "agua",
+                                        "audio":  "off",
+                                        "multimedia":  "media/pending/hw4-mizu.webp"
+                                    },
+                                    {
+                                        "id":  "hw4-kaze",
+                                        "kana":  "かぜ",
+                                        "romaji":  "kaze",
+                                        "meaning":  "viento",
+                                        "audio":  "off",
+                                        "multimedia":  "media/pending/hw4-kaze.webp"
+                                    },
+                                    {
+                                        "id":  "hw4-denwa",
+                                        "kana":  "でんわ",
+                                        "romaji":  "denwa",
+                                        "meaning":  "teléfono",
+                                        "audio":  "off",
+                                        "multimedia":  "media/pending/hw4-denwa.webp"
+                                    },
+                                    {
+                                        "id":  "hw4-mado",
+                                        "kana":  "まど",
+                                        "romaji":  "mado",
+                                        "meaning":  "ventana",
+                                        "audio":  "off",
+                                        "multimedia":  "media/pending/hw4-mado.webp"
+                                    },
+                                    {
+                                        "id":  "hw4-taberu",
+                                        "kana":  "たべる",
+                                        "romaji":  "taberu",
+                                        "meaning":  "comer",
+                                        "audio":  "off",
+                                        "multimedia":  "media/pending/hw4-taberu.webp"
+                                    },
+                                    {
+                                        "id":  "hw4-kaban",
+                                        "kana":  "かばん",
+                                        "romaji":  "kaban",
+                                        "meaning":  "bolso / mochila",
+                                        "audio":  "off",
+                                        "multimedia":  "media/pending/hw4-kaban.webp"
+                                    },
+                                    {
+                                        "id":  "hw4-pan",
+                                        "kana":  "ぱん",
+                                        "romaji":  "pan",
+                                        "meaning":  "pan",
+                                        "audio":  "off",
+                                        "multimedia":  "media/pending/hw4-pan.webp"
+                                    },
+                                    {
+                                        "id":  "hw4-sanpo",
+                                        "kana":  "さんぽ",
+                                        "romaji":  "sanpo",
+                                        "meaning":  "paseo",
+                                        "audio":  "off",
+                                        "multimedia":  "media/pending/hw4-sanpo.webp"
+                                    },
+                                    {
+                                        "id":  "hw4-tegami",
+                                        "kana":  "てがみ",
+                                        "romaji":  "tegami",
+                                        "meaning":  "carta",
+                                        "audio":  "off",
+                                        "multimedia":  "media/pending/hw4-tegami.webp"
+                                    },
+                                    {
+                                        "id":  "hw4-ebi",
+                                        "kana":  "えび",
+                                        "romaji":  "ebi",
+                                        "meaning":  "camarón",
+                                        "audio":  "off",
+                                        "multimedia":  "media/pending/hw4-ebi.webp"
+                                    },
+                                    {
+                                        "meaning":  "amigo",
+                                        "kana":  "ともだち",
+                                        "id":  "hw4-tomodachi",
+                                        "audio":  "off",
+                                        "romaji":  "tomodachi",
+                                        "multimedia":  "media/pending/hw4-tomodachi.webp"
+                                    },
+                                    {
+                                        "meaning":  "tiempo / hora",
+                                        "kana":  "じかん",
+                                        "id":  "hw4-jikan",
+                                        "audio":  "off",
+                                        "romaji":  "jikan",
+                                        "multimedia":  "media/pending/hw4-jikan.webp"
+                                    },
+                                    {
+                                        "meaning":  "sombrero",
+                                        "kana":  "ぼうし",
+                                        "id":  "hw4-boushi",
+                                        "audio":  "off",
+                                        "romaji":  "boushi",
+                                        "multimedia":  "media/pending/hw4-boushi.webp"
+                                    },
+                                    {
+                                        "meaning":  "familia",
+                                        "kana":  "かぞく",
+                                        "id":  "hw4-kazoku",
+                                        "audio":  "off",
+                                        "romaji":  "kazoku",
+                                        "multimedia":  "media/pending/hw4-kazoku.webp"
+                                    }
+                                ]
+                  },
+                  {
+                      "id":  "h-srs-5",
+                      "type":  "live_srs",
+                      "title":  "Tanda 5: Yōon y っ",
+                      "subtitle":  "34 compuestos con ゃ, ゅ, ょ y っ · Racha de 3",
+                      "introAudio":  "on",
+                      "practiceAudio":  "off",
+                      "items":  [
+                                    {
+                                        "id":  "h-kya",
+                                        "kana":  "きゃ",
+                                        "romaji":  "kya",
+                                        "row":  "Yōon K",
+                                        "audio":  "on"
+                                    },
+                                    {
+                                        "id":  "h-kyu",
+                                        "kana":  "きゅ",
+                                        "romaji":  "kyu",
+                                        "row":  "Yōon K",
+                                        "audio":  "on"
+                                    },
+                                    {
+                                        "id":  "h-kyo",
+                                        "kana":  "きょ",
+                                        "romaji":  "kyo",
+                                        "row":  "Yōon K",
+                                        "audio":  "on"
+                                    },
+                                    {
+                                        "id":  "h-sha",
+                                        "kana":  "しゃ",
+                                        "romaji":  "sha",
+                                        "row":  "Yōon S",
+                                        "audio":  "on"
+                                    },
+                                    {
+                                        "id":  "h-shu",
+                                        "kana":  "しゅ",
+                                        "romaji":  "shu",
+                                        "row":  "Yōon S",
+                                        "audio":  "on"
+                                    },
+                                    {
+                                        "id":  "h-sho",
+                                        "kana":  "しょ",
+                                        "romaji":  "sho",
+                                        "row":  "Yōon S",
+                                        "audio":  "on"
+                                    },
+                                    {
+                                        "id":  "h-cha",
+                                        "kana":  "ちゃ",
+                                        "romaji":  "cha",
+                                        "row":  "Yōon T",
+                                        "audio":  "on"
+                                    },
+                                    {
+                                        "id":  "h-chu",
+                                        "kana":  "ちゅ",
+                                        "romaji":  "chu",
+                                        "row":  "Yōon T",
+                                        "audio":  "on"
+                                    },
+                                    {
+                                        "id":  "h-cho",
+                                        "kana":  "ちょ",
+                                        "romaji":  "cho",
+                                        "row":  "Yōon T",
+                                        "audio":  "on"
+                                    },
+                                    {
+                                        "id":  "h-nya",
+                                        "kana":  "にゃ",
+                                        "romaji":  "nya",
+                                        "row":  "Yōon N",
+                                        "audio":  "on"
+                                    },
+                                    {
+                                        "id":  "h-nyu",
+                                        "kana":  "にゅ",
+                                        "romaji":  "nyu",
+                                        "row":  "Yōon N",
+                                        "audio":  "on"
+                                    },
+                                    {
+                                        "id":  "h-nyo",
+                                        "kana":  "にょ",
+                                        "romaji":  "nyo",
+                                        "row":  "Yōon N",
+                                        "audio":  "on"
+                                    },
+                                    {
+                                        "id":  "h-hya",
+                                        "kana":  "ひゃ",
+                                        "romaji":  "hya",
+                                        "row":  "Yōon H",
+                                        "audio":  "on"
+                                    },
+                                    {
+                                        "id":  "h-hyu",
+                                        "kana":  "ひゅ",
+                                        "romaji":  "hyu",
+                                        "row":  "Yōon H",
+                                        "audio":  "on"
+                                    },
+                                    {
+                                        "id":  "h-hyo",
+                                        "kana":  "ひょ",
+                                        "romaji":  "hyo",
+                                        "row":  "Yōon H",
+                                        "audio":  "on"
+                                    },
+                                    {
+                                        "id":  "h-mya",
+                                        "kana":  "みゃ",
+                                        "romaji":  "mya",
+                                        "row":  "Yōon M",
+                                        "audio":  "on"
+                                    },
+                                    {
+                                        "id":  "h-myu",
+                                        "kana":  "みゅ",
+                                        "romaji":  "myu",
+                                        "row":  "Yōon M",
+                                        "audio":  "on"
+                                    },
+                                    {
+                                        "id":  "h-myo",
+                                        "kana":  "みょ",
+                                        "romaji":  "myo",
+                                        "row":  "Yōon M",
+                                        "audio":  "on"
+                                    },
+                                    {
+                                        "id":  "h-rya",
+                                        "kana":  "りゃ",
+                                        "romaji":  "rya",
+                                        "row":  "Yōon R",
+                                        "audio":  "on"
+                                    },
+                                    {
+                                        "id":  "h-ryu",
+                                        "kana":  "りゅ",
+                                        "romaji":  "ryu",
+                                        "row":  "Yōon R",
+                                        "audio":  "on"
+                                    },
+                                    {
+                                        "id":  "h-ryo",
+                                        "kana":  "りょ",
+                                        "romaji":  "ryo",
+                                        "row":  "Yōon R",
+                                        "audio":  "on"
+                                    },
+                                    {
+                                        "id":  "h-gya",
+                                        "kana":  "ぎゃ",
+                                        "romaji":  "gya",
+                                        "row":  "Yōon G",
+                                        "audio":  "on"
+                                    },
+                                    {
+                                        "id":  "h-gyu",
+                                        "kana":  "ぎゅ",
+                                        "romaji":  "gyu",
+                                        "row":  "Yōon G",
+                                        "audio":  "on"
+                                    },
+                                    {
+                                        "id":  "h-gyo",
+                                        "kana":  "ぎょ",
+                                        "romaji":  "gyo",
+                                        "row":  "Yōon G",
+                                        "audio":  "on"
+                                    },
+                                    {
+                                        "id":  "h-ja",
+                                        "kana":  "じゃ",
+                                        "romaji":  "ja",
+                                        "row":  "Yōon Z",
+                                        "audio":  "on"
+                                    },
+                                    {
+                                        "id":  "h-ju",
+                                        "kana":  "じゅ",
+                                        "romaji":  "ju",
+                                        "row":  "Yōon Z",
+                                        "audio":  "on"
+                                    },
+                                    {
+                                        "id":  "h-jo",
+                                        "kana":  "じょ",
+                                        "romaji":  "jo",
+                                        "row":  "Yōon Z",
+                                        "audio":  "on"
+                                    },
+                                    {
+                                        "id":  "h-bya",
+                                        "kana":  "びゃ",
+                                        "romaji":  "bya",
+                                        "row":  "Yōon B",
+                                        "audio":  "on"
+                                    },
+                                    {
+                                        "id":  "h-byu",
+                                        "kana":  "びゅ",
+                                        "romaji":  "byu",
+                                        "row":  "Yōon B",
+                                        "audio":  "on"
+                                    },
+                                    {
+                                        "id":  "h-byo",
+                                        "kana":  "びょ",
+                                        "romaji":  "byo",
+                                        "row":  "Yōon B",
+                                        "audio":  "on"
+                                    },
+                                    {
+                                        "id":  "h-pya",
+                                        "kana":  "ぴゃ",
+                                        "romaji":  "pya",
+                                        "row":  "Yōon P",
+                                        "audio":  "on"
+                                    },
+                                    {
+                                        "id":  "h-pyu",
+                                        "kana":  "ぴゅ",
+                                        "romaji":  "pyu",
+                                        "row":  "Yōon P",
+                                        "audio":  "on"
+                                    },
+                                    {
+                                        "id":  "h-pyo",
+                                        "kana":  "ぴょ",
+                                        "romaji":  "pyo",
+                                        "row":  "Yōon P",
+                                        "audio":  "on"
+                                    },
+                                    {
+                                        "id":  "h-sokuon",
+                                        "kana":  "っ",
+                                        "romaji":  "xtsu",
+                                        "row":  "Sokuon",
+                                        "hint":  "Doble consonante. Sola se escribe «xtsu»; en palabras dobla la consonante siguiente (きって = kitte, しゅっぱつ = shuppatsu).",
+                                        "audio":  "off",
+                                        "multimedia":  "assets/media/kana/12387.svg"
+                                    }
+                                ]
+                  },
+                  {
+                      "id":  "h-quiz-5",
+                      "type":  "word_quiz",
+                      "title":  "Prueba de palabras 5",
+                      "subtitle":  "Yōon, っ y vocales largas · Mín. 80%",
+                      "sampleSize":  10,
+                      "words":  [
+                                    {
+                                        "id":  "hw5-ocha",
+                                        "kana":  "おちゃ",
+                                        "romaji":  "ocha",
+                                        "meaning":  "té verde",
+                                        "audio":  "off",
+                                        "multimedia":  "media/pending/hw5-ocha.webp"
+                                    },
+                                    {
+                                        "id":  "hw5-isha",
+                                        "kana":  "いしゃ",
+                                        "romaji":  "isha",
+                                        "meaning":  "médico",
+                                        "audio":  "off",
+                                        "multimedia":  "media/pending/hw5-isha.webp"
+                                    },
+                                    {
+                                        "id":  "hw5-kyou",
+                                        "kana":  "きょう",
+                                        "romaji":  "kyou",
+                                        "meaning":  "hoy",
+                                        "audio":  "off",
+                                        "multimedia":  "media/pending/hw5-kyou.webp"
+                                    },
+                                    {
+                                        "id":  "hw5-jisho",
+                                        "kana":  "じしょ",
+                                        "romaji":  "jisho",
+                                        "meaning":  "diccionario",
+                                        "audio":  "off",
+                                        "multimedia":  "media/pending/hw5-jisho.webp"
+                                    },
+                                    {
+                                        "id":  "hw5-ryokou",
+                                        "kana":  "りょこう",
+                                        "romaji":  "ryokou",
+                                        "meaning":  "viaje",
+                                        "audio":  "off",
+                                        "multimedia":  "media/pending/hw5-ryokou.webp"
+                                    },
+                                    {
+                                        "id":  "hw5-kitte",
+                                        "kana":  "きって",
+                                        "romaji":  "kitte",
+                                        "meaning":  "estampilla",
+                                        "audio":  "off",
+                                        "multimedia":  "media/pending/hw5-kitte.webp"
+                                    },
+                                    {
+                                        "id":  "hw5-matte",
+                                        "kana":  "まって",
+                                        "romaji":  "matte",
+                                        "meaning":  "espera",
+                                        "audio":  "off",
+                                        "multimedia":  "media/pending/hw5-matte.webp"
+                                    },
+                                    {
+                                        "id":  "hw5-okaasan",
+                                        "kana":  "おかあさん",
+                                        "romaji":  "okaasan",
+                                        "meaning":  "mamá",
+                                        "audio":  "off",
+                                        "multimedia":  "media/pending/hw5-okaasan.webp"
+                                    },
+                                    {
+                                        "id":  "hw5-oniisan",
+                                        "kana":  "おにいさん",
+                                        "romaji":  "oniisan",
+                                        "meaning":  "hermano mayor",
+                                        "audio":  "off",
+                                        "multimedia":  "media/pending/hw5-oniisan.webp"
+                                    },
+                                    {
+                                        "id":  "hw5-gakusei",
+                                        "kana":  "がくせい",
+                                        "romaji":  "gakusei",
+                                        "meaning":  "estudiante",
+                                        "audio":  "off",
+                                        "multimedia":  "media/pending/hw5-gakusei.webp"
+                                    },
+                                    {
+                                        "meaning":  "boleto",
+                                        "kana":  "きっぷ",
+                                        "id":  "hw5-kippu",
+                                        "audio":  "off",
+                                        "romaji":  "kippu",
+                                        "multimedia":  "media/pending/hw5-kippu.webp"
+                                    },
+                                    {
+                                        "meaning":  "revista",
+                                        "kana":  "ざっし",
+                                        "id":  "hw5-zasshi",
+                                        "audio":  "off",
+                                        "romaji":  "zasshi",
+                                        "multimedia":  "media/pending/hw5-zasshi.webp"
+                                    },
+                                    {
+                                        "meaning":  "hospital",
+                                        "kana":  "びょういん",
+                                        "id":  "hw5-byouin",
+                                        "audio":  "off",
+                                        "romaji":  "byouin",
+                                        "multimedia":  "media/pending/hw5-byouin.webp"
+                                    },
+                                    {
+                                        "meaning":  "foto",
+                                        "kana":  "しゃしん",
+                                        "id":  "hw5-shashin",
+                                        "audio":  "off",
+                                        "romaji":  "shashin",
+                                        "multimedia":  "media/pending/hw5-shashin.webp"
+                                    },
+                                    {
+                                        "meaning":  "jugo",
+                                        "kana":  "じゅうす",
+                                        "id":  "hw5-juusu",
+                                        "audio":  "off",
+                                        "romaji":  "juusu",
+                                        "multimedia":  "media/pending/hw5-juusu.webp"
+                                    },
+                                    {
+                                        "meaning":  "tren",
+                                        "kana":  "でんしゃ",
+                                        "id":  "hw4-densha",
+                                        "audio":  "off",
+                                        "romaji":  "densha",
+                                        "multimedia":  "media/pending/hw4-densha.webp"
+                                    }
+                                ]
+                  },
+                  {
+                      "id":  "h-boss",
+                      "type":  "boss_blocks",
+                      "title":  "Jefe Final: Hiragana",
+                      "subtitle":  "Lectura por bloques · Mín. 90%",
+                      "readingTitle":  "Relato completo en la montaña",
+                      "intro":  "Selecciona cada bloque y escribe su romaji exacto para leer el texto completo. Sin pistas de audio hasta terminar (la partícula は se escribe literalmente «ha»). Alcanza al menos 90% de aciertos para avanzar.",
+                      "translation":  "«Por la mañana voy a la montaña con mi gato. El tren y el avión avanzan firmemente. En el río veo camarones y agua. En el cielo también hay cerezos y estrellas. En la ciudad como pan y sushi. Hoy, con la partida del viaje, preparo la estampilla y la mochila. Espero un momento, choca de un salto y se oye un pequeño sonido. Por la noche sueño con un diccionario.»",
+                      "passThreshold":  0.9,
+                      "audio":  "on",
+                      "blocks":  [
+                                     {
+                                         "id":  "hb-1",
+                                         "kana":  "あさ",
+                                         "romaji":  "asa",
+                                         "meaning":  "mañana",
+                                         "audio":  "off",
+                                         "multimedia":  "media/pending/hb-1.webp"
+                                     },
+                                     {
+                                         "id":  "hb-2",
+                                         "kana":  "わたし",
+                                         "romaji":  "watashi",
+                                         "meaning":  "yo",
+                                         "audio":  "off",
+                                         "multimedia":  "media/pending/hb-2.webp"
+                                     },
+                                     {
+                                         "id":  "hb-3",
+                                         "kana":  "の",
+                                         "romaji":  "no",
+                                         "meaning":  "de / mi",
+                                         "audio":  "off",
+                                         "multimedia":  "assets/media/kana/12398.svg"
+                                     },
+                                     {
+                                         "id":  "hb-4",
+                                         "kana":  "ねこ",
+                                         "romaji":  "neko",
+                                         "meaning":  "gato",
+                                         "audio":  "off",
+                                         "multimedia":  "media/pending/hb-4.webp"
+                                     },
+                                     {
+                                         "id":  "hb-5",
+                                         "kana":  "と",
+                                         "romaji":  "to",
+                                         "meaning":  "con",
+                                         "audio":  "off",
+                                         "multimedia":  "assets/media/kana/12392.svg"
+                                     },
+                                     {
+                                         "id":  "hb-6",
+                                         "kana":  "やま",
+                                         "romaji":  "yama",
+                                         "meaning":  "montaña",
+                                         "audio":  "off",
+                                         "multimedia":  "media/pending/hb-6.webp"
+                                     },
+                                     {
+                                         "id":  "hb-7",
+                                         "kana":  "に",
+                                         "romaji":  "ni",
+                                         "meaning":  "a",
+                                         "audio":  "off",
+                                         "multimedia":  "assets/media/kana/12395.svg"
+                                     },
+                                     {
+                                         "id":  "hb-8",
+                                         "kana":  "いきます",
+                                         "romaji":  "ikimasu",
+                                         "meaning":  "voy",
+                                         "endsSentence":  true,
+                                         "audio":  "off",
+                                         "multimedia":  "media/pending/hb-8.webp"
+                                     },
+                                     {
+                                         "id":  "hb-9",
+                                         "kana":  "でんしゃ",
+                                         "romaji":  "densha",
+                                         "meaning":  "tren",
+                                         "audio":  "off",
+                                         "multimedia":  "media/pending/hb-9.webp"
+                                     },
+                                     {
+                                         "id":  "hb-10",
+                                         "kana":  "と",
+                                         "romaji":  "to",
+                                         "meaning":  "y",
+                                         "audio":  "off",
+                                         "multimedia":  "assets/media/kana/12392.svg"
+                                     },
+                                     {
+                                         "id":  "hb-11",
+                                         "kana":  "ひこうき",
+                                         "romaji":  "hikouki",
+                                         "meaning":  "avión",
+                                         "audio":  "off",
+                                         "multimedia":  "media/pending/hb-11.webp"
+                                     },
+                                     {
+                                         "id":  "hb-12",
+                                         "kana":  "は",
+                                         "romaji":  "ha",
+                                         "meaning":  "tema (pron. «wa», literal «ha»)",
+                                         "audio":  "off",
+                                         "multimedia":  "assets/media/kana/12399.svg"
+                                     },
+                                     {
+                                         "id":  "hb-13",
+                                         "kana":  "ぎゅっと",
+                                         "romaji":  "gyutto",
+                                         "meaning":  "firme / apretado",
+                                         "audio":  "off",
+                                         "multimedia":  "media/pending/hb-13.webp"
+                                     },
+                                     {
+                                         "id":  "hb-14",
+                                         "kana":  "はしります",
+                                         "romaji":  "hashirimasu",
+                                         "meaning":  "corre / avanza",
+                                         "endsSentence":  true,
+                                         "audio":  "off",
+                                         "multimedia":  "media/pending/hb-14.webp"
+                                     },
+                                     {
+                                         "id":  "hb-15",
+                                         "kana":  "かわ",
+                                         "romaji":  "kawa",
+                                         "meaning":  "río",
+                                         "audio":  "off",
+                                         "multimedia":  "media/pending/hb-15.webp"
+                                     },
+                                     {
+                                         "id":  "hb-16",
+                                         "kana":  "で",
+                                         "romaji":  "de",
+                                         "meaning":  "en",
+                                         "audio":  "off",
+                                         "multimedia":  "assets/media/kana/12391.svg"
+                                     },
+                                     {
+                                         "id":  "hb-17",
+                                         "kana":  "えび",
+                                         "romaji":  "ebi",
+                                         "meaning":  "camarón",
+                                         "audio":  "off",
+                                         "multimedia":  "media/pending/hb-17.webp"
+                                     },
+                                     {
+                                         "id":  "hb-18",
+                                         "kana":  "や",
+                                         "romaji":  "ya",
+                                         "meaning":  "y cosas como",
+                                         "audio":  "off",
+                                         "multimedia":  "assets/media/kana/12420.svg"
+                                     },
+                                     {
+                                         "id":  "hb-19",
+                                         "kana":  "みず",
+                                         "romaji":  "mizu",
+                                         "meaning":  "agua",
+                                         "audio":  "off",
+                                         "multimedia":  "media/pending/hb-19.webp"
+                                     },
+                                     {
+                                         "id":  "hb-20",
+                                         "kana":  "を",
+                                         "romaji":  "wo",
+                                         "meaning":  "(objeto)",
+                                         "audio":  "off",
+                                         "multimedia":  "assets/media/kana/12434.svg"
+                                     },
+                                     {
+                                         "id":  "hb-21",
+                                         "kana":  "みます",
+                                         "romaji":  "mimasu",
+                                         "meaning":  "veo",
+                                         "endsSentence":  true,
+                                         "audio":  "off",
+                                         "multimedia":  "media/pending/hb-21.webp"
+                                     },
+                                     {
+                                         "id":  "hb-22",
+                                         "kana":  "そら",
+                                         "romaji":  "sora",
+                                         "meaning":  "cielo",
+                                         "audio":  "off",
+                                         "multimedia":  "media/pending/hb-22.webp"
+                                     },
+                                     {
+                                         "id":  "hb-23",
+                                         "kana":  "に",
+                                         "romaji":  "ni",
+                                         "meaning":  "en",
+                                         "audio":  "off",
+                                         "multimedia":  "assets/media/kana/12395.svg"
+                                     },
+                                     {
+                                         "id":  "hb-24",
+                                         "kana":  "さくら",
+                                         "romaji":  "sakura",
+                                         "meaning":  "cerezo",
+                                         "audio":  "off",
+                                         "multimedia":  "media/pending/hb-24.webp"
+                                     },
+                                     {
+                                         "id":  "hb-25",
+                                         "kana":  "と",
+                                         "romaji":  "to",
+                                         "meaning":  "y",
+                                         "audio":  "off",
+                                         "multimedia":  "assets/media/kana/12392.svg"
+                                     },
+                                     {
+                                         "id":  "hb-26",
+                                         "kana":  "ほし",
+                                         "romaji":  "hoshi",
+                                         "meaning":  "estrella",
+                                         "audio":  "off",
+                                         "multimedia":  "media/pending/hb-26.webp"
+                                     },
+                                     {
+                                         "id":  "hb-27",
+                                         "kana":  "も",
+                                         "romaji":  "mo",
+                                         "meaning":  "también",
+                                         "audio":  "off",
+                                         "multimedia":  "assets/media/kana/12418.svg"
+                                     },
+                                     {
+                                         "id":  "hb-28",
+                                         "kana":  "あります",
+                                         "romaji":  "arimasu",
+                                         "meaning":  "hay",
+                                         "endsSentence":  true,
+                                         "audio":  "off",
+                                         "multimedia":  "media/pending/hb-28.webp"
+                                     },
+                                     {
+                                         "id":  "hb-29",
+                                         "kana":  "まち",
+                                         "romaji":  "machi",
+                                         "meaning":  "ciudad / pueblo",
+                                         "audio":  "off",
+                                         "multimedia":  "media/pending/hb-29.webp"
+                                     },
+                                     {
+                                         "id":  "hb-30",
+                                         "kana":  "で",
+                                         "romaji":  "de",
+                                         "meaning":  "en",
+                                         "audio":  "off",
+                                         "multimedia":  "assets/media/kana/12391.svg"
+                                     },
+                                     {
+                                         "id":  "hb-31",
+                                         "kana":  "ぱん",
+                                         "romaji":  "pan",
+                                         "meaning":  "pan",
+                                         "audio":  "off",
+                                         "multimedia":  "media/pending/hb-31.webp"
+                                     },
+                                     {
+                                         "id":  "hb-32",
+                                         "kana":  "や",
+                                         "romaji":  "ya",
+                                         "meaning":  "y",
+                                         "audio":  "off",
+                                         "multimedia":  "assets/media/kana/12420.svg"
+                                     },
+                                     {
+                                         "id":  "hb-33",
+                                         "kana":  "すし",
+                                         "romaji":  "sushi",
+                                         "meaning":  "sushi",
+                                         "audio":  "off",
+                                         "multimedia":  "media/pending/hb-33.webp"
+                                     },
+                                     {
+                                         "id":  "hb-34",
+                                         "kana":  "を",
+                                         "romaji":  "wo",
+                                         "meaning":  "(objeto)",
+                                         "audio":  "off",
+                                         "multimedia":  "assets/media/kana/12434.svg"
+                                     },
+                                     {
+                                         "id":  "hb-35",
+                                         "kana":  "たべます",
+                                         "romaji":  "tabemasu",
+                                         "meaning":  "como",
+                                         "endsSentence":  true,
+                                         "audio":  "off",
+                                         "multimedia":  "media/pending/hb-35.webp"
+                                     },
+                                     {
+                                         "id":  "hb-36",
+                                         "kana":  "きょう",
+                                         "romaji":  "kyou",
+                                         "meaning":  "hoy",
+                                         "audio":  "off",
+                                         "multimedia":  "media/pending/hb-36.webp"
+                                     },
+                                     {
+                                         "id":  "hb-37",
+                                         "kana":  "りょこう",
+                                         "romaji":  "ryokou",
+                                         "meaning":  "viaje",
+                                         "audio":  "off",
+                                         "multimedia":  "media/pending/hb-37.webp"
+                                     },
+                                     {
+                                         "id":  "hb-38",
+                                         "kana":  "しゅっぱつ",
+                                         "romaji":  "shuppatsu",
+                                         "meaning":  "partida",
+                                         "audio":  "off",
+                                         "multimedia":  "media/pending/hb-38.webp"
+                                     },
+                                     {
+                                         "id":  "hb-39",
+                                         "kana":  "で",
+                                         "romaji":  "de",
+                                         "meaning":  "con",
+                                         "audio":  "off",
+                                         "multimedia":  "assets/media/kana/12391.svg"
+                                     },
+                                     {
+                                         "id":  "hb-40",
+                                         "kana":  "きって",
+                                         "romaji":  "kitte",
+                                         "meaning":  "estampilla",
+                                         "audio":  "off",
+                                         "multimedia":  "media/pending/hb-40.webp"
+                                     },
+                                     {
+                                         "id":  "hb-41",
+                                         "kana":  "と",
+                                         "romaji":  "to",
+                                         "meaning":  "y",
+                                         "audio":  "off",
+                                         "multimedia":  "assets/media/kana/12392.svg"
+                                     },
+                                     {
+                                         "id":  "hb-42",
+                                         "kana":  "かばん",
+                                         "romaji":  "kaban",
+                                         "meaning":  "mochila",
+                                         "audio":  "off",
+                                         "multimedia":  "media/pending/hb-42.webp"
+                                     },
+                                     {
+                                         "id":  "hb-43",
+                                         "kana":  "を",
+                                         "romaji":  "wo",
+                                         "meaning":  "(objeto)",
+                                         "audio":  "off",
+                                         "multimedia":  "assets/media/kana/12434.svg"
+                                     },
+                                     {
+                                         "id":  "hb-44",
+                                         "kana":  "じゅんび",
+                                         "romaji":  "junbi",
+                                         "meaning":  "preparación",
+                                         "audio":  "off",
+                                         "multimedia":  "media/pending/hb-44.webp"
+                                     },
+                                     {
+                                         "id":  "hb-45",
+                                         "kana":  "します",
+                                         "romaji":  "shimasu",
+                                         "meaning":  "hago",
+                                         "endsSentence":  true,
+                                         "audio":  "off",
+                                         "multimedia":  "media/pending/hb-45.webp"
+                                     },
+                                     {
+                                         "id":  "hb-46",
+                                         "kana":  "まって",
+                                         "romaji":  "matte",
+                                         "meaning":  "espera",
+                                         "audio":  "off",
+                                         "multimedia":  "media/pending/hb-46.webp"
+                                     },
+                                     {
+                                         "id":  "hb-47",
+                                         "kana":  "ぴょん",
+                                         "romaji":  "pyon",
+                                         "meaning":  "salto",
+                                         "audio":  "off",
+                                         "multimedia":  "media/pending/hb-47.webp"
+                                     },
+                                     {
+                                         "id":  "hb-48",
+                                         "kana":  "と",
+                                         "romaji":  "to",
+                                         "meaning":  "de un",
+                                         "audio":  "off",
+                                         "multimedia":  "assets/media/kana/12392.svg"
+                                     },
+                                     {
+                                         "id":  "hb-49",
+                                         "kana":  "ぶつかり",
+                                         "romaji":  "butsukari",
+                                         "meaning":  "choque",
+                                         "audio":  "off",
+                                         "multimedia":  "media/pending/hb-49.webp"
+                                     },
+                                     {
+                                         "id":  "hb-50",
+                                         "kana":  "ぷち",
+                                         "romaji":  "puchi",
+                                         "meaning":  "pequeño",
+                                         "audio":  "off",
+                                         "multimedia":  "media/pending/hb-50.webp"
+                                     },
+                                     {
+                                         "id":  "hb-51",
+                                         "kana":  "おと",
+                                         "romaji":  "oto",
+                                         "meaning":  "sonido",
+                                         "audio":  "off",
+                                         "multimedia":  "media/pending/hb-51.webp"
+                                     },
+                                     {
+                                         "id":  "hb-52",
+                                         "kana":  "が",
+                                         "romaji":  "ga",
+                                         "meaning":  "sujeto",
+                                         "audio":  "off",
+                                         "multimedia":  "assets/media/kana/12364.svg"
+                                     },
+                                     {
+                                         "id":  "hb-53",
+                                         "kana":  "なります",
+                                         "romaji":  "narimasu",
+                                         "meaning":  "suena",
+                                         "endsSentence":  true,
+                                         "audio":  "off",
+                                         "multimedia":  "media/pending/hb-53.webp"
+                                     },
+                                     {
+                                         "id":  "hb-54",
+                                         "kana":  "よる",
+                                         "romaji":  "yoru",
+                                         "meaning":  "noche",
+                                         "audio":  "off",
+                                         "multimedia":  "media/pending/hb-54.webp"
+                                     },
+                                     {
+                                         "id":  "hb-55",
+                                         "kana":  "じしょ",
+                                         "romaji":  "jisho",
+                                         "meaning":  "diccionario",
+                                         "audio":  "off",
+                                         "multimedia":  "media/pending/hb-55.webp"
+                                     },
+                                     {
+                                         "id":  "hb-56",
+                                         "kana":  "の",
+                                         "romaji":  "no",
+                                         "meaning":  "de",
+                                         "audio":  "off",
+                                         "multimedia":  "assets/media/kana/12398.svg"
+                                     },
+                                     {
+                                         "id":  "hb-57",
+                                         "kana":  "ゆめ",
+                                         "romaji":  "yume",
+                                         "meaning":  "sueño",
+                                         "audio":  "off",
+                                         "multimedia":  "media/pending/hb-57.webp"
+                                     },
+                                     {
+                                         "id":  "hb-58",
+                                         "kana":  "を",
+                                         "romaji":  "wo",
+                                         "meaning":  "(objeto)",
+                                         "audio":  "off",
+                                         "multimedia":  "assets/media/kana/12434.svg"
+                                     },
+                                     {
+                                         "id":  "hb-59",
+                                         "kana":  "みます",
+                                         "romaji":  "mimasu",
+                                         "meaning":  "veo / sueño",
+                                         "endsSentence":  true,
+                                         "audio":  "off",
+                                         "multimedia":  "media/pending/hb-59.webp"
+                                     },
+                                     {
+                                         "meaning":  "hoy",
+                                         "kana":  "きょう",
+                                         "id":  "hb-60",
+                                         "audio":  "off",
+                                         "romaji":  "kyou",
+                                         "multimedia":  "media/pending/hb-60.webp"
+                                     },
+                                     {
+                                         "meaning":  "partícula de tema",
+                                         "kana":  "は",
+                                         "id":  "hb-61",
+                                         "audio":  "off",
+                                         "romaji":  "ha",
+                                         "multimedia":  "assets/media/kana/12399.svg"
+                                     },
+                                     {
+                                         "meaning":  "amigo",
+                                         "kana":  "ともだち",
+                                         "id":  "hb-62",
+                                         "audio":  "off",
+                                         "romaji":  "tomodachi",
+                                         "multimedia":  "media/pending/hb-62.webp"
+                                     },
+                                     {
+                                         "meaning":  "con",
+                                         "kana":  "と",
+                                         "id":  "hb-63",
+                                         "audio":  "off",
+                                         "romaji":  "to",
+                                         "multimedia":  "assets/media/kana/12392.svg"
+                                     },
+                                     {
+                                         "meaning":  "tren",
+                                         "kana":  "でんしゃ",
+                                         "id":  "hb-64",
+                                         "audio":  "off",
+                                         "romaji":  "densha",
+                                         "multimedia":  "media/pending/hb-64.webp"
+                                     },
+                                     {
+                                         "meaning":  "en",
+                                         "kana":  "で",
+                                         "id":  "hb-65",
+                                         "audio":  "off",
+                                         "romaji":  "de",
+                                         "multimedia":  "assets/media/kana/12391.svg"
+                                     },
+                                     {
+                                         "meaning":  "viaje",
+                                         "kana":  "りょこう",
+                                         "id":  "hb-66",
+                                         "audio":  "off",
+                                         "romaji":  "ryokou",
+                                         "multimedia":  "media/pending/hb-66.webp"
+                                     },
+                                     {
+                                         "meaning":  "hacer",
+                                         "kana":  "し",
+                                         "id":  "hb-67",
+                                         "audio":  "off",
+                                         "romaji":  "shi",
+                                         "multimedia":  "assets/media/kana/12375.svg"
+                                     },
+                                     {
+                                         "id":  "hb-68",
+                                         "endsSentence":  true,
+                                         "romaji":  "masu",
+                                         "meaning":  "verbo cortés",
+                                         "kana":  "ます",
+                                         "audio":  "off",
+                                         "multimedia":  null
+                                     },
+                                     {
+                                         "meaning":  "boleto",
+                                         "kana":  "きっぷ",
+                                         "id":  "hb-69",
+                                         "audio":  "off",
+                                         "romaji":  "kippu",
+                                         "multimedia":  "media/pending/hb-69.webp"
+                                     },
+                                     {
+                                         "meaning":  "y",
+                                         "kana":  "と",
+                                         "id":  "hb-70",
+                                         "audio":  "off",
+                                         "romaji":  "to",
+                                         "multimedia":  "assets/media/kana/12392.svg"
+                                     },
+                                     {
+                                         "meaning":  "revista",
+                                         "kana":  "ざっし",
+                                         "id":  "hb-71",
+                                         "audio":  "off",
+                                         "romaji":  "zasshi",
+                                         "multimedia":  "media/pending/hb-71.webp"
+                                     },
+                                     {
+                                         "meaning":  "partícula de objeto",
+                                         "kana":  "を",
+                                         "id":  "hb-72",
+                                         "audio":  "off",
+                                         "romaji":  "wo",
+                                         "multimedia":  "assets/media/kana/12434.svg"
+                                     },
+                                     {
+                                         "meaning":  "llevando",
+                                         "kana":  "もって",
+                                         "id":  "hb-73",
+                                         "audio":  "off",
+                                         "romaji":  "motte",
+                                         "multimedia":  "media/pending/hb-73.webp"
+                                     },
+                                     {
+                                         "meaning":  "té verde",
+                                         "kana":  "おちゃ",
+                                         "id":  "hb-74",
+                                         "audio":  "off",
+                                         "romaji":  "ocha",
+                                         "multimedia":  "media/pending/hb-74.webp"
+                                     },
+                                     {
+                                         "meaning":  "partícula de objeto",
+                                         "kana":  "を",
+                                         "id":  "hb-75",
+                                         "audio":  "off",
+                                         "romaji":  "wo",
+                                         "multimedia":  "assets/media/kana/12434.svg"
+                                     },
+                                     {
+                                         "id":  "hb-76",
+                                         "endsSentence":  true,
+                                         "romaji":  "nomimasu",
+                                         "meaning":  "bebo",
+                                         "kana":  "のみます",
+                                         "audio":  "off",
+                                         "multimedia":  "media/pending/hb-76.webp"
+                                     }
+                                 ]
+                  }
+              ]
 }
